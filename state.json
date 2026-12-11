@@ -336,6 +336,136 @@
       "ts": "2026-12-11T23:41:24Z",
       "kind": "cycle",
       "detail": "equity 310.40 -> 310.40 | open 3 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop niggly: liquidity 0"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop cncbunni: liquidity 10446"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop MOOOO: liquidity 3034"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop CHEEKZ: liquidity 1451"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop ai18z: liquidity 0"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop CALYPSO: liquidity 6628"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop Glyph: liquidity 0"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop BOWIE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop GARDEN: liquidity 19373"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop Tuktak: liquidity 6391"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop QR: liquidity 0"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop TA: liquidity 1312"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop Ape: liquidity 13777"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop Gates: liquidity 1254"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop CASHPAD: liquidity 1736"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop ASI: liquidity 16786"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop DACALY: liquidity 1188"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop BABYTRUMP: liquidity 3525"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop ICEAGE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop ASI: liquidity 1546"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop DREAM: liquidity 2379"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "drop MEW: liquidity 0"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "state_deny",
+      "detail": "TA $31.84 state_max_open_positions: already holding 3"
+    },
+    {
+      "ts": "2026-12-11T23:43:59Z",
+      "kind": "cycle",
+      "detail": "equity 318.44 -> 318.44 | open 3 | entered 0 | candidates 1"
     }
   ]
 }
