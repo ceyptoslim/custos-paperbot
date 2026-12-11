@@ -1,12 +1,16 @@
 name: paper-bot
 
-# One cycle per run. GitHub's scheduled minimum is 5 minutes and it is often
-# delayed under load, so 15 is the practical choice; a late run is harmless
-# because the bot re-marks open positions from live prices on every cycle.
+# One cycle per run. Hourly keeps the dashboard moving without filling the
+# history with commits. A late or missed run is harmless: the next cycle
+# re-marks open positions from live prices before deciding anything.
+#
+# Anchoring is deliberately NOT done here. Writing the anchor log means a
+# credential that can write a second repository, and where that credential
+# lives is a decision for the owner, not a side effect of this workflow.
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -19,24 +23,34 @@ concurrency:
 jobs:
   cycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
 
-      - name: Run one paper cycle
-        run: python3 bot.py --once --state state.json --verbose
+      - name: Install the gate
+        run: pip install "git+https://github.com/ceyptoslim/CUSTOS-CORE.git"
 
-      - name: Commit state
+      - name: Run one paper cycle
+        run: python3 bot.py --once --state state.json --verbose --no-anchor
+
+      - name: Commit the state and the audit store
         run: |
-          if [ -z "$(git status --porcelain state.json)" ]; then
-            echo "no state change"; exit 0
+          if [ -z "$(git status --porcelain state.json audit.db)" ]; then
+            echo "nothing to commit"
+            exit 0
           fi
-          git config user.name  "paper-bot"
+          git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add state.json
+          git add state.json audit.db
           git commit -m "paper cycle $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
+
+      - name: Re-walk the store against the external anchor log
+        run: |
+          git clone --depth 1 https://github.com/ceyptoslim/custos-paperbot-anchors \
+            ../custos-paperbot-anchors
+          python3 verify_external.py --anchor-repo ../custos-paperbot-anchors
