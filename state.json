@@ -1,0 +1,341 @@
+{
+  "paper": true,
+  "created_at": "2026-12-11T23:21:39Z",
+  "day": "2026-12-11",
+  "day_start_equity": 300.0,
+  "cash": 210.74,
+  "positions": [
+    {
+      "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+      "symbol": "TA",
+      "chain": "solana",
+      "qty": 48872.988876507734,
+      "usd_in": 30.0,
+      "entry_price": 0.000613836,
+      "market_price_at_entry": 0.0006018,
+      "opened_at": "2026-12-11T23:21:40Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "0bcf023b8db024e0908e7d609a7c6f1bc11632f33dd0a790d26863cee8d479d0",
+      "trace_id": "8f5f8a98-cbfa-402a-98e9-6cc8144b9540",
+      "take_profit": 0.0007979868,
+      "stop_loss": 0.0005217606,
+      "url": "https://dexscreener.com/solana/45yztfonhrkgvg2udmcggalhycarvxutu3c3y4bwbkwx"
+    },
+    {
+      "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+      "symbol": "TA",
+      "chain": "solana",
+      "qty": 52905.52584670231,
+      "usd_in": 29.68,
+      "entry_price": 0.0005610000000000001,
+      "market_price_at_entry": 0.00055,
+      "opened_at": "2026-12-11T23:26:29Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "154a3cc07d5bdee14758e2f4dc89fd256ae960017d395c63693c6d43023dac04",
+      "trace_id": "d777ced1-c5cc-45b7-9bf2-4caf5c9ffa9c",
+      "take_profit": 0.0007293000000000001,
+      "stop_loss": 0.00047685000000000007,
+      "url": "https://dexscreener.com/solana/45yztfonhrkgvg2udmcggalhycarvxutu3c3y4bwbkwx"
+    },
+    {
+      "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+      "symbol": "TA",
+      "chain": "solana",
+      "qty": 55544.914767285954,
+      "usd_in": 29.58,
+      "entry_price": 0.000532542,
+      "market_price_at_entry": 0.0005221,
+      "opened_at": "2026-12-11T23:27:10Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "fc4f4087b48de9447a103a5846444a34e2119904f56f9423784caaca099aa7c5",
+      "trace_id": "95e4b183-450b-4676-972a-c396635e4503",
+      "take_profit": 0.0006923046,
+      "stop_loss": 0.0004526607,
+      "url": "https://dexscreener.com/solana/45yztfonhrkgvg2udmcggalhycarvxutu3c3y4bwbkwx"
+    }
+  ],
+  "closed": [],
+  "entries_today": 3,
+  "log": [
+    {
+      "ts": "2026-12-11T23:21:39Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:21:39Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:21:40Z",
+      "kind": "enter",
+      "detail": "TA $30.00 at 0.00061384 (market 0.00060180, slippage 2.0%) rec=0bcf023b8db024e0"
+    },
+    {
+      "ts": "2026-12-11T23:21:40Z",
+      "kind": "cycle",
+      "detail": "equity 300.00 -> 300.00 | open 1 | entered 1 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:26:28Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:26:28Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:26:29Z",
+      "kind": "enter",
+      "detail": "TA $29.68 at 0.00056100 (market 0.00055000, slippage 2.0%) rec=154a3cc07d5bdee1"
+    },
+    {
+      "ts": "2026-12-11T23:26:29Z",
+      "kind": "cycle",
+      "detail": "equity 296.80 -> 296.14 | open 2 | entered 1 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:26:39Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:26:39Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:26:40Z",
+      "kind": "state_deny",
+      "detail": "TA $29.45 state_max_position_pct: 10.0% of equity exceeds 10.0%"
+    },
+    {
+      "ts": "2026-12-11T23:26:40Z",
+      "kind": "cycle",
+      "detail": "equity 294.49 -> 294.49 | open 2 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:26:40Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:26:40Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:26:41Z",
+      "kind": "state_deny",
+      "detail": "TA $29.45 state_max_position_pct: 10.0% of equity exceeds 10.0%"
+    },
+    {
+      "ts": "2026-12-11T23:26:41Z",
+      "kind": "cycle",
+      "detail": "equity 294.49 -> 294.49 | open 2 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:26:41Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:26:41Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:26:42Z",
+      "kind": "state_deny",
+      "detail": "TA $29.45 state_max_position_pct: 10.0% of equity exceeds 10.0%"
+    },
+    {
+      "ts": "2026-12-11T23:26:42Z",
+      "kind": "cycle",
+      "detail": "equity 294.49 -> 294.49 | open 2 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:26:56Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:26:56Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:26:56Z",
+      "kind": "state_deny",
+      "detail": "TA $29.45 state_max_position_pct: 10.0% of equity exceeds 10.0%"
+    },
+    {
+      "ts": "2026-12-11T23:26:56Z",
+      "kind": "cycle",
+      "detail": "equity 294.49 -> 294.49 | open 2 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:26:57Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:26:57Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:26:57Z",
+      "kind": "state_deny",
+      "detail": "TA $29.45 state_max_position_pct: 10.0% of equity exceeds 10.0%"
+    },
+    {
+      "ts": "2026-12-11T23:26:57Z",
+      "kind": "cycle",
+      "detail": "equity 294.49 -> 294.49 | open 2 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:26:58Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:26:58Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:26:58Z",
+      "kind": "state_deny",
+      "detail": "TA $29.45 state_max_position_pct: 10.0% of equity exceeds 10.0%"
+    },
+    {
+      "ts": "2026-12-11T23:26:58Z",
+      "kind": "cycle",
+      "detail": "equity 294.49 -> 294.49 | open 2 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:27:10Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:27:10Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:27:10Z",
+      "kind": "enter",
+      "detail": "TA $29.58 at 0.00053254 (market 0.00052210, slippage 2.0%) rec=fc4f4087b48de944"
+    },
+    {
+      "ts": "2026-12-11T23:27:10Z",
+      "kind": "cycle",
+      "detail": "equity 295.83 -> 296.54 | open 3 | entered 1 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:27:14Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:27:14Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:27:14Z",
+      "kind": "state_deny",
+      "detail": "TA $29.65 state_max_open_positions: already holding 3"
+    },
+    {
+      "ts": "2026-12-11T23:27:14Z",
+      "kind": "cycle",
+      "detail": "equity 296.54 -> 296.54 | open 3 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:27:15Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:27:15Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:27:15Z",
+      "kind": "state_deny",
+      "detail": "TA $29.65 state_max_open_positions: already holding 3"
+    },
+    {
+      "ts": "2026-12-11T23:27:15Z",
+      "kind": "cycle",
+      "detail": "equity 296.54 -> 296.54 | open 3 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:27:15Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:27:15Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:27:16Z",
+      "kind": "state_deny",
+      "detail": "TA $29.65 state_max_open_positions: already holding 3"
+    },
+    {
+      "ts": "2026-12-11T23:27:16Z",
+      "kind": "cycle",
+      "detail": "equity 296.54 -> 296.54 | open 3 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:27:26Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:27:26Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:27:27Z",
+      "kind": "state_deny",
+      "detail": "TA $29.65 state_max_open_positions: already holding 3"
+    },
+    {
+      "ts": "2026-12-11T23:27:27Z",
+      "kind": "cycle",
+      "detail": "equity 296.54 -> 296.54 | open 3 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-11T23:41:23Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-11T23:41:23Z",
+      "kind": "scan",
+      "detail": "26 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-11T23:41:24Z",
+      "kind": "state_deny",
+      "detail": "TA $31.04 state_max_open_positions: already holding 3"
+    },
+    {
+      "ts": "2026-12-11T23:41:24Z",
+      "kind": "cycle",
+      "detail": "equity 310.40 -> 310.40 | open 3 | entered 0 | candidates 1"
+    }
+  ]
+}

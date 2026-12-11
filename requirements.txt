@@ -1,0 +1,4 @@
+# The bot itself needs only the Python standard library.
+# The gate and the anchoring come from CUSTOS-CORE:
+#   pip install -r requirements.txt
+custos-core @ git+https://github.com/ceyptoslim/CUSTOS-CORE.git

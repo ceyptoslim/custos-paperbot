@@ -1,0 +1,42 @@
+name: paper-bot
+
+# One cycle per run. GitHub's scheduled minimum is 5 minutes and it is often
+# delayed under load, so 15 is the practical choice; a late run is harmless
+# because the bot re-marks open positions from live prices on every cycle.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-bot
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run one paper cycle
+        run: python3 bot.py --once --state state.json --verbose
+
+      - name: Commit state
+        run: |
+          if [ -z "$(git status --porcelain state.json)" ]; then
+            echo "no state change"; exit 0
+          fi
+          git config user.name  "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add state.json
+          git commit -m "paper cycle $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

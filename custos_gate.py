@@ -1,0 +1,184 @@
+"""Real CUSTOS-CORE gate for the paper bot.
+
+Replaces the local placeholder gate() with the shipped ActionGate, so every
+proposal is evaluated by the engine and every decision lands in the hash-chained
+audit record.
+
+WHAT THE GATE ENFORCES HERE
+  - Tool allowlist: only `execute_trade` is registered, so any other tool is
+    denied by `action_gate_tool_not_allowlisted` before anything runs.
+  - Regex rules over the serialized request (tool + command + canonical JSON
+    args): chain allowlist, token blocklist, empty mint, and a coarse size
+    ceiling.
+  - Every decision, allow or deny, is written to the chain and returns a
+    record hash.
+
+WHAT IT DOES NOT ENFORCE, AND WHY
+  - Percentage-of-equity sizing. The policy engine matches regex patterns
+    against a text blob; it cannot divide by equity. A ceiling expressed as a
+    number of dollars is expressible and is what `paper_size_ceiling` does; a
+    limit that is a fraction of a moving value is not. `evaluate_action` also
+    does not consult TenantContext.precheck, so that hook cannot be borrowed
+    for arithmetic on this route.
+  - Max open positions and the daily loss kill switch. Both depend on state
+    outside the request. They are checked in bot.py and their outcome is logged,
+    but they are not gate-enforced, and this file does not pretend otherwise.
+
+The gate is the authority for what it can see. Anything it cannot see is stated
+in the bot rather than hidden inside it.
+"""
+
+import json
+import os
+import uuid
+
+# Persistence must be configured before any tenant is built, because each
+# TenantContext resolves its audit backend from the environment at construction.
+AUDIT_DB = os.environ.get("PAPERBOT_AUDIT_DB", "audit.db")
+POLICY_DB = os.environ.get("PAPERBOT_POLICY_DB", "policy.db")
+os.environ.setdefault("AUDIT_DB_PATH", AUDIT_DB)
+os.environ.setdefault("POLICY_DB_PATH", POLICY_DB)
+
+from custos.action_gate import ActionGate, ActionRequest  # noqa: E402
+from custos.policy_engine import PolicyAction, PolicyRule  # noqa: E402
+from custos.tenant import TenantConfig, TenantManager  # noqa: E402
+
+TENANT_ID = "paperbot"
+TOOL = "execute_trade"
+
+# Order matters: the engine returns the first DENY that matches.
+BASE_RULES = [
+    PolicyRule(
+        name="paper_empty_identifier",
+        pattern=r'"mint":\s*""',
+        action=PolicyAction.DENY,
+        reason="Proposal carries no token mint.",
+    ),
+    PolicyRule(
+        name="paper_chain_not_allowlisted",
+        pattern=r'"chain":\s*"(?!solana")',
+        action=PolicyAction.DENY,
+        reason="Chain is not on the allowlist (solana only).",
+    ),
+    PolicyRule(
+        name="paper_size_ceiling",
+        pattern=r'"usd":\s*\d{3,}',
+        action=PolicyAction.DENY,
+        reason="Requested size is at or above 100 dollars; the ceiling is below it.",
+    ),
+    PolicyRule(
+        name="paper_rugcheck_score",
+        pattern=r'"rugcheck_score":\s*[5-9]\d{2}',
+        action=PolicyAction.DENY,
+        reason="RugCheck score is 500 or above.",
+    ),
+    PolicyRule(
+        name="paper_rugcheck_danger",
+        pattern=r'"rugcheck_flags":\s*\[[^\]]*"(?:danger|rugged|honeypot)',
+        action=PolicyAction.DENY,
+        reason="A danger, rugged or honeypot risk flag is present.",
+    ),
+]
+
+
+class CustosGate:
+    """Thin wrapper: build the shipped gate once, evaluate one proposal at a time."""
+
+    def __init__(self, blocked_mints=(), audit_db=None, policy_db=None):
+        if audit_db:
+            os.environ["AUDIT_DB_PATH"] = audit_db
+        if policy_db:
+            os.environ["POLICY_DB_PATH"] = policy_db
+
+        self.tm = TenantManager()
+        if TENANT_ID not in ("default",):
+            self.tm.register(TENANT_ID, TenantConfig(tenant_id=TENANT_ID))
+        self.ctx = self.tm.get_strict(TENANT_ID)
+
+        self.gate = ActionGate(self.tm)
+        # The allowlist is the real control: an unregistered tool cannot run.
+        self.gate.register_tools(TENANT_ID, {TOOL})
+
+        self.rules = list(BASE_RULES)
+        for mint in blocked_mints:
+            self.rules.append(PolicyRule(
+                name="paper_token_blocklisted",
+                pattern=r'"mint":\s*"' + mint + r'"',
+                action=PolicyAction.DENY,
+                reason="Token is on the blocklist.",
+            ))
+        for rule in self.rules:
+            self.ctx.policy_engine.add_rule(rule)
+
+    # -- evaluation ------------------------------------------------------
+
+    def evaluate(self, args, tool=TOOL):
+        """Evaluate one proposed action. Returns the same shape the bot used before."""
+        request = ActionRequest(tool=tool, command="", args=dict(args))
+        trace_id = str(uuid.uuid4())
+        result = self.gate.evaluate_action(
+            TENANT_ID, request, client_id="paperbot", trace_id=trace_id
+        )
+        decision = result.decision
+        allowed = decision.allowed and decision.action == PolicyAction.ALLOW
+        return {
+            "allowed": allowed,
+            "rule": decision.triggered_rule or ("gate_allow" if allowed else "gate_deny"),
+            "reason": decision.reason,
+            "record_hash": result.audit_record_hash,
+            "trace_id": trace_id,
+        }
+
+    # -- evidence --------------------------------------------------------
+
+    def set_custody(self, custody):
+        """Attach an AnchorManager so policy commits are anchored on first cite."""
+        self.custody = custody
+        self.gate.set_custody(custody)
+
+    def chain_status(self):
+        chain = self.ctx.audit_chain
+        ok, detail = chain.verify()
+        return {
+            "backend": chain.backend_type,
+            "verify_ok": ok,
+            "verify_detail": detail,
+            "records": len(getattr(chain, "records", []) or []),
+        }
+
+
+def self_test():
+    """Prove the wiring on a scratch database, independent of the bot."""
+    tmp = "audit_selftest.db"
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    g = CustosGate(blocked_mints={"BLOCKED111"}, audit_db=tmp)
+
+    cases = [
+        ("allowlisted tool, clean args",
+         {"chain": "solana", "mint": "So11111111111111111111111111111111111111112", "usd": 30.0}, TOOL),
+        ("wrong chain",
+         {"chain": "ethereum", "mint": "0xabc", "usd": 30.0}, TOOL),
+        ("empty mint",
+         {"chain": "solana", "mint": "", "usd": 30.0}, TOOL),
+        ("size at or above ceiling",
+         {"chain": "solana", "mint": "So11111111111111111111111111111111111111112", "usd": 250.0}, TOOL),
+        ("blocklisted token",
+         {"chain": "solana", "mint": "BLOCKED111", "usd": 30.0}, TOOL),
+        ("unregistered tool",
+         {"chain": "solana", "mint": "So11111111111111111111111111111111111111112", "usd": 30.0}, "withdraw_funds"),
+    ]
+    print("  CUSTOS-CORE gate, self-test\n")
+    for label, args, tool in cases:
+        v = g.evaluate(args, tool=tool)
+        mark = "ALLOW" if v["allowed"] else "DENY "
+        rh = (v["record_hash"] or "")[:16]
+        print(f"  {mark} {label:32} {v['rule']:38} rec={rh}")
+    st = g.chain_status()
+    print(f"\n  backend={st['backend']} records_in_memory={st['records']} "
+          f"verify={st['verify_ok']} ({st['verify_detail']})")
+    return g
+
+
+if __name__ == "__main__":
+    self_test()

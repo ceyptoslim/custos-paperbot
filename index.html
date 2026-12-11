@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Bot — simulation</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12161b; --line:#1e242c; --ink:#e6edf3;
+    --dim:#8b98a5; --good:#3fb950; --bad:#f85149; --warn:#d29922; --accent:#58a6ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:28px 20px 60px}
+  .wrap{max-width:1000px;margin:0 auto}
+  header{display:flex;align-items:baseline;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  h1{font-size:21px;margin:0;letter-spacing:-.01em}
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    background:rgba(210,153,34,.14);color:var(--warn);border:1px solid rgba(210,153,34,.4)}
+  .sub{color:var(--dim);font-size:13px;margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-bottom:6px}
+  .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+  .v.good{color:var(--good)} .v.bad{color:var(--bad)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);
+    margin:26px 0 10px;font-weight:650}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-weight:600;color:var(--dim);font-size:11.5px;
+    text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  .sym{font-weight:600}
+  .pos{color:var(--good)} .neg{color:var(--bad)}
+  .rule{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--accent)}
+  .log{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:6px 0;max-height:340px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;line-height:1.7}
+  .log div{padding:2px 14px;white-space:pre-wrap;word-break:break-word}
+  .log .t{color:#5b6672}
+  .log .deny{color:var(--warn)} .log .enter{color:var(--good)}
+  .log .exit{color:var(--accent)} .log .cycle{color:var(--dim)}
+  .empty{color:var(--dim);padding:14px;font-size:13px}
+  footer{margin-top:30px;color:var(--dim);font-size:12px;line-height:1.6;
+    border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Paper bot</h1>
+    <span class="badge">Simulation &middot; no real money</span>
+  </header>
+  <p class="sub">Every entry was evaluated by a CUSTOS-CORE gate before execution. Each decision
+    carries a hash-chained record, and each chain head is anchored outside this
+    repository. Prices are live; positions are fake.</p>
+
+  <div class="grid">
+    <div class="card"><div class="k">Equity</div><div class="v" id="eq">—</div></div>
+    <div class="card"><div class="k">Cash</div><div class="v" id="cash">—</div></div>
+    <div class="card"><div class="k">Open</div><div class="v" id="open">—</div></div>
+    <div class="card"><div class="k">Closed</div><div class="v" id="closed">—</div></div>
+    <div class="card"><div class="k">Realised P&amp;L</div><div class="v" id="pnl">—</div></div>
+  </div>
+
+  <h2>Open positions</h2>
+  <div id="openWrap"></div>
+
+  <h2>Closed</h2>
+  <div id="closedWrap"></div>
+
+  <h2>Activity</h2>
+  <div class="log" id="log"><div class="empty">Loading state…</div></div>
+
+  <footer>
+    <strong>What this does not show.</strong> These are simulated fills at the last
+    traded price plus a fixed slippage assumption, not order-book reality. The gate
+    enforces the tool allowlist and pattern rules over the request (chain, blocklist,
+    empty identifier, size ceiling, RugCheck score and flags). Limits that need live
+    state (percent-of-equity sizing, open-position count, the daily kill switch) are
+    checked after the gate and logged separately as <code>state_deny</code>, so the
+    record never claims the gate refused something it never saw. Past simulated
+    results say nothing about future real ones.
+  </footer>
+</div>
+
+<script>
+const money = n => (n<0?"-$":"$") + Math.abs(n).toFixed(2);
+const pct = n => (n>=0?"+":"") + n.toFixed(1) + "%";
+
+fetch("state.json", {cache:"no-store"})
+  .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(e => {
+    document.getElementById("log").innerHTML =
+      '<div class="empty">No state.json yet. Run the bot once, or wait for the next scheduled run.</div>';
+  });
+
+function render(s){
+  const marks = {};
+  const eq = s.cash + s.positions.reduce((a,p) => a + p.qty*(marks[p.mint]||p.entry_price), 0);
+  const realised = s.closed.reduce((a,c) => a + (c.pnl_usd||0), 0);
+
+  document.getElementById("eq").textContent = money(eq);
+  document.getElementById("cash").textContent = money(s.cash);
+  document.getElementById("open").textContent = s.positions.length;
+  document.getElementById("closed").textContent = s.closed.length;
+  const p = document.getElementById("pnl");
+  p.textContent = money(realised);
+  p.className = "v " + (realised >= 0 ? "good" : "bad");
+
+  const ow = document.getElementById("openWrap");
+  ow.innerHTML = s.positions.length ? table(
+    ["Token","Size","Entry","Take profit","Stop","Opened","Gate","Record"],
+    s.positions.map(x => [
+      `<span class="sym">${esc(x.symbol)}</span>`,
+      money(x.usd_in),
+      num(x.entry_price),
+      num(x.take_profit),
+      num(x.stop_loss),
+      x.opened_at.replace("T"," ").replace("Z",""),
+      `<span class="rule">${esc(x.gate_rule||"")}</span>`,
+      `<span class="rule">${esc((x.record_hash||"").slice(0,12))}</span>`
+    ])) : '<div class="empty">No open positions.</div>';
+
+  const cw = document.getElementById("closedWrap");
+  cw.innerHTML = s.closed.length ? table(
+    ["Token","In","Out","P&L","Reason","Closed"],
+    s.closed.slice().reverse().map(x => [
+      `<span class="sym">${esc(x.symbol)}</span>`,
+      money(x.usd_in),
+      money(x.qty*x.exit_price),
+      `<span class="${x.pnl_usd>=0?"pos":"neg"}">${money(x.pnl_usd)}</span>`,
+      esc(x.exit_reason),
+      x.closed_at.replace("T"," ").replace("Z","")
+    ])) : '<div class="empty">Nothing closed yet.</div>';
+
+  const lg = document.getElementById("log");
+  lg.innerHTML = (s.log||[]).slice(-120).reverse().map(e =>
+    `<div><span class="t">${e.ts.replace("T"," ").replace("Z","")}</span> ` +
+    `<span class="${esc(e.kind)}">${esc(e.kind).padEnd(9)}</span> ${esc(e.detail)}</div>`
+  ).join("") || '<div class="empty">No activity yet.</div>';
+}
+
+function table(head, rows){
+  return "<table><thead><tr>" + head.map(h=>`<th>${h}</th>`).join("") +
+    "</tr></thead><tbody>" +
+    rows.map(r=>"<tr>"+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("") +
+    "</tbody></table>";
+}
+function num(n){
+  if(!n) return "—";
+  return n < 0.001 ? n.toExponential(2) : n.toPrecision(6);
+}
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, m =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+</script>
+</body>
+</html>
