@@ -122,14 +122,24 @@ positions are re-marked from live prices on every cycle.
 
 The audit chain proves the records it holds are consistent with each other. It
 cannot prove that no record was removed, because whoever can rewrite the store
-can rewrite the chain around the gap. `anchor.py` closes that by committing each
-chain head into a separate git repository the bot only appends to, and
-`verify_external.py` re-walks the store against that log.
+can rewrite the chain around the gap. Anchoring closes that: each chain head is
+committed into a separate git repository the bot only appends to, and
+`verify_external.py` re-walks the store against that log. `anchor.py` does it by
+hand from a local checkout; the workflow described below does it on its own.
 
-Two anchor logs live in two repositories, because the shipped `AnchorManager`
-numbers head anchors and policy-commit anchors independently while both write
-`anchors/<tenant>/epoch-N.json`. Sharing one repository lets one kind overwrite
-the other, which is how this was found.
+The log keeps itself current. A workflow in
+[`custos-paperbot-anchors`](https://github.com/ceyptoslim/custos-paperbot-anchors)
+runs hourly at :20, reads this repository's published store anonymously, anchors
+the head, and commits to its own repository with its own token. No credential
+that can write a second repository exists anywhere, and the runner lives in the
+anchors repository rather than here, so a store that was rewritten cannot bring
+its own anchoring logic along with it.
+
+Two kinds of record share that repository. Epochs 1 to 999 are head anchors.
+Epochs from 1000 up are policy commits, the digest of the policy set the records
+cite. The ranges are separate because the shipped `AnchorManager` numbers the two
+kinds independently while giving both the same filename, which is how the
+collision was found.
 
     python3 anchor.py            # commit the current head as a new epoch
     python3 verify_external.py   # re-walk the store against the anchor log
@@ -163,10 +173,16 @@ arrangement and is not done here.
   worse.
 - Nothing here has been run against real capital, and no result from it should be
   read as evidence that a real strategy would work.
-- The gate is real and its chain is hash-linked, but the chain is a local SQLite file
-  in this repository. Nothing anchors it externally, so a reader can verify internal
-  consistency and cannot verify that no record was dropped. Anchoring the chain head
-  is a separate piece of work, and until it exists this is evidence of what the gate
-  decided, not proof that the log is complete.
+- Anything the gate cannot see. Percentage sizing, position count and the daily loss
+  switch are checked in `bot.py`, not by the gate, and their outcome is logged as
+  `state_deny`. The record shows the gate's decision and the bot's separate refusal;
+  it does not show the gate making a judgment it cannot make.
+- That the anchor log was honest before its first published epoch. The published log
+  starts at publication. Earlier local epochs existed and are not claimed here, so a
+  reader should treat the anchored prefix as the covered range, which is exactly what
+  P4 reports.
+- Anything about the account owner. The anchors sit under the same account as the bot,
+  so this defends against a rewrite of the store and not against the person who
+  controls both repositories.
 - Public endpoints change without notice. If a field is renamed, the scan step
   will drop candidates rather than fail loudly.
