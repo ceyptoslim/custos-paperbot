@@ -35,6 +35,7 @@
   tr:last-child td{border-bottom:none}
   .sym{font-weight:600}
   .pos{color:var(--good)} .neg{color:var(--bad)}
+  .warn{color:var(--warn)} .dimv{color:var(--dim)}
   .rule{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--accent)}
   .log{background:var(--panel);border:1px solid var(--line);border-radius:10px;
     padding:6px 0;max-height:340px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -66,6 +67,9 @@
     <div class="card"><div class="k">Realised P&amp;L</div><div class="v" id="pnl">—</div></div>
   </div>
 
+  <h2>What the record establishes</h2>
+  <div id="propsWrap"><div class="empty">Loading verdicts…</div></div>
+
   <h2>Open positions</h2>
   <div id="openWrap"></div>
 
@@ -82,8 +86,14 @@
     empty identifier, size ceiling, RugCheck score and flags). Limits that need live
     state (percent-of-equity sizing, open-position count, the daily kill switch) are
     checked after the gate and logged separately as <code>state_deny</code>, so the
-    record never claims the gate refused something it never saw. Past simulated
-    results say nothing about future real ones.
+    record never claims the gate refused something it never saw.
+
+    <strong>P7 is the seventh proposition and it is narrower than it sounds.</strong>
+    It compares what the gate authorized against what the bot recorded that it
+    executed. It does not observe the effect, so no P7 verdict is evidence that a
+    trade actually happened. Decisions made before request bodies were retained
+    carry no preimage and are reported as not instrumented rather than counted as
+    agreement. Past simulated results say nothing about future real ones.
   </footer>
 </div>
 
@@ -143,6 +153,52 @@ function render(s){
     `<div><span class="t">${e.ts.replace("T"," ").replace("Z","")}</span> ` +
     `<span class="${esc(e.kind)}">${esc(e.kind).padEnd(9)}</span> ${esc(e.detail)}</div>`
   ).join("") || '<div class="empty">No activity yet.</div>';
+}
+
+fetch("verify.json", {cache:"no-store"})
+  .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(renderProps)
+  .catch(() => {
+    document.getElementById("propsWrap").innerHTML =
+      '<div class="empty">No verify.json yet. The next scheduled run writes it.</div>';
+  });
+
+const VERDICT_CLASS = {
+  "ESTABLISHED":"pos", "CONTRADICTION":"neg", "CANNOT ESTABLISH":"warn"
+};
+
+function renderProps(v){
+  const names = [
+    ["P1_record_chain_consistency","P1","records are internally consistent"],
+    ["P2_anchored_heads_match_store","P2","anchored heads match the store"],
+    ["P3_anchor_chain_integrity","P3","the anchor log is itself intact"],
+    ["P4_store_completeness","P4","the store is complete against the anchors"],
+    ["P5_policy_commit_integrity","P5","cited policy digests match their commits"],
+    ["P6_citation_membership","P6","cited policy commits are anchored"]
+  ];
+  const rows = names.map(([k, id, what]) => {
+    const verdict = (v.verdicts||{})[k] || "—";
+    return [ `<strong>${id}</strong>`,
+             `<span class="dimv">${what}</span>`,
+             `<span class="${VERDICT_CLASS[verdict]||"dimv"}">${verdict}</span>` ];
+  });
+  const p7 = v.p7 || {};
+  const d = p7.detail || {};
+  rows.push([
+    `<strong>P7</strong>`,
+    `<span class="dimv">recorded execution matches authorization</span>`,
+    `<span class="${VERDICT_CLASS[p7.verdict]||"dimv"}">${p7.verdict||"—"}</span>`
+  ]);
+  document.getElementById("propsWrap").innerHTML =
+    table(["", "Proposition", "Verdict"], rows) +
+    `<div class="empty" style="padding:10px 8px">` +
+      `P7 compared <strong>${d.instrumented ?? "—"}</strong> of ` +
+      `${d.decisions ?? "—"} decisions: ${d.executed ?? 0} executed, ` +
+      `${d.refused ?? 0} refused after allow, ${d.unexplained ?? 0} unexplained, ` +
+      `${d.divergent ?? 0} divergent, ${d.ambiguous ?? 0} ambiguous. ` +
+      `${d.not_instrumented ?? 0} carry no published preimage and are not counted. ` +
+      `Effect independently verified: <strong>${d.effect_verified ? "yes" : "no"}</strong>.` +
+    `</div>`;
 }
 
 function table(head, rows){

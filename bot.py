@@ -385,13 +385,29 @@ def run_cycle(state_path, verbose=False):
 
         blocked = state_check(trade, state, marks)
         if blocked:
+            # Written into the chain at the moment it happens. A refusal that
+            # only reached state.json could be invented after the fact, and P7
+            # would then be satisfiable by lying in the explanation field.
+            GATE.append_refusal(verdict, blocked["rule"], blocked["reason"])
             log(state, "state_deny",
                 f"{cand['symbol']} ${usd:.2f} {blocked['rule']}: {blocked['reason']}")
             if verbose:
                 print(f"  STATE {cand['symbol']:11} {blocked['rule']}: {blocked['reason']}")
             continue
 
-        open_position(state, cand, usd, verdict)
+        pos = open_position(state, cand, usd, verdict)
+        # The receipt is built from what the position actually holds, not from
+        # the proposal. Copying the proposal here would compare an authorization
+        # against itself and always agree.
+        GATE.append_execution(verdict, {
+            "chain": trade["chain"],
+            "mint": trade["mint"],
+            "usd": pos["usd_in"],
+            "rugcheck_score": trade["rugcheck_score"],
+            "rugcheck_flags": trade["rugcheck_flags"],
+            "qty": pos["qty"],
+            "entry_price": pos["entry_price"],
+        }, note=f"entered {cand['symbol']}")
         entered += 1
         if verbose:
             print(f"  ENTER {cand['symbol']:12} ${usd:.2f} score={score} flags={flags}")

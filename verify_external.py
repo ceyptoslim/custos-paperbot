@@ -1,15 +1,25 @@
 """Check the audit store against the external anchor log.
 
-This is the check the internal chain cannot perform. It answers four questions
+This is the check the internal chain cannot perform. It answers these questions
 separately and refuses to collapse them:
 
   P1  are the records internally consistent (recomputed from the copy)?
   P2  does every anchored head match the recomputed record hash at that length?
   P3  is the anchor chain itself intact (epochs, prev links, anchor hashes)?
   P4  does the store look complete against the anchors (truncation detection)?
+  P5  does each cited policy digest match the anchored policy commit?
+  P6  is every cited policy commit actually anchored?
+  P7  did the action that ran match the action the gate allowed?
+
+P1 to P6 are custody propositions computed by the shipped `verify_custody`.
+P7 is computed here, in the demo, because it is a proposition about execution
+rather than about custody, and because the six are already published and
+reviewed and should not change shape underneath that review.
 
 A consistent rewrite of the store passes P1 and fails P2. A deletion passes P1
-and fails P4. Neither is visible from inside the store.
+and fails P4. Neither is visible from inside the store. P7 answers a different
+question again: the store can be perfect and still describe a decision whose
+outcome was something else.
 
 Usage:
     python3 verify_external.py [--audit-db audit.db] [--anchor-repo anchor-repo]
@@ -20,6 +30,7 @@ import json
 
 from custos.custody import GitAnchorSink, verify_custody
 
+import receipts
 from custos_gate import TENANT_ID, CustosGate
 
 VERDICT_MARK = {
@@ -29,7 +40,8 @@ VERDICT_MARK = {
 }
 
 
-def run(audit_db="audit.db", anchor_repo="anchor-repo", as_json=False):
+def run(audit_db="audit.db", anchor_repo="anchor-repo", as_json=False,
+        json_out=None, fail_on_contradiction=False):
     gate = CustosGate(audit_db=audit_db)
     chain = gate.tm.get_strict(TENANT_ID).audit_chain
     records = [r.to_dict() for r in chain._backend.load_all()]
@@ -37,9 +49,21 @@ def run(audit_db="audit.db", anchor_repo="anchor-repo", as_json=False):
     anchors = GitAnchorSink(anchor_repo).load_anchors()
 
     result = verify_custody(records, anchors)
+
+    # P7 — execution against authorization. Kept outside `result["verdicts"]`
+    # on purpose: those six are the custody contract, and folding a seventh into
+    # them would change a shape other people have already reviewed.
+    rows = receipts.classify(records, body_for=gate.content_body)
+    p7 = receipts.verdict(rows)
+
     if as_json:
         print(json.dumps({"records": len(records), "anchors": len(anchors),
-                          "result": result}, indent=2, default=str))
+                          "result": result,
+                          "p7": {"verdict": p7["verdict"],
+                                 "detail": p7["detail"],
+                                 "note": p7["note"],
+                                 "decisions": rows}},
+                         indent=2, default=str))
         return result
 
     print(f"  store: {len(records)} record(s)   anchors: {len(anchors)}")
@@ -50,6 +74,36 @@ def run(audit_db="audit.db", anchor_repo="anchor-repo", as_json=False):
     for k, v in (result.get("detail") or {}).items():
         if isinstance(v, str):
             print(f"    {k}: {v[:80]}")
+
+    print(f"  {'P7_execution_matches_authorization':34} {p7['verdict']}")
+    for line in receipts.report(rows, p7):
+        print(line)
+
+    if json_out:
+        # Written from the run that just happened, so the page shows a verdict
+        # rather than a claim. No timestamp of its own: the anchor log is what
+        # dates this, not a field the writer controls.
+        payload = {
+            "records": len(records),
+            "anchors": len(anchors),
+            "verdicts": result.get("verdicts") or {},
+            "overall": result.get("overall"),
+            "detail": {k: v for k, v in (result.get("detail") or {}).items()
+                       if isinstance(v, str)},
+            "p7": {"verdict": p7["verdict"], "detail": p7["detail"],
+                   "note": p7["note"]},
+        }
+        with open(json_out, "w") as fh:
+            json.dump(payload, fh, indent=2, sort_keys=True)
+
+    if fail_on_contradiction:
+        bad = [k for k, v in (result.get("verdicts") or {}).items()
+               if v == receipts.VERDICT_CONTRADICTION]
+        if p7["verdict"] == receipts.VERDICT_CONTRADICTION:
+            bad.append("P7_execution_matches_authorization")
+        if bad:
+            print(f"  FAILED: contradiction in {', '.join(bad)}")
+            raise SystemExit(2)
     return result
 
 
@@ -58,5 +112,9 @@ if __name__ == "__main__":
     ap.add_argument("--audit-db", default="audit.db")
     ap.add_argument("--anchor-repo", default="anchor-repo")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--json-out", default=None,
+                    help="write the verdicts to this path for the dashboard")
+    ap.add_argument("--fail-on-contradiction", action="store_true",
+                    help="exit 2 when any proposition contradicts")
     a = ap.parse_args()
-    run(a.audit_db, a.anchor_repo, a.json)
+    run(a.audit_db, a.anchor_repo, a.json, a.json_out, a.fail_on_contradiction)

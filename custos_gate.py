@@ -39,9 +39,20 @@ POLICY_DB = os.environ.get("PAPERBOT_POLICY_DB", "policy.db")
 os.environ.setdefault("AUDIT_DB_PATH", AUDIT_DB)
 os.environ.setdefault("POLICY_DB_PATH", POLICY_DB)
 
+# P7 needs the request body, not only its hash. The shipped retention path keeps
+# it: the record is written with the commitment form the store actually used, so
+# "we kept this" is a claim the store can be checked against rather than a note.
+CONTENT_DIR = os.environ.get("PAPERBOT_CONTENT_DIR", "content")
+os.environ.setdefault("CUSTOS_CONTENT_RETENTION", "store")
+os.environ.setdefault("CUSTOS_CONTENT_STORE_DIR", CONTENT_DIR)
+
 from custos.action_gate import ActionGate, ActionRequest  # noqa: E402
+from custos.content_retention import content_store_for  # noqa: E402
 from custos.policy_engine import PolicyAction, PolicyRule  # noqa: E402
+from custos.retention import record_decision  # noqa: E402
 from custos.tenant import TenantConfig, TenantManager  # noqa: E402
+
+import receipts  # noqa: E402
 
 TENANT_ID = "paperbot"
 TOOL = "execute_trade"
@@ -144,6 +155,85 @@ class CustosGate:
             "record_hash": result.audit_record_hash,
             "trace_id": trace_id,
         }
+
+    # -- P7: outcomes written into the chain ------------------------------
+
+    def _record_by_hash(self, record_hash):
+        """The chain record for a hash, read from the store rather than memory."""
+        if not record_hash:
+            return None
+        for rec in self.ctx.audit_chain._backend.load_all():
+            if rec.record_hash == record_hash:
+                return rec
+        return None
+
+    def _append(self, action, reason, body, trace_id, triggered_rule=None,
+                policy_digest=None):
+        """Write one outcome record through the shipped retention path.
+
+        The same `record_decision` the gate itself uses, so a body is stored
+        before the record and the record carries the form the store used. Writing
+        this by hand would let a record claim a form the store did not keep.
+        """
+        return record_decision(
+            self.ctx,
+            tenant_id=TENANT_ID,
+            content=body,
+            client_id="paperbot",
+            action=action,
+            reason=reason,
+            triggered_rule=triggered_rule,
+            trace_id=trace_id,
+            policy_digest=policy_digest,
+        )
+
+    def append_execution(self, decision, executed, note=""):
+        """Record what was actually done, joined to its decision by trace_id.
+
+        `executed` must be built from the values the action really used, not from
+        the proposal that was submitted. If it were copied from the proposal, P7
+        would compare an authorization against itself and always agree.
+        """
+        dec = self._record_by_hash(decision.get("record_hash")) or {}
+        body = receipts.execution_body(decision, executed, note)
+        rec = self._append(
+            receipts.ACTION_EXECUTE,
+            note or "executed",
+            body,
+            decision.get("trace_id"),
+            triggered_rule=None,
+            policy_digest=getattr(dec, "policy_digest", None),
+        )
+        return getattr(rec, "record_hash", None)
+
+    def append_refusal(self, decision, rule, reason):
+        """Record a refusal that happened after the gate allowed the action."""
+        dec = self._record_by_hash(decision.get("record_hash")) or {}
+        body = receipts.refusal_body(decision, rule, reason)
+        rec = self._append(
+            receipts.ACTION_REFUSE,
+            reason or rule,
+            body,
+            decision.get("trace_id"),
+            triggered_rule=rule,
+            policy_digest=getattr(dec, "policy_digest", None),
+        )
+        return getattr(rec, "record_hash", None)
+
+    def content_body(self, content_hash):
+        """The published preimage for a record, or None if none was kept."""
+        if not content_hash:
+            return None
+        try:
+            store = content_store_for(TENANT_ID)
+        except Exception:
+            return None
+        if store is None:
+            return None
+        try:
+            return store.open_body(content_hash)
+        except Exception:
+            return None
 
     # -- evidence --------------------------------------------------------
 

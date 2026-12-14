@@ -36,23 +36,31 @@ jobs:
       - name: Install the gate
         run: pip install "git+https://github.com/ceyptoslim/CUSTOS-CORE.git"
 
+      # Runs before the cycle, on no network, so a regression in P7 fails the
+      # build rather than quietly changing what the record means.
+      - name: P7 self-test
+        run: python3 test_p7.py
+
       - name: Run one paper cycle
         run: python3 bot.py --once --state state.json --verbose --no-anchor
-
-      - name: Commit the state and the audit store
-        run: |
-          if [ -z "$(git status --porcelain state.json audit.db)" ]; then
-            echo "nothing to commit"
-            exit 0
-          fi
-          git config user.name "paper-bot"
-          git config user.email "paper-bot@users.noreply.github.com"
-          git add state.json audit.db
-          git commit -m "paper cycle $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
 
       - name: Re-walk the store against the external anchor log
         run: |
           git clone --depth 1 https://github.com/ceyptoslim/custos-paperbot-anchors \
             ../custos-paperbot-anchors
-          python3 verify_external.py --anchor-repo ../custos-paperbot-anchors
+          python3 verify_external.py --anchor-repo ../custos-paperbot-anchors \
+            --json-out verify.json --fail-on-contradiction
+
+      # `content/` holds the published request preimages. Without them in the
+      # repository P7 can only report that nothing is instrumented.
+      - name: Commit the state, the audit store, the preimages and the verdicts
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "paper cycle $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

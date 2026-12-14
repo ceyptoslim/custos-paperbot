@@ -5,6 +5,8 @@ places no orders, holds no keys, and touches no wallet.
 
 Every proposed entry is evaluated by the shipped **CUSTOS-CORE** `ActionGate` before it
 is "executed", and every decision, allow or deny, returns a hash-chained audit record.
+What happened after an allow is recorded too, so the chain can be asked whether the
+action that ran matched the action that was permitted. See [P7](#p7-authorization-is-not-execution).
 
 ## Check it yourself in about a minute
 
@@ -164,7 +166,9 @@ collision was found.
     python3 anchor.py            # commit the current head as a new epoch
     python3 verify_external.py   # re-walk the store against the anchor log
 
-Six propositions are reported separately and never collapsed:
+Seven propositions are reported separately and never collapsed. P1 to P6 are
+custody propositions computed by the shipped `verify_custody`. P7 is computed in
+this repository, because it is a proposition about execution rather than custody:
 
 | | question |
 |---|---|
@@ -174,6 +178,7 @@ Six propositions are reported separately and never collapsed:
 | P4 | does the store look complete against the anchors (truncation)? |
 | P5 | is the anchored policy commit intact? |
 | P6 | does every cited policy digest have an anchor? |
+| P7 | did the action that ran match the action the gate allowed? |
 
 Measured on this build. A clean store reports all six ESTABLISHED. Deleting the
 newest record leaves P1 ESTABLISHED and turns P2 and P4 to CONTRADICTION, with
@@ -185,6 +190,101 @@ Honest boundary: the anchor repositories sit under the same account as the bot,
 so this defends against a rewrite of the store, not against the account owner.
 Moving the anchor log to an account that cannot write the bot is the stronger
 arrangement and is not done here.
+
+## P7: authorization is not execution
+
+The six custody propositions establish that the record is intact. None of them
+establishes that the thing which ran is the thing the gate permitted, and a record
+can be internally perfect, anchored, timestamped, and still describe a decision
+whose outcome was something else. P7 is the proposition about that gap.
+
+It was added after an outside reader, Craig Medlin, changed the executed amount of
+a fill by hand while leaving the gate decision untouched. All six propositions
+reported ESTABLISHED. He was right, and this is the repair.
+
+### How the request is published
+
+The gate hashes `tool + command + canonical JSON args` into the record's
+`content_hash` and used to keep nothing else, so the record committed to arguments
+nobody could read. The shipped retention path now keeps the body: records are
+written with `CUSTOS_CONTENT_RETENTION=store`, the body lands in a per-tenant
+content store under `content/`, and the record carries the commitment form the
+store actually used. `content/` is committed alongside `audit.db`, so the
+preimages are published with the store.
+
+The binding is the hash, not the file. `receipts.body_matches` recomputes
+`sha256(body)` and compares it to the `content_hash` in the anchored record, so a
+rewritten body is not a preimage. It is a rewrite, and P7 reports it as one.
+
+### How execution is recorded
+
+A fill appends a second record to the same chain, `action` `execute`, joined to its
+decision by `trace_id` and naming the decision's `record_hash` inside its body. A
+refusal from the state layer appends `action` `refuse` the same way. Both go
+through the same `record_decision` path the gate uses, so a body is stored before
+the record and the record states the form the store used.
+
+The receipt is built from what the position actually holds, not from the proposal
+that was submitted. Copying the proposal would compare an authorization against
+itself and always agree.
+
+### Why an allow with no receipt is not automatically a failure
+
+The bot enforces limits the gate cannot see: open positions, cash, percentage of
+equity, and a daily loss kill switch. An ALLOW followed by a refusal from that
+layer is a normal outcome. At the time P7 was written the store held 16 such
+refusals against 12 executions, so treating every unexecuted allow as silent
+execution would have reported 16 documented refusals as tampering.
+
+So each decision is classified rather than passed or failed:
+
+| state | meaning |
+|---|---|
+| executed | a receipt exists and its parameters match the authorization |
+| divergent | a receipt exists and its parameters do not match |
+| refused | a refusal record exists for that decision |
+| ambiguous | more than one outcome record for one decision |
+| unexplained | no outcome record at all |
+| preimage mismatch | a stored body no longer hashes to the record naming it |
+| not instrumented | no published preimage, so nothing can be compared |
+
+The verdict is CONTRADICTION for divergent, ambiguous, unreadable or mismatched;
+CANNOT ESTABLISH for any unexplained decision or when nothing is instrumented;
+ESTABLISHED only when every instrumented decision has exactly one outcome and
+every execution matches.
+
+### The hole a classification opens
+
+If an actor can write "refused" after the fact, P7 becomes satisfiable by lying in
+the explanation field instead of the execution field. Two things constrain that.
+Outcome records are written into the same anchored chain at the moment they
+happen, so an outcome cannot be backdated without breaking P1 or P2. And the window
+is pre-registered at 300 seconds in `receipts.py`, fixed before the first
+instrumented run, with an outcome recorded later than the window reported as late
+rather than accepted.
+
+### What it establishes, and what it does not
+
+P7 compares what was authorized against what the actor recorded that it did. It
+does not observe the effect. A receipt is testimony: chaining makes testimony
+permanent, not true. `effect_verified` is reported as `false` in every result for
+that reason, and no P7 verdict may be read as evidence that a trade happened.
+
+The coverage boundary is real and is reported rather than hidden. Decisions made
+before request bodies were retained carry no preimage and cannot be recovered, so
+they are reported as not instrumented and excluded from the denominator instead of
+counted as agreement. At the cutover P7 reported 0 instrumented of 33 decisions and
+returned CANNOT ESTABLISH rather than a pass. The count grows with every cycle;
+`verify_external.py` prints the current split, and `verify.json` carries it to the
+dashboard.
+
+### Check it
+
+`python3 test_p7.py` runs nine scenarios on scratch stores with no network: an
+allow with no outcome, a refusal after allow, a matching execution, the divergence
+injection above, two outcomes for one decision, a decision with no preimage, a late
+outcome, a receipt joined to the wrong decision, and a rewritten body. The last four
+are the ones that would otherwise pass.
 
 ## What this does not show
 
@@ -208,5 +308,11 @@ arrangement and is not done here.
   produces a pair that reports all six propositions ESTABLISHED. The only thing that
   catches it is a checkpoint held by someone else from before the change. Until a
   second holder exists, the record is sound against everyone except its owner.
+- That a trade happened. P7 compares the authorization against the bot's own
+  execution receipt; nothing in this repository observes a fill. The receipt is
+  testimony, and the effect stays unverified.
+- Anything about decisions made before preimage retention. Their arguments were
+  hashed and discarded, so no amount of later work recovers them, and P7 reports
+  them as not instrumented rather than reconstructing them.
 - Public endpoints change without notice. If a field is renamed, the scan step
   will drop candidates rather than fail loudly.
