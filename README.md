@@ -274,9 +274,10 @@ The coverage boundary is real and is reported rather than hidden. Decisions made
 before request bodies were retained carry no preimage and cannot be recovered, so
 they are reported as not instrumented and excluded from the denominator instead of
 counted as agreement. At the cutover P7 reported 0 instrumented of 33 decisions and
-returned CANNOT ESTABLISH rather than a pass. The count grows with every cycle;
-`verify_external.py` prints the current split, and `verify.json` carries it to the
-dashboard.
+returned CANNOT ESTABLISH rather than a pass. The count grows only on cycles that
+actually make a decision, which is not every cycle: a scan that finds no token past
+the liquidity filter records nothing at all. `verify_external.py` prints the current
+split, and `verify.json` carries it to the dashboard.
 
 ### Check it
 
