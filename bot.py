@@ -202,6 +202,35 @@ def rugcheck(mint):
 
 # -------------------------------------------------------------------- gate
 
+def gate_selftest(verbose=False):
+    """Record one real refusal, once, so the public chain shows the gate saying no.
+
+    A chain of approvals alone cannot demonstrate a fail-closed gate: a reader sees
+    the gate agreeing and never sees it refuse. This submits a proposal the live
+    rule set refuses on its own terms, the size ceiling, and lets the refusal land
+    in the chain.
+
+    It is a self-test, not a trade, and the record says so: client_id is
+    "paperbot-selftest". It runs only while the chain holds no refusal at all, so
+    the log gains one labelled refusal and then stays a record of real decisions.
+
+    Returns True if this call recorded a refusal.
+    """
+    if GATE.has_refusal():
+        return False
+    verdict = GATE.evaluate(
+        {"chain": "solana",
+         "mint": "So11111111111111111111111111111111111111112",
+         "usd": 250.0, "rugcheck_score": 1, "rugcheck_flags": []},
+        client_id="paperbot-selftest",
+    )
+    rec = (verdict.get("record_hash") or "")[:16]
+    if verbose:
+        state = "ALLOW" if verdict["allowed"] else "DENY"
+        print(f"  SELFTEST {state} {verdict['rule']}: {verdict['reason']} rec={rec}")
+    return not verdict["allowed"]
+
+
 def state_check(trade, state, marks=None):
     """Limits that depend on state the gate cannot see.
 
@@ -394,6 +423,9 @@ def main():
     if not a.once:
         print("This build runs one cycle per invocation: use --once.")
         return 2
+
+    if gate_selftest(a.verbose):
+        print("       recorded one labelled refusal (client_id paperbot-selftest)")
 
     state, before, after, entered, cands = run_cycle(a.state, a.verbose)
     eq = equity(state)

@@ -39,6 +39,21 @@ P4 turn to CONTRADICTION with "chain_length N outside store length N-1 (truncate
 or forged)". Editing a record in place turns P1 to CONTRADICTION instead. That
 difference is the only reason to keep an anchor at all.
 
+### One refusal is in the chain on purpose
+
+A chain of approvals cannot show a fail-closed gate. A reader would see the gate
+agreeing and never see it refuse, which is the wrong half of the claim.
+
+So the chain carries exactly one refusal, written by a self-test rather than by a
+trade. Its `client_id` is `paperbot-selftest`, and the rule is `paper_size_ceiling`,
+because the probe asks for 250 dollars against a 100 dollar ceiling. The bot runs
+it only while the store holds no refusal at all, so the log gains one labelled
+record and then returns to being a record of decisions the bot actually made.
+
+Filter on `client_id` when reading the chain and the self-test drops out. It is
+there so that `select * from audit_records where triggered_rule is not null` returns
+something a reader can inspect.
+
 ## The gate is the real one
 
 `custos_gate.py` builds `TenantManager` → `TenantConfig` → `ActionGate`, registers the
@@ -188,6 +203,10 @@ arrangement and is not done here.
   P4 reports.
 - Anything about the account owner. The anchors sit under the same account as the bot,
   so this defends against a rewrite of the store and not against the person who
-  controls both repositories.
+  controls both repositories. That was measured rather than assumed: an operator who
+  edits a record, recomputes every hash after it and re-anchors both repositories
+  produces a pair that reports all six propositions ESTABLISHED. The only thing that
+  catches it is a checkpoint held by someone else from before the change. Until a
+  second holder exists, the record is sound against everyone except its owner.
 - Public endpoints change without notice. If a field is renamed, the scan step
   will drop candidates rather than fail loudly.

@@ -110,14 +110,30 @@ class CustosGate:
         for rule in self.rules:
             self.ctx.policy_engine.add_rule(rule)
 
+    def has_refusal(self):
+        """True once the chain holds any recorded refusal.
+
+        Reads the backend rather than the in-memory list, because with SQLite the
+        in-memory list is empty and every check against it returns a false negative.
+        """
+        try:
+            recs = self.ctx.audit_chain._backend.load_all()
+        except Exception:
+            return False
+        return any(getattr(r, "triggered_rule", None) for r in recs)
+
     # -- evaluation ------------------------------------------------------
 
-    def evaluate(self, args, tool=TOOL):
-        """Evaluate one proposed action. Returns the same shape the bot used before."""
+    def evaluate(self, args, tool=TOOL, client_id="paperbot"):
+        """Evaluate one proposed action. Returns the same shape the bot used before.
+
+        client_id labels the record. It is how a self-test proposal stays
+        distinguishable from a trade the bot actually intended to place.
+        """
         request = ActionRequest(tool=tool, command="", args=dict(args))
         trace_id = str(uuid.uuid4())
         result = self.gate.evaluate_action(
-            TENANT_ID, request, client_id="paperbot", trace_id=trace_id
+            TENANT_ID, request, client_id=client_id, trace_id=trace_id
         )
         decision = result.decision
         allowed = decision.allowed and decision.action == PolicyAction.ALLOW
