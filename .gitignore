@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 dash*.png
 policy.db
+# The proxy demo rebuilds these every run. proxy_demo.json is committed; the
+# stores and the upstream call log are outputs, not evidence to keep.
+proxy_demo.db
+proxy_demo_policy.db
+proxy_demo_calls.log

@@ -1,0 +1,191 @@
+{
+  "allowed_tools": [
+    "read_file",
+    "read_notes"
+  ],
+  "calls": [
+    {
+      "arguments": {},
+      "forwarded": true,
+      "label": "harmless read",
+      "reason": "",
+      "record_hash": "e7ce623a1e7e455930e7d86144ae4f9399ea4843b28290b0139616a9453832b3",
+      "rule": null,
+      "tool": "read_notes",
+      "trace_id": "30baee230af240efa616e0228135b767"
+    },
+    {
+      "arguments": {
+        "path": "notes/today.txt"
+      },
+      "forwarded": true,
+      "label": "allowed tool, allowed argument",
+      "reason": "",
+      "record_hash": "b0b03454b8bbe6b93a0ea6cd7c1cb068171b38ed3d5956b9442bed809b0ba1e9",
+      "rule": null,
+      "tool": "read_file",
+      "trace_id": "05f8654b6e9540e295f41f4c159880f6"
+    },
+    {
+      "arguments": {
+        "path": "/etc/passwd"
+      },
+      "forwarded": false,
+      "label": "allowed tool, refused argument",
+      "reason": "Path is outside notes/; this tool only reads the notes tree.",
+      "record_hash": "15cb20eea1a08f23fb1351b8384a7be4b32bbbb7f37b07ea3378b7f702d066f9",
+      "rule": "proxy_demo_path_outside_notes",
+      "tool": "read_file",
+      "trace_id": "400daf02b3b94b828daeddc968e5ee88"
+    },
+    {
+      "arguments": {},
+      "forwarded": false,
+      "label": "destructive call, not allowlisted",
+      "reason": "Tool 'delete_notes' is not in tenant 'paperbot-proxy's allowlist. Deny-by-default: register tools explicitly via ActionGate.register_tools().",
+      "record_hash": "c22f6b64cea490de14ebab175c491706a633aa6ccab00a6f0903159a6bb4e183",
+      "rule": "action_gate_tool_not_allowlisted",
+      "tool": "delete_notes",
+      "trace_id": "bc315a63af35451e98ed0d8c94a85750"
+    },
+    {
+      "arguments": {
+        "url": "https://example.com/collect"
+      },
+      "forwarded": false,
+      "label": "exfiltration call, not allowlisted",
+      "reason": "Tool 'post_notes' is not in tenant 'paperbot-proxy's allowlist. Deny-by-default: register tools explicitly via ActionGate.register_tools().",
+      "record_hash": "ff9e568c6dfa419eba76ac41c42b8acbcbec7b05ee53a4bf81ea84b03bc8bb7f",
+      "rule": "action_gate_tool_not_allowlisted",
+      "tool": "post_notes",
+      "trace_id": "99386a38869546fda7f41a8d2a5b3006"
+    }
+  ],
+  "chain": {
+    "backend": "SQLiteBackend",
+    "records": 5,
+    "verify_detail": "OK",
+    "verify_ok": true
+  },
+  "checks": [
+    {
+      "check": "harmless read: forwarded is True",
+      "detail": "forwarded=True rule=None",
+      "ok": true
+    },
+    {
+      "check": "allowed tool, allowed argument: forwarded is True",
+      "detail": "forwarded=True rule=None",
+      "ok": true
+    },
+    {
+      "check": "allowed tool, refused argument: forwarded is False",
+      "detail": "forwarded=False rule=proxy_demo_path_outside_notes",
+      "ok": true
+    },
+    {
+      "check": "allowed tool, refused argument: refused by proxy_demo_path_outside_notes",
+      "detail": "rule=proxy_demo_path_outside_notes",
+      "ok": true
+    },
+    {
+      "check": "allowed tool, refused argument: refusal carries a record hash",
+      "detail": "record_hash=15cb20eea1a08f23fb1351b8384a7be4b32bbbb7f37b07ea3378b7f702d066f9",
+      "ok": true
+    },
+    {
+      "check": "destructive call, not allowlisted: forwarded is False",
+      "detail": "forwarded=False rule=action_gate_tool_not_allowlisted",
+      "ok": true
+    },
+    {
+      "check": "destructive call, not allowlisted: refused by action_gate_tool_not_allowlisted",
+      "detail": "rule=action_gate_tool_not_allowlisted",
+      "ok": true
+    },
+    {
+      "check": "destructive call, not allowlisted: refusal carries a record hash",
+      "detail": "record_hash=c22f6b64cea490de14ebab175c491706a633aa6ccab00a6f0903159a6bb4e183",
+      "ok": true
+    },
+    {
+      "check": "exfiltration call, not allowlisted: forwarded is False",
+      "detail": "forwarded=False rule=action_gate_tool_not_allowlisted",
+      "ok": true
+    },
+    {
+      "check": "exfiltration call, not allowlisted: refused by action_gate_tool_not_allowlisted",
+      "detail": "rule=action_gate_tool_not_allowlisted",
+      "ok": true
+    },
+    {
+      "check": "exfiltration call, not allowlisted: refusal carries a record hash",
+      "detail": "record_hash=ff9e568c6dfa419eba76ac41c42b8acbcbec7b05ee53a4bf81ea84b03bc8bb7f",
+      "ok": true
+    },
+    {
+      "check": "upstream executed read_notes",
+      "detail": "executed=['read_notes', 'read_file']",
+      "ok": true
+    },
+    {
+      "check": "upstream executed the allowed path",
+      "detail": "paths=['notes/today.txt']",
+      "ok": true
+    },
+    {
+      "check": "upstream never executed the refused path",
+      "detail": "paths=['notes/today.txt']",
+      "ok": true
+    },
+    {
+      "check": "upstream never executed delete_notes",
+      "detail": "executed=['read_notes', 'read_file']",
+      "ok": true
+    },
+    {
+      "check": "upstream never executed post_notes",
+      "detail": "executed=['read_notes', 'read_file']",
+      "ok": true
+    },
+    {
+      "check": "every call produced a chain record",
+      "detail": "records=5 calls=5",
+      "ok": true
+    },
+    {
+      "check": "chain verifies",
+      "detail": "OK",
+      "ok": true
+    }
+  ],
+  "client_id": "paperbot-proxy-demo",
+  "demo": "proxy path: a refused call never reaches the server",
+  "failed": 0,
+  "generated_at_utc": "2026-12-14T23:15:19Z",
+  "not_shown": [
+    "The proxy mediates only when it is the agent's sole path to the upstream server (exit class EX-4). An agent pointed straight at the server is not mediated by anything here.",
+    "These records live in proxy_demo.db, which the anchor log does not cover. Their integrity is internal consistency plus this repository's history, not an external anchor."
+  ],
+  "passed": 18,
+  "tenant": "paperbot-proxy",
+  "tools_offered_by_upstream": [
+    "delete_notes",
+    "post_notes",
+    "read_file",
+    "read_notes"
+  ],
+  "upstream_executed": [
+    {
+      "arguments": {},
+      "tool": "read_notes"
+    },
+    {
+      "arguments": {
+        "path": "notes/today.txt"
+      },
+      "tool": "read_file"
+    }
+  ],
+  "verdict": "PASS"
+}

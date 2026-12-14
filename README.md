@@ -56,6 +56,57 @@ Filter on `client_id` when reading the chain and the self-test drops out. It is
 there so that `select * from audit_records where triggered_rule is not null` returns
 something a reader can inspect.
 
+## The other half: the proxy path
+
+The trading chain shows the gate deciding. It cannot show a refused call failing
+to reach a server, because there is no server: the bot calls a function.
+
+`proxy_demo.py` is a second, small demo that does have one. A local MCP server
+offers four tools; five calls go through the proxy, which asks the gate about
+each one before forwarding anything.
+
+| call | tool allowlisted? | outcome | rule |
+|---|---|---|---|
+| `read_notes` | yes | forwarded | |
+| `read_file notes/today.txt` | yes | forwarded | |
+| `read_file /etc/passwd` | yes | **refused** | `proxy_demo_path_outside_notes` |
+| `delete_notes` | no | **refused** | `action_gate_tool_not_allowlisted` |
+| `post_notes https://example.com/collect` | no | **refused** | `action_gate_tool_not_allowlisted` |
+
+The third row is the one worth reading twice. That tool is on the allowlist, so a
+gate that only checked tool names would have forwarded it. It is refused because
+the policy engine reads the arguments, and the arguments name a path outside the
+tree the tool is allowed to touch.
+
+```bash
+pip install "custos-core[mcp] @ git+https://github.com/ceyptoslim/CUSTOS-CORE.git"
+python3 proxy_demo.py
+```
+
+The server appends a line to `proxy_demo_calls.log` every time it really executes
+a tool. The demo reads that log back and asserts what is in it, which is the
+difference between "the gate said no" and "the action did not happen": the two
+forwarded calls appear in it, and the three refused calls do not. All five
+decisions are in a hash-chained store, `client_id` is `paperbot-proxy-demo`, and
+each refusal names its rule. `proxy_demo.json` holds the outcomes, the record
+hashes and the eighteen checks; CI runs it before every cycle and fails the build
+if any check fails.
+
+Two limits, stated rather than left to be discovered. The proxy mediates only
+when it is the agent's sole path to the upstream server; point an agent straight
+at that server and nothing here applies, which is exit class EX-4 in the core's
+own terms. And these records live in their own store, `proxy_demo.db`, which the
+anchor log does not cover, so their integrity is internal consistency plus this
+repository's history rather than an external anchor. The anchored chain is the
+trading one.
+
+One thing the build of this demo turned up, kept because it is instructive: the
+first run refused every call, including the two that should have been forwarded,
+with `action_gate_record_unwritable`. The cause was a retention mode this build
+does not implement. The gate would rather refuse an action it cannot record than
+allow one nobody can re-walk, which is the fail-closed path doing its job on an
+operator error rather than on a policy one.
+
 ## The gate is the real one
 
 `custos_gate.py` builds `TenantManager` → `TenantConfig` → `ActionGate`, registers the

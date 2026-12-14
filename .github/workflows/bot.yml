@@ -33,13 +33,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      # The [mcp] extra is what the proxy demo needs; the bot itself does not.
       - name: Install the gate
-        run: pip install "git+https://github.com/ceyptoslim/CUSTOS-CORE.git"
+        run: pip install "custos-core[mcp] @ git+https://github.com/ceyptoslim/CUSTOS-CORE.git"
 
       # Runs before the cycle, on no network, so a regression in P7 fails the
       # build rather than quietly changing what the record means.
       - name: P7 self-test
         run: python3 test_p7.py
+
+      # The other half of the claim: a refused call never reaches the server.
+      # Runs on no network, in its own store, and fails the build if any of the
+      # three refused calls turns up in the upstream server's own call log.
+      - name: Proxy demo
+        run: python3 proxy_demo.py
 
       - name: Run one paper cycle
         run: python3 bot.py --once --state state.json --verbose --no-anchor
@@ -53,7 +60,7 @@ jobs:
 
       # `content/` holds the published request preimages. Without them in the
       # repository P7 can only report that nothing is instrumented.
-      - name: Commit the state, the audit store, the preimages and the verdicts
+      - name: Commit the state, the audit store, the preimages, the demo and the verdicts
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "nothing to commit"
