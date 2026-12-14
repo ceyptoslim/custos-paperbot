@@ -1923,6 +1923,141 @@
       "ts": "2026-12-14T20:06:18Z",
       "kind": "cycle",
       "detail": "equity 263.98 -> 263.98 | open 0 | entered 0 | candidates 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 28 solana"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop SILKROAD: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop HamX: liquidity 15505"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop Hamsey: liquidity 23431"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop ALTAR: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop Win: liquidity 12015"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop FULCRUM: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop MONOLITH: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop YOKE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop BOGLINS: liquidity 7303"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop Rise: liquidity 1643"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop PQC: liquidity 4557"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop ket: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop MAGNET: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop TERRAZZO: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop entropy: liquidity 2185"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop DRKT: liquidity 9305"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop ENDEX: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop TrenchWrap: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop Phantom: liquidity 5824"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop Dax: liquidity 2716"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop FREN: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop LAST: liquidity 15120"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "drop SI: liquidity 1634"
+    },
+    {
+      "ts": "2026-12-14T23:15:52Z",
+      "kind": "scan",
+      "detail": "28 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-14T23:15:53Z",
+      "kind": "deny",
+      "detail": "HAMX $26.39 action_gate_record_unwritable: The decision could not be recorded, so the allow does not stand.  rec="
+    },
+    {
+      "ts": "2026-12-14T23:15:53Z",
+      "kind": "cycle",
+      "detail": "equity 263.98 -> 263.98 | open 0 | entered 0 | candidates 1"
     }
   ]
 }
