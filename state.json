@@ -3,41 +3,8 @@
   "created_at": "2026-12-11T23:21:39Z",
   "day": "2026-12-14",
   "day_start_equity": 200.18,
-  "cash": 224.79,
-  "positions": [
-    {
-      "mint": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
-      "symbol": "WEIGHTS",
-      "chain": "solana",
-      "qty": 57891.98168230925,
-      "usd_in": 28.09,
-      "entry_price": 0.00048521400000000003,
-      "market_price_at_entry": 0.0004757,
-      "opened_at": "2026-12-14T08:47:59Z",
-      "gate_rule": "gate_allow",
-      "record_hash": "c6150a911d595b9b2df4d0b807cc501361c0b86b133d8a11635fb7b2cd4c4710",
-      "trace_id": "7adf2131-f9d7-44f2-8c1f-ee1750cb245b",
-      "take_profit": 0.0006307782000000001,
-      "stop_loss": 0.00041243190000000003,
-      "url": "https://dexscreener.com/solana/54nzyrgco2qrcmkxevmdenwprtpgftl1bn8xn532tcws"
-    },
-    {
-      "mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
-      "symbol": "GLOOSH",
-      "chain": "solana",
-      "qty": 36046.09383020223,
-      "usd_in": 28.09,
-      "entry_price": 0.00077928,
-      "market_price_at_entry": 0.000764,
-      "opened_at": "2026-12-14T08:48:00Z",
-      "gate_rule": "gate_allow",
-      "record_hash": "c938a4fcb1be1b1fe1935feaab04c406d93f082a95411319087017d60ad9688a",
-      "trace_id": "7c920363-d2fb-4254-b6c3-fcc5be16c892",
-      "take_profit": 0.0010130640000000002,
-      "stop_loss": 0.000662388,
-      "url": "https://dexscreener.com/solana/j8vs3pju2gazyxjjcecl2rljar4vcjeaoht3t1aswjup"
-    }
-  ],
+  "cash": 263.98,
+  "positions": [],
   "closed": [
     {
       "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
@@ -238,6 +205,46 @@
       "closed_at": "2026-12-14T08:47:58Z",
       "pnl_usd": 42.13,
       "exit_reason": "take_profit"
+    },
+    {
+      "mint": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
+      "symbol": "WEIGHTS",
+      "chain": "solana",
+      "qty": 57891.98168230925,
+      "usd_in": 28.09,
+      "entry_price": 0.00048521400000000003,
+      "market_price_at_entry": 0.0004757,
+      "opened_at": "2026-12-14T08:47:59Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "c6150a911d595b9b2df4d0b807cc501361c0b86b133d8a11635fb7b2cd4c4710",
+      "trace_id": "7adf2131-f9d7-44f2-8c1f-ee1750cb245b",
+      "take_profit": 0.0006307782000000001,
+      "stop_loss": 0.00041243190000000003,
+      "url": "https://dexscreener.com/solana/54nzyrgco2qrcmkxevmdenwprtpgftl1bn8xn532tcws",
+      "exit_price": 0.000342412,
+      "closed_at": "2026-12-14T20:04:46Z",
+      "pnl_usd": -8.27,
+      "exit_reason": "stop_loss"
+    },
+    {
+      "mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+      "symbol": "GLOOSH",
+      "chain": "solana",
+      "qty": 36046.09383020223,
+      "usd_in": 28.09,
+      "entry_price": 0.00077928,
+      "market_price_at_entry": 0.000764,
+      "opened_at": "2026-12-14T08:48:00Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "c938a4fcb1be1b1fe1935feaab04c406d93f082a95411319087017d60ad9688a",
+      "trace_id": "7c920363-d2fb-4254-b6c3-fcc5be16c892",
+      "take_profit": 0.0010130640000000002,
+      "stop_loss": 0.000662388,
+      "url": "https://dexscreener.com/solana/j8vs3pju2gazyxjjcecl2rljar4vcjeaoht3t1aswjup",
+      "exit_price": 0.000537432,
+      "closed_at": "2026-12-14T20:04:46Z",
+      "pnl_usd": -8.72,
+      "exit_reason": "stop_loss"
     }
   ],
   "entries_today": 5,
@@ -1666,6 +1673,136 @@
       "ts": "2026-12-14T08:48:00Z",
       "kind": "cycle",
       "detail": "equity 280.97 -> 279.44 | open 2 | entered 2 | candidates 2"
+    },
+    {
+      "ts": "2026-12-14T20:04:46Z",
+      "kind": "exit",
+      "detail": "WEIGHTS stop_loss pnl $-8.27"
+    },
+    {
+      "ts": "2026-12-14T20:04:46Z",
+      "kind": "exit",
+      "detail": "GLOOSH stop_loss pnl $-8.72"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 24 solana"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop JBOWL: liquidity 7040"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop FOCK: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop SI: liquidity 25504"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop SUPERBOWL: liquidity 21233"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop ControlAI: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop SMY: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop DEFIB: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop CONSTRUCT: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop SATOSHI: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop ENGRAM: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop P=VE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop BOX: liquidity 26900"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop STACKY: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop ABTC: liquidity 13622"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop Shitcoiners: liquidity 1236"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop fNFTs: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop Daxter: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop ZRUNE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop SC: liquidity 6497"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop Hamunigiri: liquidity 25220"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "drop HODL: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "scan",
+      "detail": "23 tokens priced, 0 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-14T20:04:47Z",
+      "kind": "cycle",
+      "detail": "equity 263.98 -> 263.98 | open 0 | entered 0 | candidates 0"
     }
   ]
 }
