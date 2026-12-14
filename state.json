@@ -1,10 +1,59 @@
 {
   "paper": true,
   "created_at": "2026-12-11T23:21:39Z",
-  "day": "2026-12-13",
-  "day_start_equity": 263.96,
-  "cash": 200.18,
-  "positions": [],
+  "day": "2026-12-14",
+  "day_start_equity": 200.18,
+  "cash": 140.15,
+  "positions": [
+    {
+      "mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+      "symbol": "GLOOSH",
+      "chain": "solana",
+      "qty": 83907.81462285513,
+      "usd_in": 20.01,
+      "entry_price": 0.000238476,
+      "market_price_at_entry": 0.0002338,
+      "opened_at": "2026-12-14T05:54:00Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "44896370d5716fb425120219c41462d08b327806ed4d911bdd125df5ba347bf4",
+      "trace_id": "7850cdb9-fda7-493c-9853-5072e0f756df",
+      "take_profit": 0.0003100188,
+      "stop_loss": 0.0002027046,
+      "url": "https://dexscreener.com/solana/j8vs3pju2gazyxjjcecl2rljar4vcjeaoht3t1aswjup"
+    },
+    {
+      "mint": "4QyhbX5xgY58VD9ZcXVJxbuiBTjLJeZsWDgmgg3mpump",
+      "symbol": "UGR",
+      "chain": "solana",
+      "qty": 13632.833258390225,
+      "usd_in": 20.01,
+      "entry_price": 0.00146778,
+      "market_price_at_entry": 0.001439,
+      "opened_at": "2026-12-14T05:54:00Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "6eb01bb62d814d33bec7341450687c793ce06f6df44f3fcf2af65dac629e758d",
+      "trace_id": "9c55776a-7448-40a7-a421-bc4b98217c0e",
+      "take_profit": 0.001908114,
+      "stop_loss": 0.0012476129999999998,
+      "url": "https://dexscreener.com/solana/aefg3vyw2jpc4bazvaaevvicevwmzr3vkehqqxhjwg52"
+    },
+    {
+      "mint": "8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump",
+      "symbol": "BCAT",
+      "chain": "solana",
+      "qty": 164992.82639885222,
+      "usd_in": 20.01,
+      "entry_price": 0.000121278,
+      "market_price_at_entry": 0.0001189,
+      "opened_at": "2026-12-14T05:54:01Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "06dc7529b4c0b64eef08e762030743516b1b417c45c8aba75d109967238238e0",
+      "trace_id": "43cd5e0e-08d5-45cf-b14c-378d5bc0838e",
+      "take_profit": 0.0001576614,
+      "stop_loss": 0.0001030863,
+      "url": "https://dexscreener.com/solana/gvvyyhrkifset88khjaqjrrbpy6mcevksrviv8fkwp7t"
+    }
+  ],
   "closed": [
     {
       "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
@@ -147,7 +196,7 @@
       "exit_reason": "stop_loss"
     }
   ],
-  "entries_today": 2,
+  "entries_today": 3,
   "log": [
     {
       "ts": "2026-12-11T23:21:39Z",
@@ -1118,6 +1167,161 @@
       "ts": "2026-12-13T19:39:12Z",
       "kind": "cycle",
       "detail": "equity 200.18 -> 200.18 | open 0 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "day_roll",
+      "detail": "new trading day; counters reset"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 28 solana"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop ADA: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop Pench: liquidity 8392"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop openweights: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop KNEL: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop ELON: liquidity 4788"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop PUNE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop PATHS: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop margin: liquidity 1901"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop Thingy-Bob: liquidity 8704"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop MIND: liquidity 1"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop RUNE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop GOLD: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop WEIGHTS: liquidity 18674"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop kitchen: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop WEIGHTS: liquidity 3176"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop SMASH: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop PWT: volume 21410"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop ANIME: liquidity 236"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop UNKNOWN: liquidity 2508"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop ADELIE: liquidity 1211"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop WST: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop Win: liquidity 2019"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop MEOW: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "drop MOO: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:53:59Z",
+      "kind": "scan",
+      "detail": "28 tokens priced, 3 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-14T05:54:00Z",
+      "kind": "enter",
+      "detail": "GLOOSH $20.01 at 0.00023848 (market 0.00023380, slippage 2.0%) rec=44896370d5716fb4"
+    },
+    {
+      "ts": "2026-12-14T05:54:00Z",
+      "kind": "enter",
+      "detail": "UGR $20.01 at 0.00146778 (market 0.00143900, slippage 2.0%) rec=6eb01bb62d814d33"
+    },
+    {
+      "ts": "2026-12-14T05:54:01Z",
+      "kind": "enter",
+      "detail": "BCAT $20.01 at 0.00012128 (market 0.00011890, slippage 2.0%) rec=06dc7529b4c0b64e"
+    },
+    {
+      "ts": "2026-12-14T05:54:01Z",
+      "kind": "cycle",
+      "detail": "equity 200.18 -> 200.18 | open 3 | entered 3 | candidates 3"
     }
   ]
 }
