@@ -1322,6 +1322,156 @@
       "ts": "2026-12-14T05:54:01Z",
       "kind": "cycle",
       "detail": "equity 200.18 -> 200.18 | open 3 | entered 3 | candidates 3"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 28 solana"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop ADA: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop Pench: liquidity 8366"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop openweights: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop KNEL: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop ELON: liquidity 4934"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop PUNE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop PATHS: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop margin: liquidity 1901"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop Thingy-Bob: liquidity 8971"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop MIND: liquidity 1"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop RUNE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop GOLD: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop WEIGHTS: liquidity 19199"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop kitchen: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop WEIGHTS: liquidity 3216"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop SMASH: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop PWT: volume 21410"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop ANIME: liquidity 236"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop UNKNOWN: liquidity 2508"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop ADELIE: liquidity 1208"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop WST: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop Win: liquidity 2019"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop MEOW: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "drop MOO: liquidity 0"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "scan",
+      "detail": "28 tokens priced, 3 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-14T05:54:32Z",
+      "kind": "state_deny",
+      "detail": "GLOOSH $19.88 state_max_open_positions: already holding 3"
+    },
+    {
+      "ts": "2026-12-14T05:54:33Z",
+      "kind": "state_deny",
+      "detail": "UGR $19.88 state_max_open_positions: already holding 3"
+    },
+    {
+      "ts": "2026-12-14T05:54:33Z",
+      "kind": "state_deny",
+      "detail": "BCAT $19.88 state_max_open_positions: already holding 3"
+    },
+    {
+      "ts": "2026-12-14T05:54:33Z",
+      "kind": "cycle",
+      "detail": "equity 198.80 -> 198.80 | open 3 | entered 0 | candidates 3"
     }
   ]
 }
