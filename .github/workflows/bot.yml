@@ -1,8 +1,10 @@
 name: paper-bot
 
-# One cycle per run. Hourly keeps the dashboard moving without filling the
-# history with commits. A late or missed run is harmless: the next cycle
-# re-marks open positions from live prices before deciding anything.
+# One cycle per run. Hourly is what this asks for; GitHub's scheduler is
+# best-effort and delivers fewer runs than the cron implies on a quiet
+# repository, so treat the interval as approximate. A late or missed run is
+# harmless: the next cycle re-marks open positions from live prices before
+# deciding anything.
 #
 # Anchoring is deliberately NOT done here. Writing the anchor log means a
 # credential that can write a second repository, and where that credential

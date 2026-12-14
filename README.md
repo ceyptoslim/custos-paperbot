@@ -113,10 +113,13 @@ The bot itself needs only the standard library; the gate needs `custos-core`.
 3. Open **Actions**, select **paper-bot**, then **Run workflow** once.
 4. Turn on **Settings → Pages → Deploy from a branch → main / root** to see the
    dashboard at `https://<you>.github.io/<repo>/`.
-5. The workflow then runs every 15 minutes and commits `state.json`.
+5. The workflow then runs hourly and commits `state.json` and `audit.db`.
 
-GitHub's scheduler is best-effort and can run late; a late run is harmless because
-positions are re-marked from live prices on every cycle.
+GitHub's scheduler is best-effort. It queues the run and may delay it, and under
+load it can drop one, so the interval below is what the workflow asks for rather
+than what you should expect. This repository asks for hourly. In its first two
+days it got three runs, which is roughly twice a day. A late run is harmless
+because positions are re-marked from live prices on every cycle.
 
 ## Anchoring: why the chain alone is not enough
 
@@ -129,11 +132,13 @@ hand from a local checkout; the workflow described below does it on its own.
 
 The log keeps itself current. A workflow in
 [`custos-paperbot-anchors`](https://github.com/ceyptoslim/custos-paperbot-anchors)
-runs hourly at :20, reads this repository's published store anonymously, anchors
-the head, and commits to its own repository with its own token. No credential
-that can write a second repository exists anywhere, and the runner lives in the
-anchors repository rather than here, so a store that was rewritten cannot bring
-its own anchoring logic along with it.
+is scheduled hourly at :20, reads this repository's published store anonymously,
+anchors the head, and commits to its own repository with its own token. It runs
+on the same best-effort scheduler, so the anchor trails the store between runs
+rather than tracking it minute by minute. No credential that can write a second
+repository exists anywhere, and the runner lives in the anchors repository
+rather than here, so a store that was rewritten cannot bring its own anchoring
+logic along with it.
 
 Two kinds of record share that repository. Epochs 1 to 999 are head anchors.
 Epochs from 1000 up are policy commits, the digest of the policy set the records
