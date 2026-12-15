@@ -1,8 +1,8 @@
 {
   "paper": true,
   "created_at": "2026-12-11T23:21:39Z",
-  "day": "2026-12-14",
-  "day_start_equity": 200.18,
+  "day": "2026-12-15",
+  "day_start_equity": 263.98,
   "cash": 263.98,
   "positions": [],
   "closed": [
@@ -247,7 +247,7 @@
       "exit_reason": "stop_loss"
     }
   ],
-  "entries_today": 5,
+  "entries_today": 0,
   "log": [
     {
       "ts": "2026-12-11T23:21:39Z",
@@ -2058,6 +2058,131 @@
       "ts": "2026-12-14T23:15:53Z",
       "kind": "cycle",
       "detail": "equity 263.98 -> 263.98 | open 0 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "day_roll",
+      "detail": "new trading day; counters reset"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 23 solana"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop p(Orwell): liquidity 0"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop HOMELESS: liquidity 0"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop EUPHORIA: liquidity 1764"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop assface: liquidity 0"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop Dating: liquidity 2051"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop mossling: liquidity 1547"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop GLOW: liquidity 1919"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop DOLLAR: liquidity 4358"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop Estela: liquidity 2839"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop ROBUX: liquidity 0"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop MEMET: liquidity 1012"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop PROVERS: liquidity 0"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop LOL: liquidity 1466"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop moralfagging: liquidity 5671"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop RUNESHARE: liquidity 1426"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop MINTMIND: liquidity 1402"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop MIND: liquidity 0"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "drop ATTENTION: liquidity 0"
+    },
+    {
+      "ts": "2026-12-15T05:46:11Z",
+      "kind": "scan",
+      "detail": "23 tokens priced, 3 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-15T05:46:12Z",
+      "kind": "deny",
+      "detail": "2HEARTS $26.39 action_gate_record_unwritable: The decision could not be recorded, so the allow does not stand.  rec="
+    },
+    {
+      "ts": "2026-12-15T05:46:12Z",
+      "kind": "deny",
+      "detail": "BASILISK $26.39 action_gate_record_unwritable: The decision could not be recorded, so the allow does not stand.  rec="
+    },
+    {
+      "ts": "2026-12-15T05:46:13Z",
+      "kind": "deny",
+      "detail": "FRENS $26.39 action_gate_record_unwritable: The decision could not be recorded, so the allow does not stand.  rec="
+    },
+    {
+      "ts": "2026-12-15T05:46:13Z",
+      "kind": "cycle",
+      "detail": "equity 263.98 -> 263.98 | open 0 | entered 0 | candidates 3"
     }
   ]
 }
