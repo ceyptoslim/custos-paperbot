@@ -101,6 +101,23 @@ class CustosGate:
         if policy_db:
             os.environ["POLICY_DB_PATH"] = policy_db
 
+        # P7's preimage lives in the content store, and that store opens a SQLite
+        # file inside CONTENT_DIR. Nothing in the core creates the directory, and
+        # nothing here did either. On 2026-12-14 that cost 28 hours: the store went
+        # missing, every proposal was refused as action_gate_record_unwritable, the
+        # gate failed closed and wrote nothing, and the build stayed green while the
+        # chain stopped growing. Create it, then prove it opens, so a broken store
+        # stops the run at startup instead of silently refusing every proposal.
+        try:
+            os.makedirs(CONTENT_DIR, exist_ok=True)
+            content_store_for(TENANT_ID)
+        except Exception as exc:  # noqa: BLE001 - any failure here is fatal
+            raise RuntimeError(
+                f"content store is not usable at {CONTENT_DIR!r}: {exc}. P7 cannot "
+                "publish a request preimage, so every allow would be refused as "
+                "action_gate_record_unwritable. Fix the store before running."
+            ) from exc
+
         self.tm = TenantManager()
         if TENANT_ID not in ("default",):
             self.tm.register(TENANT_ID, TenantConfig(tenant_id=TENANT_ID))

@@ -283,9 +283,11 @@ itself and always agree.
 
 The bot enforces limits the gate cannot see: open positions, cash, percentage of
 equity, and a daily loss kill switch. An ALLOW followed by a refusal from that
-layer is a normal outcome. At the time P7 was written the store held 16 such
-refusals against 12 executions, so treating every unexecuted allow as silent
-execution would have reported 16 documented refusals as tampering.
+layer is a normal outcome. At the time P7 was written the store carried 33 allows
+and a single denial, and no execution record and no refusal record at all: the
+state-layer refusals lived only in state.json, which rotates and which the anchor
+log does not cover. So treating every unexecuted allow as silent execution would
+have reported every one of those refusals as tampering.
 
 So each decision is classified rather than passed or failed:
 
