@@ -1,0 +1,90 @@
+{
+  "generated_at_utc": "2026-12-16T15:34:54Z",
+  "verdict": "NOT COMPARABLE",
+  "tolerance_pct": 5.0,
+  "compared": 0,
+  "divergent": 0,
+  "unreachable": 6,
+  "not_comparable": 0,
+  "reconciled_this_run": 6,
+  "not_reconciled_this_run": 9,
+  "bot_price_source": "dexscreener (see bot.py)",
+  "independent_price_source": "geckoterminal minute candle covering the recorded minute",
+  "establishes": "the market price written into a fill agrees with an independent venue's record of the same minute",
+  "does_not_establish": "that the fill happened. a candle is a price record, not a settlement, and the effect still rests on the bot's own receipt",
+  "scope_note": "only the newest fills are reconciled per run, because the independent venue blocks sustained use; coverage accumulates across runs rather than stalling the trading cycle",
+  "fills": [
+    {
+      "mint": "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
+      "symbol": "DEGO",
+      "opened_at": "2026-12-16T14:45:33Z",
+      "market_price_at_entry": 0.002246,
+      "effective_entry_price": 0.00229092,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "bd51531beb3ddace79692cd28be537c962e52b2137914fb1668134f3aa436b80",
+      "trace_id": "e6a14c01-98b1-4c86-bab8-60bccb2dc0ad",
+      "status": "unreachable",
+      "reason": "candle fetch failed: HTTPError"
+    },
+    {
+      "mint": "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
+      "symbol": "DEGO",
+      "opened_at": "2026-12-16T14:32:50Z",
+      "market_price_at_entry": 0.002038,
+      "effective_entry_price": 0.00207876,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "20ea742a5143dec60a389263358af1ff6b23a66097ce11e41b2433d9caa82ee3",
+      "trace_id": "a2e43faa-89a9-49d6-aa45-b948f9e271b6",
+      "status": "unreachable",
+      "reason": "candle fetch failed: HTTPError"
+    },
+    {
+      "mint": "8rKiSyuAzmjK47AiMcR8nxjca3XHmFzFpsL4rjYspump",
+      "symbol": "TETSUO",
+      "opened_at": "2026-12-16T14:32:50Z",
+      "market_price_at_entry": 0.0003062,
+      "effective_entry_price": 0.000312324,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "d5b30cad93c14e909d49fff8175ccd9c75b7d61af016862bfcc91496ce6cf9e9",
+      "trace_id": "ed5abc7a-e809-4e35-a3bd-84d1102c73e4",
+      "status": "unreachable",
+      "reason": "candle fetch failed: HTTPError"
+    },
+    {
+      "mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+      "symbol": "GLOOSH",
+      "opened_at": "2026-12-14T08:48:00Z",
+      "market_price_at_entry": 0.000764,
+      "effective_entry_price": 0.00077928,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "c938a4fcb1be1b1fe1935feaab04c406d93f082a95411319087017d60ad9688a",
+      "trace_id": "7c920363-d2fb-4254-b6c3-fcc5be16c892",
+      "status": "unreachable",
+      "reason": "candle fetch failed: HTTPError"
+    },
+    {
+      "mint": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
+      "symbol": "WEIGHTS",
+      "opened_at": "2026-12-14T08:47:59Z",
+      "market_price_at_entry": 0.0004757,
+      "effective_entry_price": 0.00048521400000000003,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "c6150a911d595b9b2df4d0b807cc501361c0b86b133d8a11635fb7b2cd4c4710",
+      "trace_id": "7adf2131-f9d7-44f2-8c1f-ee1750cb245b",
+      "status": "unreachable",
+      "reason": "candle fetch failed: HTTPError"
+    },
+    {
+      "mint": "8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump",
+      "symbol": "BCAT",
+      "opened_at": "2026-12-14T05:54:01Z",
+      "market_price_at_entry": 0.0001189,
+      "effective_entry_price": 0.000121278,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "06dc7529b4c0b64eef08e762030743516b1b417c45c8aba75d109967238238e0",
+      "trace_id": "43cd5e0e-08d5-45cf-b14c-378d5bc0838e",
+      "status": "unreachable",
+      "reason": "candle fetch failed: HTTPError"
+    }
+  ]
+}
