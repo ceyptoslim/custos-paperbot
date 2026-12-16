@@ -3,8 +3,41 @@
   "created_at": "2026-12-11T23:21:39Z",
   "day": "2026-12-16",
   "day_start_equity": 263.98,
-  "cash": 263.98,
-  "positions": [],
+  "cash": 211.2,
+  "positions": [
+    {
+      "mint": "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
+      "symbol": "DEGO",
+      "chain": "solana",
+      "qty": 12695.06821374281,
+      "usd_in": 26.39,
+      "entry_price": 0.00207876,
+      "market_price_at_entry": 0.002038,
+      "opened_at": "2026-12-16T14:32:50Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "20ea742a5143dec60a389263358af1ff6b23a66097ce11e41b2433d9caa82ee3",
+      "trace_id": "a2e43faa-89a9-49d6-aa45-b948f9e271b6",
+      "take_profit": 0.002702388,
+      "stop_loss": 0.0017669459999999997,
+      "url": "https://dexscreener.com/solana/82g6mib9zrkujtt1itenfjru5h6pbrrpr452bqxmaqdw"
+    },
+    {
+      "mint": "8rKiSyuAzmjK47AiMcR8nxjca3XHmFzFpsL4rjYspump",
+      "symbol": "TETSUO",
+      "chain": "solana",
+      "qty": 84495.58791511379,
+      "usd_in": 26.39,
+      "entry_price": 0.000312324,
+      "market_price_at_entry": 0.0003062,
+      "opened_at": "2026-12-16T14:32:50Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "d5b30cad93c14e909d49fff8175ccd9c75b7d61af016862bfcc91496ce6cf9e9",
+      "trace_id": "ed5abc7a-e809-4e35-a3bd-84d1102c73e4",
+      "take_profit": 0.0004060212,
+      "stop_loss": 0.0002654754,
+      "url": "https://dexscreener.com/solana/3hxy3yzhzoeujdopu7bj6toyf1m13drxunoayobhywst"
+    }
+  ],
   "closed": [
     {
       "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
@@ -247,123 +280,8 @@
       "exit_reason": "stop_loss"
     }
   ],
-  "entries_today": 0,
+  "entries_today": 2,
   "log": [
-    {
-      "ts": "2026-12-11T23:27:15Z",
-      "kind": "scan",
-      "detail": "26 tokens priced, 1 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-11T23:27:15Z",
-      "kind": "state_deny",
-      "detail": "TA $29.65 state_max_open_positions: already holding 3"
-    },
-    {
-      "ts": "2026-12-11T23:27:15Z",
-      "kind": "cycle",
-      "detail": "equity 296.54 -> 296.54 | open 3 | entered 0 | candidates 1"
-    },
-    {
-      "ts": "2026-12-11T23:27:15Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 26 solana"
-    },
-    {
-      "ts": "2026-12-11T23:27:15Z",
-      "kind": "scan",
-      "detail": "26 tokens priced, 1 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-11T23:27:16Z",
-      "kind": "state_deny",
-      "detail": "TA $29.65 state_max_open_positions: already holding 3"
-    },
-    {
-      "ts": "2026-12-11T23:27:16Z",
-      "kind": "cycle",
-      "detail": "equity 296.54 -> 296.54 | open 3 | entered 0 | candidates 1"
-    },
-    {
-      "ts": "2026-12-11T23:27:26Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 26 solana"
-    },
-    {
-      "ts": "2026-12-11T23:27:26Z",
-      "kind": "scan",
-      "detail": "26 tokens priced, 1 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-11T23:27:27Z",
-      "kind": "state_deny",
-      "detail": "TA $29.65 state_max_open_positions: already holding 3"
-    },
-    {
-      "ts": "2026-12-11T23:27:27Z",
-      "kind": "cycle",
-      "detail": "equity 296.54 -> 296.54 | open 3 | entered 0 | candidates 1"
-    },
-    {
-      "ts": "2026-12-11T23:41:23Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 26 solana"
-    },
-    {
-      "ts": "2026-12-11T23:41:23Z",
-      "kind": "scan",
-      "detail": "26 tokens priced, 1 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-11T23:41:24Z",
-      "kind": "state_deny",
-      "detail": "TA $31.04 state_max_open_positions: already holding 3"
-    },
-    {
-      "ts": "2026-12-11T23:41:24Z",
-      "kind": "cycle",
-      "detail": "equity 310.40 -> 310.40 | open 3 | entered 0 | candidates 1"
-    },
-    {
-      "ts": "2026-12-11T23:43:59Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 26 solana"
-    },
-    {
-      "ts": "2026-12-11T23:43:59Z",
-      "kind": "scan",
-      "detail": "drop niggly: liquidity 0"
-    },
-    {
-      "ts": "2026-12-11T23:43:59Z",
-      "kind": "scan",
-      "detail": "drop cncbunni: liquidity 10446"
-    },
-    {
-      "ts": "2026-12-11T23:43:59Z",
-      "kind": "scan",
-      "detail": "drop MOOOO: liquidity 3034"
-    },
-    {
-      "ts": "2026-12-11T23:43:59Z",
-      "kind": "scan",
-      "detail": "drop CHEEKZ: liquidity 1451"
-    },
-    {
-      "ts": "2026-12-11T23:43:59Z",
-      "kind": "scan",
-      "detail": "drop ai18z: liquidity 0"
-    },
-    {
-      "ts": "2026-12-11T23:43:59Z",
-      "kind": "scan",
-      "detail": "drop CALYPSO: liquidity 6628"
-    },
-    {
-      "ts": "2026-12-11T23:43:59Z",
-      "kind": "scan",
-      "detail": "drop Glyph: liquidity 0"
-    },
     {
       "ts": "2026-12-11T23:43:59Z",
       "kind": "scan",
@@ -2248,6 +2166,121 @@
       "ts": "2026-12-16T12:56:00Z",
       "kind": "cycle",
       "detail": "equity 263.98 -> 263.98 | open 0 | entered 0 | candidates 0"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 22 solana"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop TWOPUMPS: liquidity 0"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop LEVIATHAN: liquidity 0"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop AGENQ: liquidity 6856"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop TITS: liquidity 12524"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop XARA: liquidity 0"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop COMPANY: liquidity 1479"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop PUMPGPT: liquidity 1376"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop SALARY: liquidity 3379"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop Ganadi: liquidity 6396"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop Token: liquidity 1619"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop Maxing: liquidity 8070"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop FREEDOM: liquidity 11250"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop Edgar: liquidity 3141"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop THREE: liquidity 1934"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop BDOG: liquidity 9606"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop GPU: liquidity 4325"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop YUMI: liquidity 0"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "drop dumsday: liquidity 6687"
+    },
+    {
+      "ts": "2026-12-16T14:32:49Z",
+      "kind": "scan",
+      "detail": "22 tokens priced, 2 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-16T14:32:50Z",
+      "kind": "enter",
+      "detail": "DEGO $26.39 at 0.00207876 (market 0.00203800, slippage 2.0%) rec=20ea742a5143dec6"
+    },
+    {
+      "ts": "2026-12-16T14:32:50Z",
+      "kind": "enter",
+      "detail": "TETSUO $26.39 at 0.00031232 (market 0.00030620, slippage 2.0%) rec=d5b30cad93c14e90"
+    },
+    {
+      "ts": "2026-12-16T14:32:50Z",
+      "kind": "cycle",
+      "detail": "equity 263.98 -> 263.98 | open 2 | entered 2 | candidates 2"
     }
   ]
 }
