@@ -1,0 +1,28 @@
+{
+  "definition_version": "v1",
+  "published_utc": "2026-12-16T15:20:00Z",
+  "purpose": "Define, exactly and reproducibly, the six counts a reader needs to judge completeness of the paper bot record. A scalar would let a reader compute completeness against a denominator that omits the class where the bot actually refuses, so the tuple is published whole.",
+  "sources": {
+    "audit.db": "the hash-chained store, table audit_records, one row per record",
+    "state.json": "the bot's own state file, committed beside the store"
+  },
+  "counts": {
+    "decisions": "audit_records where action in ('allow','deny') and client_id != 'paperbot-selftest'",
+    "allows": "audit_records where action = 'allow' and client_id != 'paperbot-selftest'",
+    "gate_refusals": "audit_records where action = 'deny' and client_id != 'paperbot-selftest', PLUS state.json gate_refusals.count, which counts refusals the gate could not record and which therefore never reach the store",
+    "state_refusals": "audit_records where action = 'refuse'",
+    "executions": "audit_records where action = 'execute'",
+    "fills": "state.json log entries where kind = 'enter'"
+  },
+  "excluded": {
+    "selftest_records": "audit_records where client_id = 'paperbot-selftest'. Published separately rather than dropped, because the only gate refusal in the early series is a self-test and a reader must be able to subtract it.",
+    "rotated_log_entries": "state.json log keeps the newest 400 entries. Counts taken from the log are lower bounds for any period before the oldest retained entry; counts taken from audit_records are not affected."
+  },
+  "identities_that_must_hold": [
+    "decisions = allows + gate_refusals_on_chain. Both sides exclude client_id 'paperbot-selftest', which is reported separately and is not a decision the bot made on its own behalf.",
+    "executions <= allows, because an allow that was not executed is either a state refusal or a decision with no visible outcome.",
+    "fills and executions agree only from 2026-12-14T14:32:00Z onward, when execute records were introduced. Before that date a fill exists with no execute record, and P7 reports those decisions as not instrumented rather than as divergent. fills is therefore greater than executions over the whole series by exactly the number of pre-instrumentation fills."
+  ],
+  "known_gap": "gate_refusals combines a chain count with a state count. The state half is operator-written and therefore testimony, not evidence. It is included because excluding it would hide the class of refusal that produced a 28-hour silent outage on 2026-12-14, and it is labelled so a reader can discount it. Separately, fills is read from a rotating log and executions from the store, so the two are not a matched pair before 2026-12-14; that is stated in the identities rather than smoothed away.",
+  "reproduce": "python3 metrics/counter.py --audit-db audit.db --state state.json"
+}

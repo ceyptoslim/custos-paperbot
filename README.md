@@ -340,6 +340,30 @@ injection above, two outcomes for one decision, a decision with no preimage, a l
 outcome, a receipt joined to the wrong decision, and a rewritten body. The last four
 are the ones that would otherwise pass.
 
+## The counter, and the price half
+
+A reader cannot check a number whose definition lives in prose. `metrics/counter-definition-v1.json` is
+that definition, versioned, and its sha256 travels inside the anchor's gate block, so a holder can anchor
+the definition and not only the counts taken under it. `metrics/counter.py` computes the tuple from the
+store and the state and writes `metrics/counter.json` every cycle. It publishes six figures rather than
+one, because a single number lets a reader compute completeness against a denominator that leaves out
+the class where the bot actually refuses.
+
+The definition states the identities that must hold and the two places they do not: `fills` exceeds
+`executions` by the number of fills that predate execute records on 2026-12-14, and `gate_refusals` adds
+an operator-written count from `state.json` to the chain count, because a refusal the gate could not
+record never reaches the chain. That second half is testimony rather than evidence, and it is labelled.
+
+`reconcile.py` gives the effect a second reporter for price. The bot prices from DexScreener; this asks
+GeckoTerminal for the minute candle covering each fill and compares it against the market price the bot
+recorded, on the pool the fill itself names, so both reporters price the same market. Across six fills the
+agreement was 0.35%, 0.58%, 3.4%, 3.9% and 3.4%, with one token unpriceable because GeckoTerminal does
+not index the pool the fill used. It is reported as unreachable rather than compared against a different
+pool, which is what produced a false 20% divergence before that rule was added.
+
+What it does not show: a matching mark establishes the price, not the fill. Nothing here witnesses that
+the swap occurred, and the receipt for that is still the actor's own testimony.
+
 ## What this does not show
 
 - Fills are simulated at the last traded price plus a fixed slippage assumption,

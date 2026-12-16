@@ -1,0 +1,29 @@
+{
+  "generated_at_utc": "2026-12-16T15:15:22Z",
+  "definition": {
+    "version": "v1",
+    "file": "metrics/counter-definition-v1.json",
+    "sha256": "2dd5981762f139464211ffe506f2a1c9164c4d55a0ca155d8db4ed095d03e39e"
+  },
+  "counts": {
+    "decisions": 36,
+    "allows": 36,
+    "gate_refusals": 0,
+    "state_refusals": 0,
+    "executions": 3,
+    "fills": 12
+  },
+  "components": {
+    "gate_refusals_on_chain": 0,
+    "gate_refusals_unrecorded": 0,
+    "gate_refusal_counter_since": "2026-12-16T14:45:32Z",
+    "selftest_records": 1,
+    "log_entries_retained": 400,
+    "store_head": "6b4ccffcfb3ffff9f47f254b48f14ff80af2056f380143177ddf2dbd7221e632"
+  },
+  "notes": [
+    "gate_refusals adds a chain count to a state count. The state half is operator-written testimony, labelled so it can be discounted.",
+    "fills is taken from state.json, whose log keeps the newest 400 entries, so it is a lower bound before that horizon.",
+    "selftest_records is published rather than subtracted, so the one early gate refusal that is a self-test stays visible."
+  ]
+}

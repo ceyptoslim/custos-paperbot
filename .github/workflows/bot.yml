@@ -48,6 +48,18 @@ jobs:
       - name: Proxy demo
         run: python3 proxy_demo.py
 
+      # The six counts, computed from the store and the state rather than typed
+      # into a README. The definition travels with its sha256 so a reader can
+      # anchor the definition and not only today's numbers.
+      - name: Compute the counter tuple
+        run: python3 metrics/counter.py
+
+      # The price half of the effect, checked against a venue the bot does not
+      # use. Writes its own verdict file; unreachable venues are reported as
+      # unreachable rather than silently omitted.
+      - name: Reconcile fills against an independent mark
+        run: python3 reconcile.py
+
       - name: Run one paper cycle
         run: python3 bot.py --once --state state.json --verbose --no-anchor
 
