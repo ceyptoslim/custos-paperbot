@@ -87,8 +87,21 @@ def empty_state():
 def load_state(path):
     if os.path.exists(path):
         with open(path) as f:
-            return json.load(f)
-    return empty_state()
+            state = json.load(f)
+    else:
+        state = empty_state()
+    # A gate refusal the gate could not record leaves no trace in the chain, so
+    # this count is the only thing that can say "the gate was refusing" while the
+    # store stood still. It travels into the anchor. Present from the first cycle
+    # that runs this code, so a zero in an epoch is an observation and not a
+    # missing key.
+    state.setdefault("gate_refusals", {
+        "count": 0,
+        "last_rule": None,
+        "last_at": None,
+        "since": iso(now()),
+    })
+    return state
 
 
 def save_state(path, state):
@@ -377,6 +390,14 @@ def run_cycle(state_path, verbose=False):
 
         if not verdict["allowed"]:
             rec = (verdict.get("record_hash") or "")[:16]
+            # A monotonic count of gate refusals, kept because a refusal the gate
+            # could not record leaves no trace in the chain at all. The anchor
+            # carries this count so a repeated chain_length with a rising count
+            # reads as a gate that is refusing rather than a store that is quiet.
+            gr = state.setdefault("gate_refusals", {"count": 0, "last_rule": None, "last_at": None})
+            gr["count"] = int(gr.get("count", 0)) + 1
+            gr["last_rule"] = verdict["rule"]
+            gr["last_at"] = iso(now())
             log(state, "deny",
                 f"{cand['symbol']} ${usd:.2f} {verdict['rule']}: {verdict['reason']} rec={rec}")
             if verbose:
