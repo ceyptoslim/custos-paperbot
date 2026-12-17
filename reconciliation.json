@@ -1,19 +1,45 @@
 {
-  "generated_at_utc": "2026-12-17T02:00:31Z",
+  "generated_at_utc": "2026-12-17T07:51:18Z",
   "verdict": "NOT COMPARABLE",
   "tolerance_pct": 5.0,
   "compared": 0,
   "divergent": 0,
-  "unreachable": 6,
+  "agree": 0,
+  "unreachable": 2,
+  "deferred": 19,
   "not_comparable": 0,
-  "reconciled_this_run": 6,
-  "not_reconciled_this_run": 13,
+  "fetched_this_run": 2,
+  "fills_total": 21,
   "bot_price_source": "dexscreener (see bot.py)",
-  "independent_price_source": "geckoterminal minute candle covering the recorded minute",
+  "independent_price_source": "geckoterminal minute candle, on the pool the fill names",
   "establishes": "the market price written into a fill agrees with an independent venue's record of the same minute",
   "does_not_establish": "that the fill happened. a candle is a price record, not a settlement, and the effect still rests on the bot's own receipt",
-  "scope_note": "only the newest fills are reconciled per run, because the independent venue blocks sustained use; coverage accumulates across runs rather than stalling the trading cycle",
+  "coverage_note": "verdicts accumulate across runs because the independent venue blocks sustained use; a deferred or unreachable fill is retried later and is not a result",
   "fills": [
+    {
+      "mint": "EcuqMJ3d56KhArgYaFt8XmacEgV7Hg8jQyHgDEPWpump",
+      "symbol": "BI",
+      "opened_at": "2026-12-17T02:00:32Z",
+      "market_price_at_entry": 0.0001419,
+      "effective_entry_price": 0.00014473800000000002,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "fb1dd8e3721541f3bc5795dcf40ff905964cac59dd268c20919c628ef2484029",
+      "trace_id": "5bb40087-1e1e-41aa-976f-84ea62b62dd7",
+      "status": "unreachable",
+      "reason": "candle fetch failed: HTTP 404"
+    },
+    {
+      "mint": "7cwo7LoeYjFbckRZzem2VykmPUQQUFv7MFLN2jKdpump",
+      "symbol": "AgenTWO",
+      "opened_at": "2026-12-17T02:00:31Z",
+      "market_price_at_entry": 0.0002644,
+      "effective_entry_price": 0.00026968799999999997,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "2fbd337c0fccd40986692ea7bb50392f99a2bcf70a8527ff582f7dc59fc4a0ce",
+      "trace_id": "1a50a957-e1da-4a61-ad5e-af66842fd8f1",
+      "status": "unreachable",
+      "reason": "candle fetch failed: HTTP 404"
+    },
     {
       "mint": "9XoRJNkmc5zQ1BvZdQU8jMTj2UA6uYJmH728AYTopump",
       "symbol": "ASSTRA",
@@ -23,8 +49,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "fdb3e2392eb6b28cd40619941b8fe139fe51586809c77a8d7693471839b6c7bc",
       "trace_id": "c1fc6f97-e59f-4975-adf9-28d684f79b82",
-      "status": "unreachable",
-      "reason": "candle fetch failed: HTTPError"
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
     },
     {
       "mint": "jHT5o1s9yMBgjfeGEUAsVxfmLDN6YBKtTL5eMJCpump",
@@ -35,8 +61,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "cfac1591154d54921d3d94c0c7a585a1dff91cc73535259aadce35daff53a40e",
       "trace_id": "58143f63-bd00-488e-95d4-386d88c7cc11",
-      "status": "unreachable",
-      "reason": "candle fetch failed: HTTPError"
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
     },
     {
       "mint": "AhEQuwVHmBufqe9kNpsPah7qUEdAx4kETLD4R4R9pump",
@@ -47,8 +73,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "7ac71f887dd2a5948fa7660c7f50294d68e5389bd6d7031b21e8d8fa9fbc1ed6",
       "trace_id": "1951898d-aaf1-47e8-9e12-8ef15f23a0cb",
-      "status": "unreachable",
-      "reason": "candle fetch failed: HTTPError"
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
     },
     {
       "mint": "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
@@ -59,8 +85,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "71e04d9a128546f4e09f2ddf4f03d18b58c27b07196c42ba976d202c6a254573",
       "trace_id": "1297796e-bb2c-4852-9d44-82bbba12f76e",
-      "status": "unreachable",
-      "reason": "candle fetch failed: HTTPError"
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
     },
     {
       "mint": "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
@@ -71,8 +97,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "bd51531beb3ddace79692cd28be537c962e52b2137914fb1668134f3aa436b80",
       "trace_id": "e6a14c01-98b1-4c86-bab8-60bccb2dc0ad",
-      "status": "unreachable",
-      "reason": "candle fetch failed: HTTPError"
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
     },
     {
       "mint": "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
@@ -83,8 +109,164 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "20ea742a5143dec60a389263358af1ff6b23a66097ce11e41b2433d9caa82ee3",
       "trace_id": "a2e43faa-89a9-49d6-aa45-b948f9e271b6",
-      "status": "unreachable",
-      "reason": "candle fetch failed: HTTPError"
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "8rKiSyuAzmjK47AiMcR8nxjca3XHmFzFpsL4rjYspump",
+      "symbol": "TETSUO",
+      "opened_at": "2026-12-16T14:32:50Z",
+      "market_price_at_entry": 0.0003062,
+      "effective_entry_price": 0.000312324,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "d5b30cad93c14e909d49fff8175ccd9c75b7d61af016862bfcc91496ce6cf9e9",
+      "trace_id": "ed5abc7a-e809-4e35-a3bd-84d1102c73e4",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+      "symbol": "GLOOSH",
+      "opened_at": "2026-12-14T08:48:00Z",
+      "market_price_at_entry": 0.000764,
+      "effective_entry_price": 0.00077928,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "c938a4fcb1be1b1fe1935feaab04c406d93f082a95411319087017d60ad9688a",
+      "trace_id": "7c920363-d2fb-4254-b6c3-fcc5be16c892",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
+      "symbol": "WEIGHTS",
+      "opened_at": "2026-12-14T08:47:59Z",
+      "market_price_at_entry": 0.0004757,
+      "effective_entry_price": 0.00048521400000000003,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "c6150a911d595b9b2df4d0b807cc501361c0b86b133d8a11635fb7b2cd4c4710",
+      "trace_id": "7adf2131-f9d7-44f2-8c1f-ee1750cb245b",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump",
+      "symbol": "BCAT",
+      "opened_at": "2026-12-14T05:54:01Z",
+      "market_price_at_entry": 0.0001189,
+      "effective_entry_price": 0.000121278,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "06dc7529b4c0b64eef08e762030743516b1b417c45c8aba75d109967238238e0",
+      "trace_id": "43cd5e0e-08d5-45cf-b14c-378d5bc0838e",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+      "symbol": "GLOOSH",
+      "opened_at": "2026-12-14T05:54:00Z",
+      "market_price_at_entry": 0.0002338,
+      "effective_entry_price": 0.000238476,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "44896370d5716fb425120219c41462d08b327806ed4d911bdd125df5ba347bf4",
+      "trace_id": "7850cdb9-fda7-493c-9853-5072e0f756df",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "4QyhbX5xgY58VD9ZcXVJxbuiBTjLJeZsWDgmgg3mpump",
+      "symbol": "UGR",
+      "opened_at": "2026-12-14T05:54:00Z",
+      "market_price_at_entry": 0.001439,
+      "effective_entry_price": 0.00146778,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "6eb01bb62d814d33bec7341450687c793ce06f6df44f3fcf2af65dac629e758d",
+      "trace_id": "9c55776a-7448-40a7-a421-bc4b98217c0e",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "F2h2yaWQzb9eFP4RAzrDmsQVNL9eDSLgfDSiLfuupump",
+      "symbol": "BITPENGU",
+      "opened_at": "2026-12-13T04:57:27Z",
+      "market_price_at_entry": 0.0009429,
+      "effective_entry_price": 0.0009617580000000001,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "540ff58976d34aef95d25e5d3d7f627e8532571dae4b1e97d930063229e38c44",
+      "trace_id": "ccd049e7-725d-447c-82a3-854632750b8f",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "AU54v1Ku7KCvRyMX5Zw3CCCAFKJgc5AZqYHH9Eugpump",
+      "symbol": "CHEWNALD",
+      "opened_at": "2026-12-13T04:57:26Z",
+      "market_price_at_entry": 0.001004,
+      "effective_entry_price": 0.00102408,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "386756fc3c475410c94d1f028557ac6785b727bca7796fe908e525402eac83f4",
+      "trace_id": "2a2d9da8-5ca0-4c5d-b5f1-95e0138cb14e",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "97FCbGhuZRr8tkAH1YK5A5rLKJXzniRA6oQWizRrETCH",
+      "symbol": "ADAM",
+      "opened_at": "2026-12-12T12:32:23Z",
+      "market_price_at_entry": 0.0002841,
+      "effective_entry_price": 0.00028978200000000004,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "500a527b2470eff4330b1a9413abd0455181d549199aaeb45bc1752735f1d497",
+      "trace_id": "18cd0f57-2230-4662-bb08-477d8ee68558",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "GnMvvqet8JCJKfdx9TqFkCd6HEyAmVBUqcsYsFvgpump",
+      "symbol": "Calypsius",
+      "opened_at": "2026-12-12T03:04:36Z",
+      "market_price_at_entry": 0.0004809,
+      "effective_entry_price": 0.000490518,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "9ebf9440dc946838d9ca0f27a436727e6db9849d7ea8fd6a954d601762353485",
+      "trace_id": "58974b9a-fc19-47cf-8aba-5034987df62c",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+      "symbol": "TA",
+      "opened_at": "2026-12-11T23:27:10Z",
+      "market_price_at_entry": 0.0005221,
+      "effective_entry_price": 0.000532542,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "fc4f4087b48de9447a103a5846444a34e2119904f56f9423784caaca099aa7c5",
+      "trace_id": "95e4b183-450b-4676-972a-c396635e4503",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+      "symbol": "TA",
+      "opened_at": "2026-12-11T23:26:29Z",
+      "market_price_at_entry": 0.00055,
+      "effective_entry_price": 0.0005610000000000001,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "154a3cc07d5bdee14758e2f4dc89fd256ae960017d395c63693c6d43023dac04",
+      "trace_id": "d777ced1-c5cc-45b7-9bf2-4caf5c9ffa9c",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+      "symbol": "TA",
+      "opened_at": "2026-12-11T23:21:40Z",
+      "market_price_at_entry": 0.0006018,
+      "effective_entry_price": 0.000613836,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "0bcf023b8db024e0908e7d609a7c6f1bc11632f33dd0a790d26863cee8d479d0",
+      "trace_id": "8f5f8a98-cbfa-402a-98e9-6cc8144b9540",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
     }
   ]
 }
