@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T18:50:13Z",
+  "generated_at_utc": "2026-12-17T19:25:38Z",
   "definition": {
     "version": "v1",
     "file": "metrics/counter-definition-v1.json",
@@ -11,7 +11,7 @@
     "gate_refusals": 4,
     "state_refusals": 2,
     "executions": 9,
-    "fills": 11
+    "fills": 9
   },
   "components": {
     "gate_refusals_on_chain": 2,
