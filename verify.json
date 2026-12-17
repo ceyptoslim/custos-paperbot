@@ -1,7 +1,7 @@
 {
-  "anchors": 17,
+  "anchors": 18,
   "detail": {
-    "p4_note": "anchored prefix: 52/58 records; 6 records newer than the last anchor are covered by the next anchor"
+    "p4_note": "anchored prefix: 58/58 records; 0 records newer than the last anchor are covered by the next anchor"
   },
   "overall": "ESTABLISHED",
   "p7": {
