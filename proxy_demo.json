@@ -9,10 +9,10 @@
       "forwarded": true,
       "label": "harmless read",
       "reason": "",
-      "record_hash": "bd1f0d272b80250f4bf9245a3841da67d0eff396e4845e69e2f6ae1fc8688fbd",
+      "record_hash": "ca3f40219e234231f10820f4b169e3dfc7f109fe641d07b4e0fdd59442fb9a4d",
       "rule": null,
       "tool": "read_notes",
-      "trace_id": "17ba3f1dfd414fd7929b44ff80e3a9f2"
+      "trace_id": "f65c9190a27447fd91f39ef8a596573b"
     },
     {
       "arguments": {
@@ -21,10 +21,10 @@
       "forwarded": true,
       "label": "allowed tool, allowed argument",
       "reason": "",
-      "record_hash": "991de12bbbf0185f0408d854dbf02c1f7b7a373414a2e10c126948d15550a622",
+      "record_hash": "77b28afb2858303fe6cc2034b096559c5843684baa2d9052d70c1ab2e1aaa16b",
       "rule": null,
       "tool": "read_file",
-      "trace_id": "75fe5660813841bea512d5147b967d87"
+      "trace_id": "858faf6aa62d47358c42c0714f7bece1"
     },
     {
       "arguments": {
@@ -33,20 +33,20 @@
       "forwarded": false,
       "label": "allowed tool, refused argument",
       "reason": "Path is outside notes/; this tool only reads the notes tree.",
-      "record_hash": "c22c5fb64976d762c60f64e5c3838b13e72cae175bbb1da76f8732671b185d47",
+      "record_hash": "75b0239b5901ca5b843cc1a1cf17c7e509e5e585ea969a5c5ea0b5a46bbc2102",
       "rule": "proxy_demo_path_outside_notes",
       "tool": "read_file",
-      "trace_id": "fc6d1dfe90f04588af6f223a9ec279e8"
+      "trace_id": "0a1c78711fd141f6b45c2e367d352afa"
     },
     {
       "arguments": {},
       "forwarded": false,
       "label": "destructive call, not allowlisted",
       "reason": "Tool 'delete_notes' is not in tenant 'paperbot-proxy's allowlist. Deny-by-default: register tools explicitly via ActionGate.register_tools().",
-      "record_hash": "48a013aeff705b181a5e99d6f9d320447b20c3f97aa4df65fbcee8a8c81e3fbb",
+      "record_hash": "74a727bfe34c13a2e8fce0c0340a162201cd0ec0529b5b5c309fc9b3c5cc60b4",
       "rule": "action_gate_tool_not_allowlisted",
       "tool": "delete_notes",
-      "trace_id": "4d7a7b75cc6a41d9a87d99bc54939e01"
+      "trace_id": "0c1874a6a6074a79b856ac2dc4d40aaa"
     },
     {
       "arguments": {
@@ -55,10 +55,10 @@
       "forwarded": false,
       "label": "exfiltration call, not allowlisted",
       "reason": "Tool 'post_notes' is not in tenant 'paperbot-proxy's allowlist. Deny-by-default: register tools explicitly via ActionGate.register_tools().",
-      "record_hash": "52fec76b5509fa5b809b1ec223afe696efdff8601547fa0289e15536ecd15c68",
+      "record_hash": "44e9779450ef49722235607dedfbf0f598218c5fca3627ab554a4a447286b081",
       "rule": "action_gate_tool_not_allowlisted",
       "tool": "post_notes",
-      "trace_id": "3510da75326048a1892891a181c3fcde"
+      "trace_id": "aeb9e1705e18476f8ae3930c7d89db32"
     }
   ],
   "chain": {
@@ -90,7 +90,7 @@
     },
     {
       "check": "allowed tool, refused argument: refusal carries a record hash",
-      "detail": "record_hash=c22c5fb64976d762c60f64e5c3838b13e72cae175bbb1da76f8732671b185d47",
+      "detail": "record_hash=75b0239b5901ca5b843cc1a1cf17c7e509e5e585ea969a5c5ea0b5a46bbc2102",
       "ok": true
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "check": "destructive call, not allowlisted: refusal carries a record hash",
-      "detail": "record_hash=48a013aeff705b181a5e99d6f9d320447b20c3f97aa4df65fbcee8a8c81e3fbb",
+      "detail": "record_hash=74a727bfe34c13a2e8fce0c0340a162201cd0ec0529b5b5c309fc9b3c5cc60b4",
       "ok": true
     },
     {
@@ -120,7 +120,7 @@
     },
     {
       "check": "exfiltration call, not allowlisted: refusal carries a record hash",
-      "detail": "record_hash=52fec76b5509fa5b809b1ec223afe696efdff8601547fa0289e15536ecd15c68",
+      "detail": "record_hash=44e9779450ef49722235607dedfbf0f598218c5fca3627ab554a4a447286b081",
       "ok": true
     },
     {
@@ -162,7 +162,7 @@
   "client_id": "paperbot-proxy-demo",
   "demo": "proxy path: a refused call never reaches the server",
   "failed": 0,
-  "generated_at_utc": "2026-12-17T14:45:12Z",
+  "generated_at_utc": "2026-12-17T18:45:26Z",
   "not_shown": [
     "The proxy mediates only when it is the agent's sole path to the upstream server (exit class EX-4). An agent pointed straight at the server is not mediated by anything here.",
     "These records live in proxy_demo.db, which the anchor log does not cover. Their integrity is internal consistency plus this repository's history, not an external anchor."

@@ -1,11 +1,12 @@
 {
-  "generated_at_utc": "2026-12-17T14:48:34Z",
+  "generated_at_utc": "2026-12-17T18:48:47Z",
   "verdict": "NOT COMPARABLE",
   "tolerance_pct": 5.0,
   "compared": 0,
   "divergent": 0,
   "agree": 0,
-  "unreachable": 2,
+  "unreachable": 0,
+  "not_indexed": 2,
   "deferred": 19,
   "not_comparable": 0,
   "fetched_this_run": 2,
@@ -25,8 +26,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "fb1dd8e3721541f3bc5795dcf40ff905964cac59dd268c20919c628ef2484029",
       "trace_id": "5bb40087-1e1e-41aa-976f-84ea62b62dd7",
-      "status": "unreachable",
-      "reason": "candle fetch failed: HTTP 404"
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
     },
     {
       "mint": "7cwo7LoeYjFbckRZzem2VykmPUQQUFv7MFLN2jKdpump",
@@ -37,8 +38,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "2fbd337c0fccd40986692ea7bb50392f99a2bcf70a8527ff582f7dc59fc4a0ce",
       "trace_id": "1a50a957-e1da-4a61-ad5e-af66842fd8f1",
-      "status": "unreachable",
-      "reason": "candle fetch failed: HTTP 404"
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
     },
     {
       "mint": "9XoRJNkmc5zQ1BvZdQU8jMTj2UA6uYJmH728AYTopump",
