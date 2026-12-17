@@ -37,7 +37,7 @@ import urllib.request
 
 GECKO = "https://api.geckoterminal.com/api/v2"
 TOLERANCE = 0.05
-TERMINAL = ("agree", "divergent", "not comparable")
+TERMINAL = ("agree", "divergent", "not comparable", "not indexed")
 
 
 def _utc_now() -> str:
@@ -169,8 +169,16 @@ def main() -> int:
             continue
         mark, why2, stamp = mark_at(pool, when)
         if mark is None:
-            base["status"] = "unreachable"
-            base["reason"] = why2
+            # A 404 is permanent: the venue does not index this pool, and retrying
+            # it every run would hold the queue forever, which is exactly what
+            # happened. It is recorded as a terminal finding so the next run moves
+            # on to the fills behind it. Anything else is transient and retried.
+            if "HTTP 404" in why2:
+                base["status"] = "not indexed"
+                base["reason"] = "the venue does not index this pool: " + why2
+            else:
+                base["status"] = "unreachable"
+                base["reason"] = why2
             rows.append(base)
             continue
         dev = abs(float(f["market_price_at_entry"]) - mark) / mark if mark else None
@@ -197,6 +205,7 @@ def main() -> int:
         "divergent": len(divergent),
         "agree": len(compared) - len(divergent),
         "unreachable": sum(1 for r in rows if r["status"] == "unreachable"),
+        "not_indexed": sum(1 for r in rows if r["status"] == "not indexed"),
         "deferred": sum(1 for r in rows if r["status"] == "deferred"),
         "not_comparable": sum(1 for r in rows if r["status"] == "not comparable"),
         "fetched_this_run": fetched,
