@@ -355,11 +355,14 @@ an operator-written count from `state.json` to the chain count, because a refusa
 record never reaches the chain. That second half is testimony rather than evidence, and it is labelled.
 
 `reconcile.py` gives the effect a second reporter for price. The bot prices from DexScreener; this asks
-GeckoTerminal for the minute candle covering each fill and compares it against the market price the bot
-recorded, on the pool the fill itself names, so both reporters price the same market. Across six fills the
-agreement was 0.35%, 0.58%, 3.4%, 3.9% and 3.4%, with one token unpriceable because GeckoTerminal does
-not index the pool the fill used. It is reported as unreachable rather than compared against a different
-pool, which is what produced a false 20% divergence before that rule was added.
+GeckoTerminal for the minute candle covering each fill, on the pool the fill itself names, so both
+reporters price the same market at the same instant. The verdict, the per-fill divergence and the number
+of fills still waiting live in `reconciliation.json`, and that file is the authority for this paragraph:
+no figure is repeated here, because a number copied into prose drifts from the artifact the moment a fill
+lands. Verdicts accumulate across runs, because the venue is a free endpoint that blocks sustained use; a
+fill that is deferred or unreachable is retried on a later run and is not a result. A pool the venue does
+not index is reported unreachable rather than compared against a different pool, which is what produced a
+false 20% divergence before that rule was added.
 
 What it does not show: a matching mark establishes the price, not the fill. Nothing here witnesses that
 the swap occurred, and the receipt for that is still the actor's own testimony.
