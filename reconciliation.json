@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-17T18:48:47Z",
+  "generated_at_utc": "2026-12-17T18:53:34Z",
   "verdict": "NOT COMPARABLE",
   "tolerance_pct": 5.0,
   "compared": 0,
   "divergent": 0,
   "agree": 0,
   "unreachable": 0,
-  "not_indexed": 2,
-  "deferred": 19,
+  "not_indexed": 4,
+  "deferred": 17,
   "not_comparable": 0,
   "fetched_this_run": 2,
   "fills_total": 21,
@@ -50,8 +50,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "fdb3e2392eb6b28cd40619941b8fe139fe51586809c77a8d7693471839b6c7bc",
       "trace_id": "c1fc6f97-e59f-4975-adf9-28d684f79b82",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
     },
     {
       "mint": "jHT5o1s9yMBgjfeGEUAsVxfmLDN6YBKtTL5eMJCpump",
@@ -62,8 +62,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "cfac1591154d54921d3d94c0c7a585a1dff91cc73535259aadce35daff53a40e",
       "trace_id": "58143f63-bd00-488e-95d4-386d88c7cc11",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
     },
     {
       "mint": "AhEQuwVHmBufqe9kNpsPah7qUEdAx4kETLD4R4R9pump",

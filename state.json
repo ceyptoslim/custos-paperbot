@@ -430,106 +430,6 @@
   "entries_today": 2,
   "log": [
     {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop ITO: liquidity 0"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop monkey: liquidity 0"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop iLLM: liquidity 1561"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop PEABRAIN: liquidity 0"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop SPCX6900: liquidity 2819"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop CINU: liquidity 0"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop MBNB: liquidity 5"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop JERRYLOB: liquidity 0"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop BROKCAT: liquidity 1258"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop EI: liquidity 1576"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop ELON: liquidity 0"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop Pench: liquidity 1177"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop openweights: liquidity 0"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop KNEL: liquidity 0"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop ELON: liquidity 4433"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "drop PUNE: liquidity 0"
-    },
-    {
-      "ts": "2026-12-14T08:47:58Z",
-      "kind": "scan",
-      "detail": "25 tokens priced, 2 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-14T08:47:59Z",
-      "kind": "enter",
-      "detail": "WEIGHTS $28.09 at 0.00048521 (market 0.00047570, slippage 2.0%) rec=c6150a911d595b9b"
-    },
-    {
-      "ts": "2026-12-14T08:48:00Z",
-      "kind": "enter",
-      "detail": "GLOOSH $28.09 at 0.00077928 (market 0.00076400, slippage 2.0%) rec=c938a4fcb1be1b1f"
-    },
-    {
-      "ts": "2026-12-14T08:48:00Z",
-      "kind": "cycle",
-      "detail": "equity 280.97 -> 279.44 | open 2 | entered 2 | candidates 2"
-    },
-    {
       "ts": "2026-12-14T20:04:46Z",
       "kind": "exit",
       "detail": "WEIGHTS stop_loss pnl $-8.27"
@@ -2426,6 +2326,106 @@
     },
     {
       "ts": "2026-12-17T18:48:47Z",
+      "kind": "cycle",
+      "detail": "equity 202.19 -> 202.19 | open 0 | entered 0 | candidates 0"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 22 solana"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop Dog: liquidity 8858"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop SI-02: liquidity 16661"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop SI: volume 15855"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop SSPS: liquidity 10576"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop PINA: liquidity 7186"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop PUMPERS: liquidity 26381"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop XMAS: liquidity 1220"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop DEVILCAT: liquidity 0"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop DMM: liquidity 5609"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop BITCAT: liquidity 23851"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop SUPERBOWL: liquidity 0"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop HADAR: liquidity 0"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop ETCH: liquidity 8614"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop GIGABART : liquidity 0"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop Bills: liquidity 3"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop Totem: liquidity 0"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "drop GIFTY: liquidity 20124"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
+      "kind": "scan",
+      "detail": "21 tokens priced, 0 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-17T18:53:34Z",
       "kind": "cycle",
       "detail": "equity 202.19 -> 202.19 | open 0 | entered 0 | candidates 0"
     }
