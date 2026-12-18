@@ -1,16 +1,16 @@
 {
-  "generated_at_utc": "2026-12-18T18:37:39Z",
+  "generated_at_utc": "2026-12-18T18:47:12Z",
   "verdict": "NOT COMPARABLE",
   "tolerance_pct": 5.0,
   "compared": 0,
   "divergent": 0,
   "agree": 0,
   "unreachable": 0,
-  "not_indexed": 18,
-  "deferred": 9,
+  "not_indexed": 20,
+  "deferred": 8,
   "not_comparable": 0,
   "fetched_this_run": 2,
-  "fills_total": 27,
+  "fills_total": 28,
   "bot_price_source": "dexscreener (see bot.py)",
   "independent_price_source": "geckoterminal minute candle, on the pool the fill names",
   "establishes": "the market price written into a fill agrees with an independent venue's record of the same minute",
@@ -50,8 +50,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "fc4f4087b48de9447a103a5846444a34e2119904f56f9423784caaca099aa7c5",
       "trace_id": "95e4b183-450b-4676-972a-c396635e4503",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
     },
     {
       "mint": "GnMvvqet8JCJKfdx9TqFkCd6HEyAmVBUqcsYsFvgpump",
@@ -62,8 +62,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "9ebf9440dc946838d9ca0f27a436727e6db9849d7ea8fd6a954d601762353485",
       "trace_id": "58974b9a-fc19-47cf-8aba-5034987df62c",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
     },
     {
       "mint": "97FCbGhuZRr8tkAH1YK5A5rLKJXzniRA6oQWizRrETCH",
@@ -338,6 +338,18 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "a932dfd73a76d45f7b2c0c595ae3b3688563880f1802e64f538716f553a70ab7",
       "trace_id": "0247f12e-5235-4d67-8107-67111a62197b",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+    },
+    {
+      "mint": "6RmDL8XbpvLvG8sraFDD4ugnRNPVkbyUtW5QNN5ipump",
+      "symbol": "SI",
+      "opened_at": "2026-12-18T18:37:40Z",
+      "market_price_at_entry": 0.0003004,
+      "effective_entry_price": 0.000306408,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "5552a1aad980ba754c680a007b1345060f9350dbc9919b72be1689d19fb35e25",
+      "trace_id": "58160086-1d52-4859-851e-0ea124f893d3",
       "status": "deferred",
       "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
     }
