@@ -40,7 +40,7 @@ def definition_digest() -> dict:
     raw = open(DEFINITION, "rb").read()
     return {
         "version": json.loads(raw)["definition_version"],
-        "file": "metrics/counter-definition-v1.json",
+        "file": os.path.join("metrics", os.path.basename(DEFINITION)),
         "sha256": hashlib.sha256(raw).hexdigest(),
     }
 
