@@ -115,8 +115,15 @@ def state_counts(state_path: str, since_hint: str | None) -> dict:
             if isinstance(e, dict) and "record_unwritable" in str(e.get("detail", ""))
             and str(e.get("ts", "")) < str(since)
         )
+    # Fills are counted from the durable position arrays, not from the log. The
+    # log rotates at 400 entries, so a log-derived count silently shrinks while the
+    # bot keeps running, and it was never the same population as fills_total in
+    # reconciliation.json. positions + closed is the record of every fill the bot
+    # holds, so it is the one that reconciles.
+    durable_fills = len(st.get("positions") or []) + len(st.get("closed") or [])
     return {
-        "fills": sum(1 for e in log if isinstance(e, dict) and e.get("kind") == "enter"),
+        "fills": durable_fills,
+        "fills_in_log": sum(1 for e in log if isinstance(e, dict) and e.get("kind") == "enter"),
         "tally": int(gr.get("count", 0)) if isinstance(gr, dict) else None,
         "since": since,
         "last_rule": gr.get("last_rule") if isinstance(gr, dict) else None,
@@ -177,7 +184,7 @@ def main() -> int:
             "executions": (
                 f"records {store['instrumented_from_id']}..{store['records_last_id']}, "
                 f"the instrumented era"),
-            "fills": "state.json log, newest 400 entries retained, so a lower bound",
+            "fills": "every fill the bot holds: positions + closed in state.json, the whole life of the bot",
         },
         "components": {
             "gate_refusals_basis": basis,
@@ -188,6 +195,10 @@ def main() -> int:
             "gate_refusal_last_rule": state.get("last_rule"),
             "gate_refusal_last_at": state.get("last_at"),
             "pre_window_refusals_in_log": state.get("pre_window_refusals_in_log"),
+            "fills_in_log": state.get("fills_in_log"),
+            "fills_without_execute_record": (
+                None if state.get("fills") is None
+                else int(state.get("fills")) - store["executions"]),
             "selftest_records": store["selftest_records"],
             "records_total": store["records_total"],
             "instrumented_from_id": store["instrumented_from_id"],
@@ -199,7 +210,7 @@ def main() -> int:
             "gate_refusals is the bot's own tally of every gate denial. The chain half is a subset of it and is reported as a component, never added to it; adding the two double counts, which an earlier version did.",
             "The tally begins at gate_refusal_counter_since. Refusals before that instant are excluded from every figure here; pre_window_refusals_in_log counts those the rotating log still holds, so the exclusion is visible rather than absent.",
             "state_refusals and executions count only the instrumented era, because records before it carry commitment none and have no outcome records. counts_cover states the range for each figure.",
-            "fills is read from a log that rotates at 400 entries, so it is a lower bound and is not the same population as executions.",
+            "fills counts positions + closed, the durable record, so it reconciles with fills_total in reconciliation.json. fills_in_log is the rotating-log figure and is a lower bound; the two diverge as the log rotates, which is why the durable one is published.",
             "selftest_records is published rather than subtracted, so the one early gate refusal that is a self-test stays visible.",
         ],
     }

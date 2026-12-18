@@ -83,9 +83,23 @@ def run(audit_db="audit.db", anchor_repo="anchor-repo", as_json=False,
         # Written from the run that just happened, so the page shows a verdict
         # rather than a claim. No timestamp of its own: the anchor log is what
         # dates this, not a field the writer controls.
+        # The anchor workflow writes its epoch after this verification runs, so
+        # this file is always one anchor behind the log by construction. Amit
+        # Thakur read that gap as drift. It is a property of the order of the two
+        # workflows, so the newest anchor this run actually saw is recorded beside
+        # the count, and the lag is stated rather than left to be inferred.
+        head_anchors = [a for a in anchors if a.get("kind") != "policy_commit"]
+        newest = max(head_anchors, key=lambda a: int(a["epoch"])) if head_anchors else None
         payload = {
             "records": len(records),
             "anchors": len(anchors),
+            "newest_anchor_epoch_seen": int(newest["epoch"]) if newest else None,
+            "newest_anchor_chain_length_seen": int(newest["chain_length"]) if newest else None,
+            "anchor_lag_note": (
+                "This verification runs before the anchor workflow writes its epoch, so the "
+                "newest epoch in the anchor log may cover records this run has not seen. A "
+                "reader comparing this file against the log will find it one anchor behind by "
+                "construction, not by drift."),
             "verdicts": result.get("verdicts") or {},
             "overall": result.get("overall"),
             "detail": {k: v for k, v in (result.get("detail") or {}).items()
