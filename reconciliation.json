@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-18T02:52:44Z",
+  "generated_at_utc": "2026-12-18T08:59:03Z",
   "verdict": "NOT COMPARABLE",
   "tolerance_pct": 5.0,
   "compared": 0,
   "divergent": 0,
   "agree": 0,
-  "unreachable": 0,
+  "unreachable": 2,
   "not_indexed": 10,
-  "deferred": 11,
+  "deferred": 9,
   "not_comparable": 0,
   "fetched_this_run": 2,
   "fills_total": 21,
@@ -146,8 +146,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "c6150a911d595b9b2df4d0b807cc501361c0b86b133d8a11635fb7b2cd4c4710",
       "trace_id": "7adf2131-f9d7-44f2-8c1f-ee1750cb245b",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "status": "unreachable",
+      "reason": "candle fetch failed: HTTP 429"
     },
     {
       "mint": "8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump",
@@ -158,8 +158,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "06dc7529b4c0b64eef08e762030743516b1b417c45c8aba75d109967238238e0",
       "trace_id": "43cd5e0e-08d5-45cf-b14c-378d5bc0838e",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "status": "unreachable",
+      "reason": "candle fetch failed: HTTP 429"
     },
     {
       "mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",

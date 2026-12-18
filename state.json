@@ -3,8 +3,25 @@
   "created_at": "2026-12-11T23:21:39Z",
   "day": "2026-12-18",
   "day_start_equity": 202.19,
-  "cash": 202.19,
-  "positions": [],
+  "cash": 181.98,
+  "positions": [
+    {
+      "mint": "2FW6N66hr2LkN6ZFcb1Vw3DivZwwt6ooDGuD7KkJpump",
+      "symbol": "e/opt",
+      "chain": "solana",
+      "qty": 82282.91316526612,
+      "usd_in": 20.21,
+      "entry_price": 0.000245616,
+      "market_price_at_entry": 0.0002408,
+      "opened_at": "2026-12-18T08:59:04Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "d684c1da9076dc3143b12aa791f0d8d4da2627d64c9ffa35b8dbbe9f40f0a47a",
+      "trace_id": "a50ebec0-ab8a-4671-b653-fbae90bc2223",
+      "take_profit": 0.0003193008,
+      "stop_loss": 0.00020877359999999998,
+      "url": "https://dexscreener.com/solana/2bvavsgzeyphdhcanu4bqwxhqydkeubfsknysqmrlybz"
+    }
+  ],
   "closed": [
     {
       "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
@@ -427,133 +444,8 @@
       "exit_reason": "stop_loss"
     }
   ],
-  "entries_today": 0,
+  "entries_today": 1,
   "log": [
-    {
-      "ts": "2026-12-14T23:15:53Z",
-      "kind": "deny",
-      "detail": "HAMX $26.39 action_gate_record_unwritable: The decision could not be recorded, so the allow does not stand.  rec="
-    },
-    {
-      "ts": "2026-12-14T23:15:53Z",
-      "kind": "cycle",
-      "detail": "equity 263.98 -> 263.98 | open 0 | entered 0 | candidates 1"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "day_roll",
-      "detail": "new trading day; counters reset"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 23 solana"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop p(Orwell): liquidity 0"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop HOMELESS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop EUPHORIA: liquidity 1764"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop assface: liquidity 0"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop Dating: liquidity 2051"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop mossling: liquidity 1547"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop GLOW: liquidity 1919"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop DOLLAR: liquidity 4358"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop Estela: liquidity 2839"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop ROBUX: liquidity 0"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop MEMET: liquidity 1012"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop PROVERS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop LOL: liquidity 1466"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop moralfagging: liquidity 5671"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop RUNESHARE: liquidity 1426"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop MINTMIND: liquidity 1402"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop MIND: liquidity 0"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "drop ATTENTION: liquidity 0"
-    },
-    {
-      "ts": "2026-12-15T05:46:11Z",
-      "kind": "scan",
-      "detail": "23 tokens priced, 3 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-15T05:46:12Z",
-      "kind": "deny",
-      "detail": "2HEARTS $26.39 action_gate_record_unwritable: The decision could not be recorded, so the allow does not stand.  rec="
-    },
-    {
-      "ts": "2026-12-15T05:46:12Z",
-      "kind": "deny",
-      "detail": "BASILISK $26.39 action_gate_record_unwritable: The decision could not be recorded, so the allow does not stand.  rec="
-    },
     {
       "ts": "2026-12-15T05:46:13Z",
       "kind": "deny",
@@ -2428,6 +2320,131 @@
       "ts": "2026-12-18T02:52:45Z",
       "kind": "cycle",
       "detail": "equity 202.19 -> 202.19 | open 0 | entered 0 | candidates 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 22 solana"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop CLICKER: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop SAN: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop qChat: liquidity 7939"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop PEERSWAP: liquidity 3205"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop PQCS: liquidity 1148"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop TOM3: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop E: liquidity 4383"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop ASTRA: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop SIBYL: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop PROXIMAAI: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop Niko: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop ELVES: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop PALLAS: liquidity 8794"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop Gnomon: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop Pulse: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop CHIBINEKO: liquidity 3078"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop GTUBE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop EDGE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop Decider: liquidity 1934"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop ANIME: liquidity 2258"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "drop GIRLXIOM: liquidity 1939"
+    },
+    {
+      "ts": "2026-12-18T08:59:03Z",
+      "kind": "scan",
+      "detail": "22 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-18T08:59:04Z",
+      "kind": "enter",
+      "detail": "e/opt $20.21 at 0.00024562 (market 0.00024080, slippage 2.0%) rec=d684c1da9076dc31"
+    },
+    {
+      "ts": "2026-12-18T08:59:04Z",
+      "kind": "cycle",
+      "detail": "equity 202.19 -> 202.19 | open 1 | entered 1 | candidates 1"
     }
   ],
   "gate_refusals": {
