@@ -1,24 +1,24 @@
 {
-  "generated_at_utc": "2026-12-18T18:43:51Z",
+  "generated_at_utc": "2026-12-18T18:52:28Z",
   "definition": {
     "version": "v2",
     "file": "metrics/counter-definition-v2.json",
     "sha256": "fe924f6ff9d60202587fe00aec00248386045f2c49507e7ee75776d894f13773"
   },
   "counts": {
-    "decisions": 54,
-    "allows": 52,
+    "decisions": 56,
+    "allows": 54,
     "gate_refusals": 2,
-    "state_refusals": 3,
+    "state_refusals": 5,
     "executions": 16,
     "fills": 28
   },
   "counts_cover": {
-    "decisions": "records 1..74, whole store",
-    "allows": "records 1..74, whole store",
+    "decisions": "records 1..78, whole store",
+    "allows": "records 1..78, whole store",
     "gate_refusals": "every gate denial from 2026-12-16T14:45:32Z onward, plus 0 chain denial(s) before it",
-    "state_refusals": "records 35..74, the instrumented era (commitment != none)",
-    "executions": "records 35..74, the instrumented era",
+    "state_refusals": "records 35..78, the instrumented era (commitment != none)",
+    "executions": "records 35..78, the instrumented era",
     "fills": "every fill the bot holds: positions + closed in state.json, the whole life of the bot"
   },
   "components": {
@@ -30,14 +30,14 @@
     "gate_refusal_last_rule": "paper_rugcheck_score",
     "gate_refusal_last_at": "2026-12-17T07:59:59Z",
     "pre_window_refusals_in_log": 0,
-    "fills_in_log": 14,
+    "fills_in_log": 13,
     "fills_without_execute_record": 12,
     "selftest_records": 1,
-    "records_total": 74,
+    "records_total": 78,
     "instrumented_from_id": 35,
     "instrumented_from_utc": "2026-12-16T14:32:50Z",
     "log_entries_retained": 400,
-    "store_head": "a995d9b6157b6fa3752fd53ce3f177e8ab7fa5845afc419c40ff9c6065503cf9"
+    "store_head": "6b50cb499113868593b1d7de4035d155a6815875fb4bbf16579bb671e999b098"
   },
   "notes": [
     "gate_refusals is the bot's own tally of every gate denial. The chain half is a subset of it and is reported as a component, never added to it; adding the two double counts, which an earlier version did.",
