@@ -1,25 +1,25 @@
 {
-  "generated_at_utc": "2026-12-18T18:06:40Z",
+  "generated_at_utc": "2026-12-18T18:19:57Z",
   "definition": {
     "version": "v2",
     "file": "metrics/counter-definition-v1.json",
     "sha256": "fe924f6ff9d60202587fe00aec00248386045f2c49507e7ee75776d894f13773"
   },
   "counts": {
-    "decisions": 49,
-    "allows": 47,
+    "decisions": 51,
+    "allows": 49,
     "gate_refusals": 2,
     "state_refusals": 3,
-    "executions": 11,
-    "fills": 11
+    "executions": 13,
+    "fills": 25
   },
   "counts_cover": {
-    "decisions": "records 1..64, whole store",
-    "allows": "records 1..64, whole store",
+    "decisions": "records 1..68, whole store",
+    "allows": "records 1..68, whole store",
     "gate_refusals": "every gate denial from 2026-12-16T14:45:32Z onward, plus 0 chain denial(s) before it",
-    "state_refusals": "records 35..64, the instrumented era (commitment != none)",
-    "executions": "records 35..64, the instrumented era",
-    "fills": "state.json log, newest 400 entries retained, so a lower bound"
+    "state_refusals": "records 35..68, the instrumented era (commitment != none)",
+    "executions": "records 35..68, the instrumented era",
+    "fills": "every fill the bot holds: positions + closed in state.json, the whole life of the bot"
   },
   "components": {
     "gate_refusals_basis": "state tally, plus denials that predate the tally",
@@ -29,19 +29,21 @@
     "gate_refusal_counter_since": "2026-12-16T14:45:32Z",
     "gate_refusal_last_rule": "paper_rugcheck_score",
     "gate_refusal_last_at": "2026-12-17T07:59:59Z",
-    "pre_window_refusals_in_log": 1,
+    "pre_window_refusals_in_log": 0,
+    "fills_in_log": 13,
+    "fills_without_execute_record": 12,
     "selftest_records": 1,
-    "records_total": 64,
+    "records_total": 68,
     "instrumented_from_id": 35,
     "instrumented_from_utc": "2026-12-16T14:32:50Z",
     "log_entries_retained": 400,
-    "store_head": "9f121850238c6a26114190a19ac9f1e848370a400e6dc2fdb0b8afbb2d0e2bef"
+    "store_head": "6721712456abb9f77394b11ffa8a5f52596d423d7e47bc4562abbbe5adcd9f9c"
   },
   "notes": [
     "gate_refusals is the bot's own tally of every gate denial. The chain half is a subset of it and is reported as a component, never added to it; adding the two double counts, which an earlier version did.",
     "The tally begins at gate_refusal_counter_since. Refusals before that instant are excluded from every figure here; pre_window_refusals_in_log counts those the rotating log still holds, so the exclusion is visible rather than absent.",
     "state_refusals and executions count only the instrumented era, because records before it carry commitment none and have no outcome records. counts_cover states the range for each figure.",
-    "fills is read from a log that rotates at 400 entries, so it is a lower bound and is not the same population as executions.",
+    "fills counts positions + closed, the durable record, so it reconciles with fills_total in reconciliation.json. fills_in_log is the rotating-log figure and is a lower bound; the two diverge as the log rotates, which is why the durable one is published.",
     "selftest_records is published rather than subtracted, so the one early gate refusal that is a self-test stays visible."
   ]
 }
