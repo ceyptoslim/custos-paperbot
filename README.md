@@ -46,7 +46,10 @@ difference is the only reason to keep an anchor at all.
 A chain of approvals cannot show a fail-closed gate. A reader would see the gate
 agreeing and never see it refuse, which is the wrong half of the claim.
 
-So the chain carries exactly one refusal, written by a self-test rather than by a
+The chain now carries three deny records: the labelled self-test, and two where the bot
+refused a proposal on `paper_rugcheck_score` on 2026-12-17. A reader filtering on
+`client_id` should expect three, not one, and should read the self-test separately from
+the two the bot made on its own behalf.
 trade. Its `client_id` is `paperbot-selftest`, and the rule is `paper_size_ceiling`,
 because the probe asks for 250 dollars against a 100 dollar ceiling. The bot runs
 it only while the store holds no refusal at all, so the log gains one labelled
