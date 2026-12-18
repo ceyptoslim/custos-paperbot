@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-17T23:11:41Z",
+  "generated_at_utc": "2026-12-18T02:49:24Z",
   "definition": {
     "version": "v1",
     "file": "metrics/counter-definition-v1.json",
     "sha256": "2dd5981762f139464211ffe506f2a1c9164c4d55a0ca155d8db4ed095d03e39e"
   },
   "counts": {
-    "decisions": 46,
-    "allows": 44,
+    "decisions": 47,
+    "allows": 45,
     "gate_refusals": 4,
-    "state_refusals": 2,
+    "state_refusals": 3,
     "executions": 9,
     "fills": 9
   },
@@ -19,7 +19,7 @@
     "gate_refusal_counter_since": "2026-12-16T14:45:32Z",
     "selftest_records": 1,
     "log_entries_retained": 400,
-    "store_head": "ff972e4179e40e4ec239b0a545aacf748e70b29c4bfd0de1eb4ba65007eab271"
+    "store_head": "1748d6c1fa346cd64f0bcc7e586ce7ce04cb492cb6cc2bb8a3072ff0a72192cd"
   },
   "notes": [
     "gate_refusals adds a chain count to a state count. The state half is operator-written testimony, labelled so it can be discounted.",
