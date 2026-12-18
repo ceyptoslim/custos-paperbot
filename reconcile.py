@@ -131,7 +131,13 @@ def main() -> int:
             prior = {}
 
     rows, fetched = [], 0
-    for f in sorted(fills, key=lambda x: x.get("opened_at") or "", reverse=True):
+    # Oldest first, on purpose. The queue used to run newest first, which walked
+    # straight into the fills least likely to be priceable: brand-new tokens trade
+    # on pools the independent venue has not indexed, so every run spent its fetch
+    # budget on 404s while the older fills, which do have indexed pools, sat behind
+    # them. Coverage was zero not because the mechanism failed but because it was
+    # reading the list from the wrong end. Oldest first reaches evidence.
+    for f in sorted(fills, key=lambda x: x.get("opened_at") or ""):
         k = key_of(f)
         if k in prior:
             rows.append(prior[k])
