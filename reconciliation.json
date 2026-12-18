@@ -1,22 +1,34 @@
 {
-  "generated_at_utc": "2026-12-18T15:30:35Z",
+  "generated_at_utc": "2026-12-18T18:10:01Z",
   "verdict": "NOT COMPARABLE",
   "tolerance_pct": 5.0,
   "compared": 0,
   "divergent": 0,
   "agree": 0,
   "unreachable": 0,
-  "not_indexed": 12,
-  "deferred": 10,
+  "not_indexed": 14,
+  "deferred": 9,
   "not_comparable": 0,
   "fetched_this_run": 2,
-  "fills_total": 22,
+  "fills_total": 23,
   "bot_price_source": "dexscreener (see bot.py)",
   "independent_price_source": "geckoterminal minute candle, on the pool the fill names",
   "establishes": "the market price written into a fill agrees with an independent venue's record of the same minute",
   "does_not_establish": "that the fill happened. a candle is a price record, not a settlement, and the effect still rests on the bot's own receipt",
   "coverage_note": "verdicts accumulate across runs because the independent venue blocks sustained use; a deferred or unreachable fill is retried later and is not a result",
   "fills": [
+    {
+      "mint": "HPitGrdotHxv5jqqtDirEGhXJKiM1Tyw8zWNa8Apump",
+      "symbol": "SLUSH",
+      "opened_at": "2026-12-18T15:30:35Z",
+      "market_price_at_entry": 0.0006673,
+      "effective_entry_price": 0.000680646,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "7bd73e6db839dd08a7590ef8d088ffa5548bd74e4eb063e2c319a07e4332e06e",
+      "trace_id": "e2cf62cf-1c64-40c8-97ef-8499796c7154",
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
+    },
     {
       "mint": "2FW6N66hr2LkN6ZFcb1Vw3DivZwwt6ooDGuD7KkJpump",
       "symbol": "e/opt",
@@ -170,8 +182,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "06dc7529b4c0b64eef08e762030743516b1b417c45c8aba75d109967238238e0",
       "trace_id": "43cd5e0e-08d5-45cf-b14c-378d5bc0838e",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
     },
     {
       "mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
