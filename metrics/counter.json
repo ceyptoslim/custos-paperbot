@@ -1,24 +1,24 @@
 {
-  "generated_at_utc": "2026-12-18T20:10:32Z",
+  "generated_at_utc": "2026-12-18T23:57:23Z",
   "definition": {
     "version": "v2",
     "file": "metrics/counter-definition-v2.json",
     "sha256": "fe924f6ff9d60202587fe00aec00248386045f2c49507e7ee75776d894f13773"
   },
   "counts": {
-    "decisions": 58,
-    "allows": 56,
+    "decisions": 60,
+    "allows": 58,
     "gate_refusals": 2,
-    "state_refusals": 6,
-    "executions": 17,
-    "fills": 29
+    "state_refusals": 7,
+    "executions": 18,
+    "fills": 30
   },
   "counts_cover": {
-    "decisions": "records 1..82, whole store",
-    "allows": "records 1..82, whole store",
+    "decisions": "records 1..86, whole store",
+    "allows": "records 1..86, whole store",
     "gate_refusals": "every gate denial from 2026-12-16T14:45:32Z onward, plus 0 chain denial(s) before it",
-    "state_refusals": "records 35..82, the instrumented era (commitment != none)",
-    "executions": "records 35..82, the instrumented era",
+    "state_refusals": "records 35..86, the instrumented era (commitment != none)",
+    "executions": "records 35..86, the instrumented era",
     "fills": "every fill the bot holds: positions + closed in state.json, the whole life of the bot"
   },
   "components": {
@@ -30,14 +30,14 @@
     "gate_refusal_last_rule": "paper_rugcheck_score",
     "gate_refusal_last_at": "2026-12-17T07:59:59Z",
     "pre_window_refusals_in_log": 0,
-    "fills_in_log": 12,
+    "fills_in_log": 11,
     "fills_without_execute_record": 12,
     "selftest_records": 1,
-    "records_total": 82,
+    "records_total": 86,
     "instrumented_from_id": 35,
     "instrumented_from_utc": "2026-12-16T14:32:50Z",
     "log_entries_retained": 400,
-    "store_head": "5756e6f5da06c0254a5a5d8d58089c7d975d9d11069da24df7dc8d3ab389cab7"
+    "store_head": "548b844a915c9c129d4ec11825974e36a25c164718b4fcc3e2baab2416e951e7"
   },
   "notes": [
     "gate_refusals is the bot's own tally of every gate denial. The chain half is a subset of it and is reported as a component, never added to it; adding the two double counts, which an earlier version did.",
