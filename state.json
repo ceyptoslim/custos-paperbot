@@ -610,136 +610,6 @@
   "entries_today": 0,
   "log": [
     {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop SHITCOIN: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop NEMO: liquidity 4103"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop Token: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop Pablo: liquidity 7932"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop MIMI: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop spinn: liquidity 9049"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop Achimas: liquidity 1193"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop GOTE: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop ORRIS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop FUMI: liquidity 5137"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "drop ROUTR: liquidity 6163"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "scan",
-      "detail": "24 tokens priced, 2 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-17T07:51:18Z",
-      "kind": "deny",
-      "detail": "TOYS $20.21 paper_rugcheck_score: RugCheck score is 500 or above. rec=d4e094c75a3228aa"
-    },
-    {
-      "ts": "2026-12-17T07:51:19Z",
-      "kind": "state_deny",
-      "detail": "MCU $20.21 state_daily_loss_limit: down 17.9% today, kill switch at 15.0%"
-    },
-    {
-      "ts": "2026-12-17T07:51:19Z",
-      "kind": "cycle",
-      "detail": "equity 202.19 -> 202.19 | open 0 | entered 0 | candidates 2"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 25 solana"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "drop Tutu: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "drop 1nu: liquidity 11789"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "drop FORTMAS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "drop swarmed: liquidity 7971"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "drop guthib: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "drop 401Krypto: liquidity 1512"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "drop Pixel: liquidity 2060"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "drop GrinchInu: liquidity 12211"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "drop SEA: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T07:59:59Z",
-      "kind": "scan",
-      "detail": "drop HODL: liquidity 2073"
-    },
-    {
       "ts": "2026-12-17T07:59:59Z",
       "kind": "scan",
       "detail": "drop LEANR: liquidity 14773"
@@ -2608,12 +2478,142 @@
       "ts": "2026-12-19T00:00:44Z",
       "kind": "cycle",
       "detail": "equity 164.33 -> 164.33 | open 0 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 24 solana"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop Santa: liquidity 13322"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop SCHLONG: liquidity 2386"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop Monktopuna: liquidity 6471"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop Link: liquidity 5682"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop WTP: liquidity 8300"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop Holdmas: liquidity 1911"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop BGB: liquidity 7944"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop BULLTRA: liquidity 7926"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop SHAO: liquidity 6680"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop Stonkuals: liquidity 14312"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop RigTop: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop ANIME: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop Hex: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop Clavicular: liquidity 4749"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop TRUCADO: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop RATTLE: liquidity 1774"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop ASTRABLOX: liquidity 5485"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop ORICA: liquidity 5396"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop MEOW: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop CT: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "drop OBLO: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "scan",
+      "detail": "23 tokens priced, 2 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "state_deny",
+      "detail": "tip $16.43 state_daily_loss_limit: down 21.3% today, kill switch at 15.0%"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "deny",
+      "detail": "CLAVICULAR $16.43 paper_rugcheck_score: RugCheck score is 500 or above. rec=bc9f6d0db62e0b39"
+    },
+    {
+      "ts": "2026-12-19T03:20:12Z",
+      "kind": "cycle",
+      "detail": "equity 164.33 -> 164.33 | open 0 | entered 0 | candidates 2"
     }
   ],
   "gate_refusals": {
-    "count": 3,
+    "count": 4,
     "last_rule": "paper_rugcheck_score",
-    "last_at": "2026-12-19T00:00:44Z",
+    "last_at": "2026-12-19T03:20:12Z",
     "since": "2026-12-16T14:45:32Z"
   }
 }
