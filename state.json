@@ -610,101 +610,6 @@
   "entries_today": 0,
   "log": [
     {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop Binu: liquidity 4373"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop PAWN: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop eepy: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop 49ers: liquidity 6"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop TBC: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop XMAS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop TAC: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop TAC: liquidity 1496"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop PNUT: liquidity 1289"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop QROK: liquidity 12621"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "drop ELEMENTS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "scan",
-      "detail": "22 tokens priced, 0 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-17T14:48:34Z",
-      "kind": "cycle",
-      "detail": "equity 202.19 -> 202.19 | open 0 | entered 0 | candidates 0"
-    },
-    {
-      "ts": "2026-12-17T18:48:47Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 21 solana"
-    },
-    {
-      "ts": "2026-12-17T18:48:47Z",
-      "kind": "scan",
-      "detail": "drop SSPS: liquidity 11665"
-    },
-    {
-      "ts": "2026-12-17T18:48:47Z",
-      "kind": "scan",
-      "detail": "drop PINA: liquidity 7790"
-    },
-    {
-      "ts": "2026-12-17T18:48:47Z",
-      "kind": "scan",
-      "detail": "drop PUMPERS: liquidity 28501"
-    },
-    {
-      "ts": "2026-12-17T18:48:47Z",
-      "kind": "scan",
-      "detail": "drop XMAS: liquidity 1185"
-    },
-    {
-      "ts": "2026-12-17T18:48:47Z",
-      "kind": "scan",
-      "detail": "drop DEVILCAT: liquidity 0"
-    },
-    {
       "ts": "2026-12-17T18:48:47Z",
       "kind": "scan",
       "detail": "drop DMM: liquidity 7371"
@@ -2608,6 +2513,101 @@
       "ts": "2026-12-19T09:45:02Z",
       "kind": "cycle",
       "detail": "equity 164.33 -> 164.33 | open 0 | entered 0 | candidates 2"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 17 solana"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop HYPERION: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop TAYA: liquidity 19240"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop MERS-CoV: liquidity 7488"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop CLAWTUM: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop MOTH: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop monke: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop RENTR: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop SHRINK: liquidity 6588"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop MOMENTUM: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop \ud835\udd4ftroverts: liquidity 1334"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop MEMESZN: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop SIDE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop CAC: liquidity 0"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop SPEED: volume 41"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop INUTILITY: liquidity 1468"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "drop INUTILITY: liquidity 29362"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "scan",
+      "detail": "16 tokens priced, 0 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-19T15:17:01Z",
+      "kind": "cycle",
+      "detail": "equity 164.33 -> 164.33 | open 0 | entered 0 | candidates 0"
     }
   ],
   "gate_refusals": {

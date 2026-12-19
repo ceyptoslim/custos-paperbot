@@ -1,24 +1,24 @@
 {
-  "generated_at_utc": "2026-12-19T09:41:40Z",
+  "generated_at_utc": "2026-12-19T15:13:40Z",
   "definition": {
     "version": "v2",
     "file": "metrics/counter-definition-v2.json",
     "sha256": "fe924f6ff9d60202587fe00aec00248386045f2c49507e7ee75776d894f13773"
   },
   "counts": {
-    "decisions": 63,
-    "allows": 59,
+    "decisions": 65,
+    "allows": 61,
     "gate_refusals": 4,
-    "state_refusals": 8,
+    "state_refusals": 10,
     "executions": 18,
     "fills": 30
   },
   "counts_cover": {
-    "decisions": "records 1..90, whole store",
-    "allows": "records 1..90, whole store",
+    "decisions": "records 1..94, whole store",
+    "allows": "records 1..94, whole store",
     "gate_refusals": "every gate denial from 2026-12-16T14:45:32Z onward, plus 0 chain denial(s) before it",
-    "state_refusals": "records 35..90, the instrumented era (commitment != none)",
-    "executions": "records 35..90, the instrumented era",
+    "state_refusals": "records 35..94, the instrumented era (commitment != none)",
+    "executions": "records 35..94, the instrumented era",
     "fills": "every fill the bot holds: positions + closed in state.json, the whole life of the bot"
   },
   "components": {
@@ -33,11 +33,11 @@
     "fills_in_log": 9,
     "fills_without_execute_record": 12,
     "selftest_records": 1,
-    "records_total": 90,
+    "records_total": 94,
     "instrumented_from_id": 35,
     "instrumented_from_utc": "2026-12-16T14:32:50Z",
     "log_entries_retained": 400,
-    "store_head": "bc9f6d0db62e0b3903a74d7f3fdf6a3f26bacc1078a0d8bbf0d60d3908d6f53d"
+    "store_head": "40f6ee7367807b8a2ad3744d1f174e8da805cc10a6c734696ea16a22821287ba"
   },
   "notes": [
     "gate_refusals is the bot's own tally of every gate denial. The chain half is a subset of it and is reported as a component, never added to it; adding the two double counts, which an earlier version did.",
