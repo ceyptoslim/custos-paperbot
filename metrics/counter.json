@@ -1,24 +1,24 @@
 {
-  "generated_at_utc": "2026-12-20T18:00:00Z",
+  "generated_at_utc": "2026-12-20T21:06:25Z",
   "definition": {
     "version": "v2",
     "file": "metrics/counter-definition-v2.json",
     "sha256": "fe924f6ff9d60202587fe00aec00248386045f2c49507e7ee75776d894f13773"
   },
   "counts": {
-    "decisions": 67,
-    "allows": 63,
+    "decisions": 69,
+    "allows": 65,
     "gate_refusals": 4,
     "state_refusals": 10,
-    "executions": 20,
-    "fills": 32
+    "executions": 22,
+    "fills": 34
   },
   "counts_cover": {
-    "decisions": "records 1..98, whole store",
-    "allows": "records 1..98, whole store",
+    "decisions": "records 1..102, whole store",
+    "allows": "records 1..102, whole store",
     "gate_refusals": "every gate denial from 2026-12-16T14:45:32Z onward, plus 0 chain denial(s) before it",
-    "state_refusals": "records 35..98, the instrumented era (commitment != none)",
-    "executions": "records 35..98, the instrumented era",
+    "state_refusals": "records 35..102, the instrumented era (commitment != none)",
+    "executions": "records 35..102, the instrumented era",
     "fills": "every fill the bot holds: positions + closed in state.json, the whole life of the bot"
   },
   "components": {
@@ -30,14 +30,14 @@
     "gate_refusal_last_rule": "paper_rugcheck_score",
     "gate_refusal_last_at": "2026-12-19T03:20:12Z",
     "pre_window_refusals_in_log": 0,
-    "fills_in_log": 11,
+    "fills_in_log": 12,
     "fills_without_execute_record": 12,
     "selftest_records": 1,
-    "records_total": 98,
+    "records_total": 102,
     "instrumented_from_id": 35,
     "instrumented_from_utc": "2026-12-16T14:32:50Z",
     "log_entries_retained": 400,
-    "store_head": "2bb696df9e2eee2c9f969ab15087d2c569e1483ccfc932d139022843c220d8fc"
+    "store_head": "5301e336ec9d8aaf64945a1a81a4e45331be3361c53410dee948c2f0363aa572"
   },
   "notes": [
     "gate_refusals is the bot's own tally of every gate denial. The chain half is a subset of it and is reported as a component, never added to it; adding the two double counts, which an earlier version did.",
