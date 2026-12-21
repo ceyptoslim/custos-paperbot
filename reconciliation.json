@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-21T06:34:28Z",
+  "generated_at_utc": "2026-12-21T16:23:02Z",
   "verdict": "NOT COMPARABLE",
   "tolerance_pct": 5.0,
   "compared": 0,
   "divergent": 0,
   "agree": 0,
   "unreachable": 0,
-  "not_indexed": 37,
-  "deferred": 1,
+  "not_indexed": 38,
+  "deferred": 0,
   "not_comparable": 0,
-  "fetched_this_run": 2,
+  "fetched_this_run": 1,
   "fills_total": 38,
   "bot_price_source": "dexscreener (see bot.py)",
   "independent_price_source": "geckoterminal minute candle, on the pool the fill names",
@@ -470,8 +470,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "002a00121d1ec8f5e07faa087e13b2ad46bdab2676f6ad9494d2f17354402b71",
       "trace_id": "21e9ee50-8e4d-4177-bfd3-ad05cbafea50",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
     }
   ]
 }

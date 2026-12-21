@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T06:31:07Z",
+  "generated_at_utc": "2026-12-21T16:21:21Z",
   "definition": {
     "version": "v2",
     "file": "metrics/counter-definition-v2.json",
@@ -30,7 +30,7 @@
     "gate_refusal_last_rule": "paper_rugcheck_score",
     "gate_refusal_last_at": "2026-12-19T03:20:12Z",
     "pre_window_refusals_in_log": 0,
-    "fills_in_log": 12,
+    "fills_in_log": 10,
     "fills_without_execute_record": 12,
     "selftest_records": 1,
     "records_total": 114,
