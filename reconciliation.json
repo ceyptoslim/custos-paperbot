@@ -1,16 +1,16 @@
 {
-  "generated_at_utc": "2026-12-21T00:49:45Z",
+  "generated_at_utc": "2026-12-21T06:34:28Z",
   "verdict": "NOT COMPARABLE",
   "tolerance_pct": 5.0,
   "compared": 0,
   "divergent": 0,
   "agree": 0,
   "unreachable": 0,
-  "not_indexed": 35,
-  "deferred": 0,
+  "not_indexed": 37,
+  "deferred": 1,
   "not_comparable": 0,
-  "fetched_this_run": 1,
-  "fills_total": 35,
+  "fetched_this_run": 2,
+  "fills_total": 38,
   "bot_price_source": "dexscreener (see bot.py)",
   "independent_price_source": "geckoterminal minute candle, on the pool the fill names",
   "establishes": "the market price written into a fill agrees with an independent venue's record of the same minute",
@@ -436,6 +436,42 @@
       "trace_id": "72597623-71bd-448b-a36b-5aab58f38961",
       "status": "not indexed",
       "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
+    },
+    {
+      "mint": "BRCgfoHZxkqcayiL9BBCmPZp7sGCYRWJMBg5xKehpump",
+      "symbol": "MISANTHROPIC",
+      "opened_at": "2026-12-21T00:49:45Z",
+      "market_price_at_entry": 0.0005891,
+      "effective_entry_price": 0.000600882,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "772a1f424302ea55ef075fb38e750c5238064b6b952ae30cb17d3193bed4752d",
+      "trace_id": "99126eff-3db1-4e6e-83c2-2e38a9c8dd0c",
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
+    },
+    {
+      "mint": "7mYmWMVN53AyMfCVTf73W1GKFPyRzVmP7fd6xnxzpump",
+      "symbol": "SCLAUDE",
+      "opened_at": "2026-12-21T00:49:46Z",
+      "market_price_at_entry": 0.0002717,
+      "effective_entry_price": 0.000277134,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "91d04ba243f5f0de38dc83bc1f8c1c986786c87ca869df59c2fd33cb5919f807",
+      "trace_id": "13d7d4c9-dd97-4df8-b578-27bb19b34102",
+      "status": "not indexed",
+      "reason": "the venue does not index this pool: candle fetch failed: HTTP 404"
+    },
+    {
+      "mint": "Gw9xJG3sUqYY91bLxv1HubPHQKiEGDd1oqoYiqPDpump",
+      "symbol": "Dariowa",
+      "opened_at": "2026-12-21T00:49:46Z",
+      "market_price_at_entry": 0.0002467,
+      "effective_entry_price": 0.000251634,
+      "implied_slippage_pct": 2.0,
+      "record_hash": "002a00121d1ec8f5e07faa087e13b2ad46bdab2676f6ad9494d2f17354402b71",
+      "trace_id": "21e9ee50-8e4d-4177-bfd3-ad05cbafea50",
+      "status": "deferred",
+      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
     }
   ]
 }
