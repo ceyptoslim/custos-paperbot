@@ -1,43 +1,43 @@
 {
-  "generated_at_utc": "2026-12-22T04:26:52Z",
+  "generated_at_utc": "2026-12-22T12:12:36Z",
   "definition": {
     "version": "v2",
     "file": "metrics/counter-definition-v2.json",
     "sha256": "fe924f6ff9d60202587fe00aec00248386045f2c49507e7ee75776d894f13773"
   },
   "counts": {
-    "decisions": 76,
+    "decisions": 77,
     "allows": 72,
-    "gate_refusals": 4,
+    "gate_refusals": 5,
     "state_refusals": 13,
     "executions": 26,
     "fills": 38
   },
   "counts_cover": {
-    "decisions": "records 1..116, whole store",
-    "allows": "records 1..116, whole store",
+    "decisions": "records 1..117, whole store",
+    "allows": "records 1..117, whole store",
     "gate_refusals": "every gate denial from 2026-12-16T14:45:32Z onward, plus 0 chain denial(s) before it",
-    "state_refusals": "records 35..116, the instrumented era (commitment != none)",
-    "executions": "records 35..116, the instrumented era",
+    "state_refusals": "records 35..117, the instrumented era (commitment != none)",
+    "executions": "records 35..117, the instrumented era",
     "fills": "every fill the bot holds: positions + closed in state.json, the whole life of the bot"
   },
   "components": {
     "gate_refusals_basis": "state tally, plus denials that predate the tally",
-    "gate_refusals_on_chain": 4,
+    "gate_refusals_on_chain": 5,
     "gate_refusals_on_chain_before_window": 0,
     "gate_refusals_unrecorded": 0,
     "gate_refusal_counter_since": "2026-12-16T14:45:32Z",
     "gate_refusal_last_rule": "paper_rugcheck_score",
-    "gate_refusal_last_at": "2026-12-19T03:20:12Z",
+    "gate_refusal_last_at": "2026-12-22T04:26:52Z",
     "pre_window_refusals_in_log": 0,
-    "fills_in_log": 9,
+    "fills_in_log": 8,
     "fills_without_execute_record": 12,
     "selftest_records": 1,
-    "records_total": 116,
+    "records_total": 117,
     "instrumented_from_id": 35,
     "instrumented_from_utc": "2026-12-16T14:32:50Z",
     "log_entries_retained": 400,
-    "store_head": "ea33c83497e6f263d1a9a23b9217c94832b99e9d1d7119179799e8c51a26cb2f"
+    "store_head": "50fe19efbcc4da55cb27655187085b501c854b02051dd267f62a7535db46b82e"
   },
   "notes": [
     "gate_refusals is the bot's own tally of every gate denial. The chain half is a subset of it and is reported as a component, never added to it; adding the two double counts, which an earlier version did.",
