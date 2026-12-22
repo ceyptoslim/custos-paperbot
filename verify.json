@@ -1,11 +1,11 @@
 {
   "anchor_lag_note": "This verification runs before the anchor workflow writes its epoch, so the newest epoch in the anchor log may cover records this run has not seen. A reader comparing this file against the log will find it one anchor behind by construction, not by drift.",
-  "anchors": 38,
+  "anchors": 39,
   "detail": {
-    "p4_note": "anchored prefix: 114/116 records; 2 records newer than the last anchor are covered by the next anchor"
+    "p4_note": "anchored prefix: 116/117 records; 1 records newer than the last anchor are covered by the next anchor"
   },
-  "newest_anchor_chain_length_seen": 114,
-  "newest_anchor_epoch_seen": 37,
+  "newest_anchor_chain_length_seen": 116,
+  "newest_anchor_epoch_seen": 38,
   "overall": "ESTABLISHED",
   "p7": {
     "detail": {
@@ -26,7 +26,7 @@
     "note": "every instrumented decision has exactly one outcome record, and every execution matches its authorization; this establishes recorded execution, not effect",
     "verdict": "ESTABLISHED"
   },
-  "records": 116,
+  "records": 117,
   "verdicts": {
     "P1_record_chain_consistency": "ESTABLISHED",
     "P2_anchored_heads_match_store": "ESTABLISHED",
