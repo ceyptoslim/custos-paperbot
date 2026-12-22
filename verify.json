@@ -1,11 +1,11 @@
 {
   "anchor_lag_note": "This verification runs before the anchor workflow writes its epoch, so the newest epoch in the anchor log may cover records this run has not seen. A reader comparing this file against the log will find it one anchor behind by construction, not by drift.",
-  "anchors": 40,
+  "anchors": 41,
   "detail": {
-    "p4_note": "anchored prefix: 117/119 records; 2 records newer than the last anchor are covered by the next anchor"
+    "p4_note": "anchored prefix: 119/119 records; 0 records newer than the last anchor are covered by the next anchor"
   },
-  "newest_anchor_chain_length_seen": 117,
-  "newest_anchor_epoch_seen": 39,
+  "newest_anchor_chain_length_seen": 119,
+  "newest_anchor_epoch_seen": 40,
   "overall": "ESTABLISHED",
   "p7": {
     "detail": {
