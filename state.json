@@ -3,25 +3,8 @@
   "created_at": "2026-12-11T23:21:39Z",
   "day": "2026-12-23",
   "day_start_equity": 115.78,
-  "cash": 93.85,
-  "positions": [
-    {
-      "mint": "7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump",
-      "symbol": "humanso",
-      "chain": "solana",
-      "qty": 40410.151402333075,
-      "usd_in": 10.42,
-      "entry_price": 0.00025785600000000005,
-      "market_price_at_entry": 0.0002528,
-      "opened_at": "2026-12-23T18:16:31Z",
-      "gate_rule": "gate_allow",
-      "record_hash": "7d99924b559e4fcdd8065a932d11f04a28b9af68bd5c5b9b0fb6fd24d6d5bc0f",
-      "trace_id": "f942a2ed-d9bb-4683-bc35-ca8973ac1226",
-      "take_profit": 0.0003352128000000001,
-      "stop_loss": 0.00021917760000000002,
-      "url": "https://dexscreener.com/solana/blhra5grkjeagbh1tjqqpqgst8dtuyuvfhrkskjaomvh"
-    }
-  ],
+  "cash": 95.03,
+  "positions": [],
   "closed": [
     {
       "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
@@ -822,145 +805,30 @@
       "closed_at": "2026-12-23T11:55:15Z",
       "pnl_usd": -11.51,
       "exit_reason": "stop_loss"
+    },
+    {
+      "mint": "7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump",
+      "symbol": "humanso",
+      "chain": "solana",
+      "qty": 40410.151402333075,
+      "usd_in": 10.42,
+      "entry_price": 0.00025785600000000005,
+      "market_price_at_entry": 0.0002528,
+      "opened_at": "2026-12-23T18:16:31Z",
+      "gate_rule": "gate_allow",
+      "record_hash": "7d99924b559e4fcdd8065a932d11f04a28b9af68bd5c5b9b0fb6fd24d6d5bc0f",
+      "trace_id": "f942a2ed-d9bb-4683-bc35-ca8973ac1226",
+      "take_profit": 0.0003352128000000001,
+      "stop_loss": 0.00021917760000000002,
+      "url": "https://dexscreener.com/solana/blhra5grkjeagbh1tjqqpqgst8dtuyuvfhrkskjaomvh",
+      "exit_price": 2.92922e-05,
+      "closed_at": "2026-12-23T23:36:19Z",
+      "pnl_usd": -9.24,
+      "exit_reason": "stop_loss"
     }
   ],
   "entries_today": 2,
   "log": [
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "drop OS: liquidity 23538"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "drop Thor: liquidity 10648"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "drop RATTLED: liquidity 1811"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "drop Tuzki: liquidity 3482"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "drop COIL: liquidity 6616"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "drop KISS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "drop INTERN: liquidity 0"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "drop BOOBILLIONS: liquidity 1363"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "drop SANTANA: liquidity 26989"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "drop Solmas: liquidity 0"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "scan",
-      "detail": "21 tokens priced, 2 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "enter",
-      "detail": "SANTABALLS $16.43 at 0.00026438 (market 0.00025920, slippage 2.0%) rec=ef31aeae93de4de6"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "enter",
-      "detail": "WAVE $16.43 at 0.00102918 (market 0.00100900, slippage 2.0%) rec=d9a391958fc7ca46"
-    },
-    {
-      "ts": "2026-12-20T01:29:25Z",
-      "kind": "cycle",
-      "detail": "equity 164.33 -> 164.33 | open 2 | entered 2 | candidates 2"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "exit",
-      "detail": "SANTABALLS stop_loss pnl $-16.35"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "exit",
-      "detail": "WAVE take_profit pnl $+5.96"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 26 solana"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "drop INSTARPEPE: liquidity 1310"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "drop SPORE: liquidity 0"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "drop MONEROCHAN: liquidity 0"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "drop PERSONA: liquidity 0"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "drop ROGENTS: liquidity 9263"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "drop SANTARALLY: liquidity 1669"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "drop fibonacci: liquidity 5194"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "drop WUF: liquidity 0"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "drop SOU: liquidity 4414"
-    },
-    {
-      "ts": "2026-12-20T07:15:41Z",
-      "kind": "scan",
-      "detail": "drop NOSAAS: liquidity 6607"
-    },
     {
       "ts": "2026-12-20T07:15:41Z",
       "kind": "scan",
@@ -2825,6 +2693,141 @@
       "ts": "2026-12-23T18:16:31Z",
       "kind": "cycle",
       "detail": "equity 104.27 -> 104.27 | open 1 | entered 1 | candidates 1"
+    },
+    {
+      "ts": "2026-12-23T23:36:19Z",
+      "kind": "exit",
+      "detail": "humanso stop_loss pnl $-9.24"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 26 solana"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop GIVEMAS: liquidity 25018"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop fug: liquidity 6037"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop BTCKEK: liquidity 20650"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop FOMOC: liquidity 0"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop SC: liquidity 18651"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop rAgency: liquidity 7152"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop LCATS: liquidity 0"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop bobbles: liquidity 9153"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop Harvo: liquidity 7612"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop POST: liquidity 0"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop BuyBack: liquidity 2080"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop Elijah: liquidity 0"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop HOLDMAS: liquidity 3339"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop XMAS: liquidity 21203"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop QCHAIN: liquidity 0"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop MANNY: liquidity 4771"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop YUMORI: liquidity 2194"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop SOLANA: liquidity 2543"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop Kekius: liquidity 0"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop HEADCAT: liquidity 0"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop Farmooor: liquidity 0"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop FIREBALL: liquidity 0"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "drop TRUST: liquidity 0"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "scan",
+      "detail": "25 tokens priced, 2 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-23T23:36:20Z",
+      "kind": "cycle",
+      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 2"
     }
   ],
   "gate_refusals": {
