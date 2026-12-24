@@ -37,6 +37,9 @@ import urllib.request
 
 GECKO = "https://api.geckoterminal.com/api/v2"
 TOLERANCE = 0.05
+# Bump when the resolution logic changes. Cached verdicts from an older logic are
+invalid
+RECONCILE_VERSION = 2
 TERMINAL = ("agree", "divergent", "not comparable", "not indexed")
 
 
@@ -152,9 +155,17 @@ def main() -> int:
     if os.path.isfile(a.out):
         try:
             old = json.load(open(a.out))
-            for row in old.get("fills", []):
-                if row.get("status") in TERMINAL:
-                    prior[key_of(row)] = row
+            # Verdicts produced by an older resolution logic are not evidence about
+            # the current one. The casing bug marked 41 fills "not indexed" as a
+            # terminal finding, and keeping those meant the fix could never be
+            # observed: every later run found a terminal row and moved on. A version
+            # bump discards them, so a fix takes effect on the next run.
+            if old.get("reconcile_version") == RECONCILE_VERSION:
+                for row in old.get("fills", []):
+                    if row.get("status") in TERMINAL:
+                        prior[key_of(row)] = row
+            else:
+                print(f"  prior verdicts from logic v{old.get('reconcile_version')} discarded")
         except Exception:
             prior = {}
 
@@ -236,6 +247,7 @@ def main() -> int:
     out = {
         "generated_at_utc": _utc_now(),
         "verdict": verdict,
+        "reconcile_version": RECONCILE_VERSION,
         "tolerance_pct": TOLERANCE * 100,
         "compared": len(compared),
         "divergent": len(divergent),
