@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T06:40:55Z",
+  "generated_at_utc": "2026-12-24T06:54:15Z",
   "definition": {
     "version": "v3",
     "file": "metrics/counter-definition-v3.json",
@@ -29,8 +29,10 @@
     "gate_refusal_counter_since": "2026-12-16T14:45:32Z",
     "gate_refusal_last_rule": "paper_rugcheck_score",
     "gate_refusal_last_at": "2026-12-22T04:26:52Z",
-    "pre_window_refusals_in_log": null,
-    "fills_in_log": 9,
+    "pre_window_refusals": 5,
+    "pre_window_basis": "operator record of the 2026-12-14 stall (HAMX, 2HEARTS, BASILISK, FRENS, Albert). These refusals were never recorded, which is what the stall was, so they exist only in a log that has since rotated past them. The number is testimony and is labelled as such.",
+    "pre_window_recomputable_from_log": 0,
+    "fills_in_log": 7,
     "fills_without_execute_record": 12,
     "selftest_records": 1,
     "records_total": 123,
@@ -41,7 +43,7 @@
   },
   "notes": [
     "gate_refusals is the bot's own tally of every gate denial. The chain half is a subset of it and is reported as a component, never added to it; adding the two double counts, which an earlier version did.",
-    "The tally begins at gate_refusal_counter_since. Refusals before that instant are excluded from every figure here; pre_window_refusals_in_log counts those the rotating log still holds, so the exclusion is visible rather than absent.",
+    "The tally begins at gate_refusal_counter_since. Refusals before that instant are excluded from every figure here and are published as pre_window_refusals, a constant frozen at the boundary in metrics/window-boundary.json with its basis stated. An earlier version recomputed this from the log and decayed to zero as the log rotated.",
     "state_refusals and executions count only the instrumented era, because records before it carry commitment none and have no outcome records. counts_cover states the range for each figure.",
     "fills counts positions + closed, the durable record, so it reconciles with fills_total in reconciliation.json. fills_in_log is the rotating-log figure and is a lower bound; the two diverge as the log rotates, which is why the durable one is published.",
     "selftest_records is published rather than subtracted, so the one early gate refusal that is a self-test stays visible."

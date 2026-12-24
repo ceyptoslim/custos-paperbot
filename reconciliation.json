@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-24T06:43:21Z",
+  "generated_at_utc": "2026-12-24T06:57:19Z",
   "verdict": "DIVERGENT",
   "reconcile_version": 2,
   "tolerance_pct": 5.0,
-  "compared": 8,
-  "divergent": 5,
-  "agree": 3,
+  "compared": 15,
+  "divergent": 8,
+  "agree": 7,
   "unreachable": 0,
   "not_indexed": 0,
-  "deferred": 33,
-  "not_comparable": 0,
+  "deferred": 25,
+  "not_comparable": 1,
   "fetched_this_run": 8,
   "fills_total": 41,
   "bot_price_source": "dexscreener (see bot.py)",
@@ -195,8 +195,17 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "6eb01bb62d814d33bec7341450687c793ce06f6df44f3fcf2af65dac629e758d",
       "trace_id": "9c55776a-7448-40a7-a421-bc4b98217c0e",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "url_segment": "aefg3vyw2jpc4bazvaaevvicevwmzr3vkehqqxhjwg52",
+      "pool_address": "AEFG3Vyw2Jpc4BAzvAaevViCevWMzr3VKeHQqxhJWG52",
+      "pool_case_differs": true,
+      "pool_is_base_token": true,
+      "pool_reserve_usd": "3122.7576",
+      "status": "divergent",
+      "independent_mark": 0.0013463183110242309,
+      "independent_source": "geckoterminal minute close",
+      "independent_candle_utc": "2026-12-14T05:55:00Z",
+      "divergence_pct": 6.8841,
+      "tolerance_pct": 5.0
     },
     {
       "mint": "8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump",
@@ -207,8 +216,17 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "06dc7529b4c0b64eef08e762030743516b1b417c45c8aba75d109967238238e0",
       "trace_id": "43cd5e0e-08d5-45cf-b14c-378d5bc0838e",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "url_segment": "gvvyyhrkifset88khjaqjrrbpy6mcevksrviv8fkwp7t",
+      "pool_address": "GvVyYhRkiFSeT88KhjaQjRRbPY6mCeVksRViv8FKwp7t",
+      "pool_case_differs": true,
+      "pool_is_base_token": true,
+      "pool_reserve_usd": "1526.7329",
+      "status": "agree",
+      "independent_mark": 0.0001237837254300151,
+      "independent_source": "geckoterminal minute close",
+      "independent_candle_utc": "2026-12-14T05:55:00Z",
+      "divergence_pct": 3.9454,
+      "tolerance_pct": 5.0
     },
     {
       "mint": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
@@ -219,8 +237,17 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "c6150a911d595b9b2df4d0b807cc501361c0b86b133d8a11635fb7b2cd4c4710",
       "trace_id": "7adf2131-f9d7-44f2-8c1f-ee1750cb245b",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "url_segment": "54nzyrgco2qrcmkxevmdenwprtpgftl1bn8xn532tcws",
+      "pool_address": "54NzyRGco2qrCMkXEvMDeNwprTPGfTL1bn8xN532tcWs",
+      "pool_case_differs": true,
+      "pool_is_base_token": true,
+      "pool_reserve_usd": "10169.7055",
+      "status": "agree",
+      "independent_mark": 0.0004773686540343648,
+      "independent_source": "geckoterminal minute close",
+      "independent_candle_utc": "2026-12-14T08:48:00Z",
+      "divergence_pct": 0.3496,
+      "tolerance_pct": 5.0
     },
     {
       "mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
@@ -231,8 +258,17 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "c938a4fcb1be1b1fe1935feaab04c406d93f082a95411319087017d60ad9688a",
       "trace_id": "7c920363-d2fb-4254-b6c3-fcc5be16c892",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "url_segment": "j8vs3pju2gazyxjjcecl2rljar4vcjeaoht3t1aswjup",
+      "pool_address": "J8vs3pjU2GaZyXJJcEcL2rLJAR4vcjeAoht3t1ASwJUp",
+      "pool_case_differs": true,
+      "pool_is_base_token": true,
+      "pool_reserve_usd": "2455.0442",
+      "status": "divergent",
+      "independent_mark": 0.0009555504152571778,
+      "independent_source": "geckoterminal minute close",
+      "independent_candle_utc": "2026-12-14T08:49:00Z",
+      "divergence_pct": 20.0461,
+      "tolerance_pct": 5.0
     },
     {
       "mint": "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
@@ -243,8 +279,17 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "20ea742a5143dec60a389263358af1ff6b23a66097ce11e41b2433d9caa82ee3",
       "trace_id": "a2e43faa-89a9-49d6-aa45-b948f9e271b6",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "url_segment": "82g6mib9zrkujtt1itenfjru5h6pbrrpr452bqxmaqdw",
+      "pool_address": "82g6Mib9zrKuJTT1itENfJRU5h6PBRrPr452bQXMaqDW",
+      "pool_case_differs": true,
+      "pool_is_base_token": true,
+      "pool_reserve_usd": "97052.5986",
+      "status": "agree",
+      "independent_mark": 0.0020452076708365042,
+      "independent_source": "geckoterminal minute close",
+      "independent_candle_utc": "2026-12-16T14:33:00Z",
+      "divergence_pct": 0.3524,
+      "tolerance_pct": 5.0
     },
     {
       "mint": "8rKiSyuAzmjK47AiMcR8nxjca3XHmFzFpsL4rjYspump",
@@ -255,8 +300,8 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "d5b30cad93c14e909d49fff8175ccd9c75b7d61af016862bfcc91496ce6cf9e9",
       "trace_id": "ed5abc7a-e809-4e35-a3bd-84d1102c73e4",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "status": "not comparable",
+      "reason": "url segment 3hxy3yzh.. matches none of the token's listed pools"
     },
     {
       "mint": "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
@@ -267,8 +312,17 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "bd51531beb3ddace79692cd28be537c962e52b2137914fb1668134f3aa436b80",
       "trace_id": "e6a14c01-98b1-4c86-bab8-60bccb2dc0ad",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "url_segment": "82g6mib9zrkujtt1itenfjru5h6pbrrpr452bqxmaqdw",
+      "pool_address": "82g6Mib9zrKuJTT1itENfJRU5h6PBRrPr452bQXMaqDW",
+      "pool_case_differs": true,
+      "pool_is_base_token": true,
+      "pool_reserve_usd": "97052.5986",
+      "status": "agree",
+      "independent_mark": 0.002171448837373144,
+      "independent_source": "geckoterminal minute close",
+      "independent_candle_utc": "2026-12-16T14:45:00Z",
+      "divergence_pct": 3.4332,
+      "tolerance_pct": 5.0
     },
     {
       "mint": "AhEQuwVHmBufqe9kNpsPah7qUEdAx4kETLD4R4R9pump",
@@ -279,8 +333,17 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "7ac71f887dd2a5948fa7660c7f50294d68e5389bd6d7031b21e8d8fa9fbc1ed6",
       "trace_id": "1951898d-aaf1-47e8-9e12-8ef15f23a0cb",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "url_segment": "gzd1bgpx6h94aevu1o9tnizikxbxntjeax3vayxckqep",
+      "pool_address": "GzD1bgpX6H94AEvU1o9TNiZikxbxntJeax3vayXckQep",
+      "pool_case_differs": true,
+      "pool_is_base_token": true,
+      "pool_reserve_usd": "56335.5514",
+      "status": "divergent",
+      "independent_mark": 0.0012143205290251625,
+      "independent_source": "geckoterminal minute close",
+      "independent_candle_utc": "2026-12-16T15:35:00Z",
+      "divergence_pct": 9.4439,
+      "tolerance_pct": 5.0
     },
     {
       "mint": "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
