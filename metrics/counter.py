@@ -199,7 +199,9 @@ def main() -> int:
             "gate_refusal_counter_since": state.get("since"),
             "gate_refusal_last_rule": state.get("last_rule"),
             "gate_refusal_last_at": state.get("last_at"),
-            "pre_window_refusals_in_log": state.get("pre_window_refusals_in_log"),
+            "pre_window_refusals": state.get("pre_window_refusals"),
+            "pre_window_basis": state.get("pre_window_basis"),
+            "pre_window_recomputable_from_log": state.get("pre_window_recomputable_from_log"),
             "fills_in_log": state.get("fills_in_log"),
             "fills_without_execute_record": (
                 None if state.get("fills") is None
@@ -213,7 +215,7 @@ def main() -> int:
         },
         "notes": [
             "gate_refusals is the bot's own tally of every gate denial. The chain half is a subset of it and is reported as a component, never added to it; adding the two double counts, which an earlier version did.",
-            "The tally begins at gate_refusal_counter_since. Refusals before that instant are excluded from every figure here; pre_window_refusals_in_log counts those the rotating log still holds, so the exclusion is visible rather than absent.",
+            "The tally begins at gate_refusal_counter_since. Refusals before that instant are excluded from every figure here and are published as pre_window_refusals, a constant frozen at the boundary in metrics/window-boundary.json with its basis stated. An earlier version recomputed this from the log and decayed to zero as the log rotated.",
             "state_refusals and executions count only the instrumented era, because records before it carry commitment none and have no outcome records. counts_cover states the range for each figure.",
             "fills counts positions + closed, the durable record, so it reconciles with fills_total in reconciliation.json. fills_in_log is the rotating-log figure and is a lower bound; the two diverge as the log rotates, which is why the durable one is published.",
             "selftest_records is published rather than subtracted, so the one early gate refusal that is a self-test stays visible.",
