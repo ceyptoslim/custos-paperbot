@@ -830,101 +830,6 @@
   "entries_today": 0,
   "log": [
     {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop J*B: liquidity 27254"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop WoW: liquidity 0"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop SWEENY: liquidity 28451"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop CANDLES: liquidity 0"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop PumpYear: liquidity 1622"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop PRINTER: liquidity 2007"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop stan: liquidity 13660"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop SANTAPILL: liquidity 15755"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop BLOXFORGE: liquidity 6423"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop GREEN: liquidity 4982"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "drop SI: liquidity 0"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "scan",
-      "detail": "24 tokens priced, 1 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "deny",
-      "detail": "SOLCASH $12.77 paper_rugcheck_score: RugCheck score is 500 or above. rec=50fe19efbcc4da55"
-    },
-    {
-      "ts": "2026-12-22T04:26:52Z",
-      "kind": "cycle",
-      "detail": "equity 127.72 -> 127.72 | open 0 | entered 0 | candidates 1"
-    },
-    {
-      "ts": "2026-12-22T12:12:36Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 24 solana"
-    },
-    {
-      "ts": "2026-12-22T12:12:36Z",
-      "kind": "scan",
-      "detail": "drop GENESIS: liquidity 12464"
-    },
-    {
-      "ts": "2026-12-22T12:12:36Z",
-      "kind": "scan",
-      "detail": "drop LLMBAY: liquidity 10293"
-    },
-    {
-      "ts": "2026-12-22T12:12:36Z",
-      "kind": "scan",
-      "detail": "drop WISHMAS: liquidity 10140"
-    },
-    {
-      "ts": "2026-12-22T12:12:36Z",
-      "kind": "scan",
-      "detail": "drop JOE: liquidity 28753"
-    },
-    {
       "ts": "2026-12-22T12:12:36Z",
       "kind": "scan",
       "detail": "drop SPAWN: liquidity 0"
@@ -2828,6 +2733,101 @@
       "ts": "2026-12-24T10:59:26Z",
       "kind": "cycle",
       "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 2"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 17 solana"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop Christ: liquidity 0"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop LASTMINUTE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop STABLEHOUSE: liquidity 3813"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop REWATCH: liquidity 0"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop Coin: liquidity 4116"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop BIT: liquidity 21938"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop wCOIN: liquidity 0"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop Poments: liquidity 0"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop REC: liquidity 6919"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop Waterbear: liquidity 9040"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop \u0441/Grok: liquidity 1348"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop Honke: liquidity 20942"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop GIANTH: liquidity 0"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop BEARINCH: liquidity 0"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop PQSOL: liquidity 16693"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "drop Elf: liquidity 1389"
+    },
+    {
+      "ts": "2026-12-24T14:11:38Z",
+      "kind": "scan",
+      "detail": "17 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-24T14:11:40Z",
+      "kind": "cycle",
+      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 1"
     }
   ],
   "gate_refusals": {
