@@ -1,16 +1,16 @@
 {
-  "generated_at_utc": "2026-12-24T07:15:01Z",
+  "generated_at_utc": "2026-12-24T10:01:27Z",
   "verdict": "DIVERGENT",
   "reconcile_version": 2,
   "tolerance_pct": 5.0,
-  "compared": 39,
+  "compared": 40,
   "divergent": 17,
-  "agree": 22,
+  "agree": 23,
   "unreachable": 0,
   "not_indexed": 0,
-  "deferred": 1,
+  "deferred": 0,
   "not_comparable": 1,
-  "fetched_this_run": 8,
+  "fetched_this_run": 1,
   "fills_total": 41,
   "bot_price_source": "dexscreener (see bot.py)",
   "independent_price_source": "geckoterminal minute candle, on the pool the fill names",
@@ -858,8 +858,17 @@
       "implied_slippage_pct": 2.0,
       "record_hash": "7d99924b559e4fcdd8065a932d11f04a28b9af68bd5c5b9b0fb6fd24d6d5bc0f",
       "trace_id": "f942a2ed-d9bb-4683-bc35-ca8973ac1226",
-      "status": "deferred",
-      "reason": "not fetched this run; the venue blocks sustained use, so coverage accumulates"
+      "url_segment": "blhra5grkjeagbh1tjqqpqgst8dtuyuvfhrkskjaomvh",
+      "pool_address": "BLHra5grKJeAGBH1tJQqpqGST8DtUyuVfhRKsKjaoMVh",
+      "pool_case_differs": true,
+      "pool_is_base_token": true,
+      "pool_reserve_usd": "6121.938",
+      "status": "agree",
+      "independent_mark": 0.00025339860634243536,
+      "independent_source": "geckoterminal minute close",
+      "independent_candle_utc": "2026-12-23T18:17:00Z",
+      "divergence_pct": 0.2362,
+      "tolerance_pct": 5.0
     }
   ]
 }
