@@ -132,6 +132,20 @@ def test_no_epoch_range_is_written_in_prose():
             f"{field} carries a hardcoded epoch range: {text!r}")
 
 
+def test_readme_does_not_name_a_versioned_definition_file():
+    """Amit Thakur, 24 Dec 2026: README line 350 still named counter-definition-v3.json
+    while counter.json named v4 and epoch 47 anchored v4, so a reader following the
+    README would hash the wrong file. The version had drifted twice, so the README now
+    points at counter.json's definition.file and this test keeps it that way."""
+    import re
+    readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+    hits = re.findall(r"counter-definition-v\d+\.json", readme)
+    assert not hits, (
+        f"README names a versioned definition file {sorted(set(hits))}; it must point at "
+        f"counter.json's definition.file instead"
+    )
+
+
 def test_identities_close():
     published = _load("counter.json")
     counts, comp = published["counts"], published["components"]

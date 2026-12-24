@@ -347,9 +347,11 @@ are the ones that would otherwise pass.
 
 ## The counter, and the price half
 
-A reader cannot check a number whose definition lives in prose. `metrics/counter-definition-v3.json` is
-that definition, versioned, and its sha256 travels inside the anchor's gate block, so a holder can anchor
-the definition and not only the counts taken under it. A digest proves the file did not change, not that
+A reader cannot check a number whose definition lives in prose. The definition is a versioned file, and
+`metrics/counter.json` names it under `definition.file`. That field, not this paragraph, is the authority
+for which version is current, because a version number written here has drifted twice. The definition's
+sha256 travels inside the anchor's gate block, so a holder can anchor the definition and not only the
+counts taken under it. A digest proves the file did not change, not that
 it is true, so `metrics/test_counter_definition.py` recomputes every figure independently from the method
 the definition states and fails the build when the published tuple disagrees. That test exists because a
 holder found v2 carrying one definition in its counts section and another in its identities section, and
