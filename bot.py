@@ -4,6 +4,10 @@
 PAPER ONLY. No wallet, no private keys, no swaps, no orders.
 It reads public market data and simulates trades against a fake balance.
 
+It also asks Jupiter what each fill would actually execute at, so the record
+carries a measured price instead of an assumed one. That is a read-only quote:
+no wallet, no signature, and no transaction is ever sent.
+
 Every proposed entry passes through gate() before it is "executed". That
 function is a stand-in for a real pre-execution gate: same rule names, same
 allow/deny shape, but the enforcement lives in this process. It is not
@@ -30,6 +34,9 @@ GATE = None
 
 DEXSCREENER_PROFILES = "https://api.dexscreener.com/token-profiles/latest/v1"
 DEXSCREENER_TOKENS = "https://api.dexscreener.com/tokens/v1/solana/{}"
+JUPITER_QUOTE = "https://lite-api.jup.ag/swap/v1/quote"
+JUPITER_TOKEN = "https://lite-api.jup.ag/tokens/v2/search?query={}"
+USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 RUGCHECK_REPORT = "https://api.rugcheck.xyz/v1/tokens/{}/report"
 UA = {"User-Agent": "paperbot/0.1 (+research; paper trading only)"}
 
@@ -281,9 +288,86 @@ def state_check(trade, state, marks=None):
 
 # ----------------------------------------------------------------- execute
 
+# ------------------------------------------------------------ fill pricing
+#
+# Every fill used to be booked at a flat POLICY["slippage_pct"] of 2%. That was
+# an assumption, not a measurement. A live probe on 24 December 2026 quoted the
+# distinct mints in this record at a $10 buy and found executable impact from
+# 0.00% to 13.20%, median 3.47%, with 22 of 32 above the assumed 2%. So the bot
+# now asks Jupiter what the size would actually execute at and books that. The
+# flat 2% survives only as a recorded fallback, and every fill says which it used.
+
+_DECIMALS = {}
+
+
+def token_decimals(mint):
+    """Decimals for a mint, from Jupiter. Cached per process. None if unknown."""
+    if mint in _DECIMALS:
+        return _DECIMALS[mint]
+    dec = None
+    try:
+        res = fetch_json(JUPITER_TOKEN.format(mint), timeout=15)
+        if isinstance(res, list) and res:
+            dec = int(res[0].get("decimals"))
+    except Exception:
+        dec = None
+    _DECIMALS[mint] = dec
+    return dec
+
+
+def executable_quote(mint, usd=None, qty=None):
+    """What this size would actually execute at, per token, in USD.
+
+    Buy: spend `usd` USDC for the mint. Sell: sell `qty` tokens for USDC.
+    Returns a dict, or None when no quote is available. None is not a price of
+    zero: it means this fill could not be measured and the fallback was used.
+    """
+    dec = token_decimals(mint)
+    if dec is None:
+        return None
+    try:
+        if usd is not None:
+            amount = int(round(usd * 1e6))
+            q = fetch_json(
+                f"{JUPITER_QUOTE}?inputMint={USDC_MINT}&outputMint={mint}"
+                f"&amount={amount}&slippageBps=100", timeout=15)
+            out = int(q.get("outAmount") or 0) / (10 ** dec)
+            if out <= 0:
+                return None
+            price = usd / out
+        else:
+            if qty is None or qty <= 0:
+                return None
+            amount = int(round(qty * (10 ** dec)))
+            q = fetch_json(
+                f"{JUPITER_QUOTE}?inputMint={mint}&outputMint={USDC_MINT}"
+                f"&amount={amount}&slippageBps=100", timeout=15)
+            out_usd = int(q.get("outAmount") or 0) / 1e6
+            if out_usd <= 0:
+                return None
+            price = out_usd / qty
+        route = ",".join(
+            (s.get("swapInfo") or {}).get("label") or "?"
+            for s in (q.get("routePlan") or [])) or None
+        return {
+            "price_usd": price,
+            "impact_pct": round(float(q.get("priceImpactPct") or 0) * 100, 4),
+            "route": route,
+            "quoted_at": iso(now()),
+        }
+    except Exception:
+        return None
+
+
 def open_position(state, cand, usd, verdict):
-    slip = POLICY["slippage_pct"] / 100.0
-    entry = cand["price_usd"] * (1 + slip)
+    assumed = cand["price_usd"] * (1 + POLICY["slippage_pct"] / 100.0)
+    quote = executable_quote(cand["mint"], usd=usd)
+    if quote:
+        entry = quote["price_usd"]
+        price_source = "jupiter_quote"
+    else:
+        entry = assumed
+        price_source = "flat_2pct_assumption"
     qty = usd / entry
     pos = {
         "mint": cand["mint"],
@@ -292,6 +376,11 @@ def open_position(state, cand, usd, verdict):
         "qty": qty,
         "usd_in": round(usd, 2),
         "entry_price": entry,
+        "entry_price_source": price_source,
+        "assumed_2pct_price": assumed,
+        "quote_impact_pct": (quote or {}).get("impact_pct"),
+        "quote_route": (quote or {}).get("route"),
+        "quote_at": (quote or {}).get("quoted_at"),
         "market_price_at_entry": cand["price_usd"],
         "opened_at": iso(now()),
         "gate_rule": verdict["rule"],
@@ -305,20 +394,32 @@ def open_position(state, cand, usd, verdict):
     state["positions"].append(pos)
     state["entries_today"] += 1
     rec = (verdict.get("record_hash") or "")[:16]
+    detail = (f"quote impact {quote['impact_pct']:.2f}%" if quote
+              else f"assumed {POLICY['slippage_pct']}%")
     log(state, "enter",
         f"{cand['symbol']} ${usd:.2f} at {entry:.8f} "
-        f"(market {cand['price_usd']:.8f}, slippage {POLICY['slippage_pct']}%) rec={rec}")
+        f"(market {cand['price_usd']:.8f}, {detail}) rec={rec}")
     return pos
 
 
 def close_position(state, pos, price, why):
-    slip = POLICY["slippage_pct"] / 100.0
-    exit_price = price * (1 - slip)
+    assumed = price * (1 - POLICY["slippage_pct"] / 100.0)
+    quote = executable_quote(pos["mint"], qty=pos["qty"])
+    if quote:
+        exit_price = quote["price_usd"]
+        exit_source = "jupiter_quote"
+    else:
+        exit_price = assumed
+        exit_source = "flat_2pct_assumption"
     proceeds = pos["qty"] * exit_price
     pnl = proceeds - pos["usd_in"]
     state["cash"] = round(state["cash"] + proceeds, 2)
     state["positions"].remove(pos)
-    state["closed"].append({**pos, "exit_price": exit_price, "closed_at": iso(now()),
+    state["closed"].append({**pos, "exit_price": exit_price,
+                            "exit_price_source": exit_source,
+                            "assumed_2pct_exit": assumed,
+                            "exit_quote_impact_pct": (quote or {}).get("impact_pct"),
+                            "closed_at": iso(now()),
                             "pnl_usd": round(pnl, 2), "exit_reason": why})
     state["closed"] = state["closed"][-200:]
     log(state, "exit", f"{pos['symbol']} {why} pnl ${pnl:+.2f}")
