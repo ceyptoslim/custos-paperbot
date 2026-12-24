@@ -88,4 +88,32 @@ jobs:
           git config user.email "paper-bot@users.noreply.github.com"
           git add -A
           git commit -m "paper cycle $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+
+          # Two runs can overlap: the concurrency group serialises the ones GitHub
+          # queues, but a manual dispatch can still land beside a scheduled run.
+          # When that happens the loser used to die on "! [rejected] main -> main
+          # (fetch first)" and turn the whole cycle red, which is how this step
+          # failed on 23 December and again on 24 December.
+          #
+          # The store is append-only and every run reads it at checkout, so a run
+          # whose commit is rejected because origin moved was deciding on state that
+          # is now stale. Re-applying its records would duplicate them. So it yields:
+          # it discards its local commit, says so as a warning, and exits clean. The
+          # next run starts from the newer state and continues the chain.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            git fetch origin main
+            if git merge-base --is-ancestor origin/main HEAD; then
+              echo "push rejected but origin is behind us; retrying in 5s"
+              sleep 5
+              continue
+            fi
+            echo "::warning::origin/main moved during this run, so this cycle was deciding on stale state. Its local commit is discarded rather than replayed, because replaying would duplicate records. The next run continues from the newer store."
+            git reset --hard origin/main
+            exit 0
+          done
+          echo "::error::push still rejected after 3 attempts and origin is not ahead; this is not a race"
+          exit 1
