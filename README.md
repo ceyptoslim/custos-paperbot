@@ -46,10 +46,12 @@ difference is the only reason to keep an anchor at all.
 A chain of approvals cannot show a fail-closed gate. A reader would see the gate
 agreeing and never see it refuse, which is the wrong half of the claim.
 
-The chain now carries three deny records: the labelled self-test, and two where the bot
-refused a proposal on `paper_rugcheck_score` on 2026-12-17. A reader filtering on
-`client_id` should expect three, not one, and should read the self-test separately from
-the two the bot made on its own behalf.
+How many deny records the chain carries is a number, and numbers written here have
+drifted three times while the artifact stayed right. So this paragraph states the shape
+and not the count: the chain holds one labelled self-test refusal and a growing number
+of refusals the bot made on its own behalf, mostly `paper_rugcheck_score`. Read the
+count from `metrics/counter.json` or straight from the store, filter on `client_id`, and
+keep the self-test separate from the refusals the bot made on its own account.
 trade. Its `client_id` is `paperbot-selftest`, and the rule is `paper_size_ceiling`,
 because the probe asks for 250 dollars against a 100 dollar ceiling. The bot runs
 it only while the store holds no refusal at all, so the log gains one labelled
@@ -345,17 +347,24 @@ are the ones that would otherwise pass.
 
 ## The counter, and the price half
 
-A reader cannot check a number whose definition lives in prose. `metrics/counter-definition-v1.json` is
+A reader cannot check a number whose definition lives in prose. `metrics/counter-definition-v3.json` is
 that definition, versioned, and its sha256 travels inside the anchor's gate block, so a holder can anchor
-the definition and not only the counts taken under it. `metrics/counter.py` computes the tuple from the
+the definition and not only the counts taken under it. A digest proves the file did not change, not that
+it is true, so `metrics/test_counter_definition.py` recomputes every figure independently from the method
+the definition states and fails the build when the published tuple disagrees. That test exists because a
+holder found v2 carrying one definition in its counts section and another in its identities section, and
+a reader who implemented the prose got ten gate refusals where the artifact published five. `metrics/counter.py` computes the tuple from the
 store and the state and writes `metrics/counter.json` every cycle. It publishes six figures rather than
 one, because a single number lets a reader compute completeness against a denominator that leaves out
 the class where the bot actually refuses.
 
-The definition states the identities that must hold and the two places they do not: `fills` exceeds
-`executions` by the number of fills that predate execute records on 2026-12-14, and `gate_refusals` adds
-an operator-written count from `state.json` to the chain count, because a refusal the gate could not
-record never reaches the chain. That second half is testimony rather than evidence, and it is labelled.
+The definition states the identities that must hold and the two places they do not. `fills` exceeds
+`executions` by the fills that predate execute records. And `gate_refusals` is the bot's own tally of
+every gate denial, with the chain's deny records a subset of it that is reported alongside and never
+added, because a refusal the gate could not record never reaches the chain. That tally is testimony
+rather than evidence and is labelled as such. Refusals from before the tally began are published as a
+constant in `metrics/window-boundary.json`, frozen at the boundary, because an earlier version recomputed
+them from a log that rotates and the field decayed to zero.
 
 `reconcile.py` gives the effect a second reporter for price. The bot prices from DexScreener; this asks
 GeckoTerminal for the minute candle covering each fill, on the pool the fill itself names, so both
@@ -363,7 +372,13 @@ reporters price the same market at the same instant. The verdict, the per-fill d
 of fills still waiting live in `reconciliation.json`, and that file is the authority for this paragraph:
 no figure is repeated here, because a number copied into prose drifts from the artifact the moment a fill
 lands. Verdicts accumulate across runs, because the venue is a free endpoint that blocks sustained use; a
-fill that is deferred or unreachable is retried on a later run and is not a result. A pool the venue does
+fill that is deferred or unreachable is retried on a later run and is not a result.
+
+Each fill row now publishes the pool address it was priced against, and whether that address differs
+from the url segment the fill records. It usually does: DexScreener lowercases the address in its url,
+Solana addresses are base58 and case-sensitive, and passing the lowercased form to the venue returned
+404 for every fill. For a week the reconciliation reported a coverage limit that was a string mismatch.
+The row keeps the evidence so the next reader can check the address rather than take the verdict. A pool the venue does
 not index is reported unreachable rather than compared against a different pool, which is what produced a
 false 20% divergence before that rule was added.
 

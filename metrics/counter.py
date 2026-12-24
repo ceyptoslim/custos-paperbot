@@ -28,7 +28,8 @@ import sqlite3
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFINITION = os.path.join(HERE, "counter-definition-v2.json")
+DEFINITION = os.path.join(HERE, "counter-definition-v3.json")
+BOUNDARY = os.path.join(HERE, "window-boundary.json")
 SELFTEST = "paperbot-selftest"
 
 
@@ -128,7 +129,11 @@ def state_counts(state_path: str, since_hint: str | None) -> dict:
         "since": since,
         "last_rule": gr.get("last_rule") if isinstance(gr, dict) else None,
         "last_at": gr.get("last_at") if isinstance(gr, dict) else None,
-        "pre_window_refusals_in_log": pre_window,
+        "pre_window_refusals": (json.load(open(BOUNDARY)).get("pre_window_refusals")
+                                if os.path.isfile(BOUNDARY) else None),
+        "pre_window_basis": (json.load(open(BOUNDARY)).get("basis")
+                             if os.path.isfile(BOUNDARY) else None),
+        "pre_window_recomputable_from_log": pre_window,
         "log_entries_retained": len(log),
     }
 

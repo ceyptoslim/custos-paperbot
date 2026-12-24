@@ -72,14 +72,42 @@ def _unix(ts: str) -> int | None:
         return None
 
 
-def pool_from_url(url: str | None) -> tuple[str | None, str]:
-    """The pool DexScreener itself priced, taken from the url the fill records."""
+def pool_from_url(mint: str, url: str | None) -> tuple[str | None, str, dict]:
+    """The pool the fill names, resolved to the venue's own casing.
+
+    DexScreener lowercases the address in its url. Solana addresses are base58 and
+    case-sensitive, so passing that lowercase string to GeckoTerminal returned 404
+    for every fill and the reconciliation reported a coverage limit that was really
+    a string mismatch. Amit Thakur read it as an address problem rather than a
+    coverage limit and he was right.
+
+    So the token's pool list is fetched and the url segment is matched
+    case-insensitively, then the venue's own casing is used for the candle call.
+    That keeps the same-market requirement: the pool still has to be the one the
+    fill named, and a url segment matching no listed pool is reported as such.
+    """
     if not url:
-        return None, "fill records no pool url"
+        return None, "fill records no pool url", {}
     tail = str(url).rstrip("/").rsplit("/", 1)[-1]
     if len(tail) < 32:
-        return None, "recorded url carries no pool address"
-    return tail, "pool named by the fill"
+        return None, "recorded url carries no pool address", {}
+    try:
+        d = _get(f"{GECKO}/networks/solana/tokens/{mint}/pools?page=1")
+        for row in d.get("data", []):
+            pid = row["id"].split("_", 1)[1]
+            if pid.lower() == tail.lower():
+                rel = (row.get("relationships") or {}).get("base_token", {}).get("data", {})
+                attrs = row.get("attributes") or {}
+                return pid, "pool named by the fill, venue casing", {
+                    "url_segment": tail,
+                    "pool_address": pid,
+                    "pool_case_differs": pid != tail,
+                    "pool_is_base_token": rel.get("id") == f"solana_{mint}",
+                    "pool_reserve_usd": attrs.get("reserve_in_usd"),
+                }
+        return None, f"url segment {tail[:8]}.. matches none of the token's listed pools", {"url_segment": tail}
+    except Exception as exc:
+        return None, f"pool list unavailable: {exc}", {"url_segment": tail}
 
 
 def mark_at(pool: str, when_unix: int) -> tuple[float | None, str, str | None]:
@@ -109,7 +137,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="state.json")
     ap.add_argument("--out", default="reconciliation.json")
-    ap.add_argument("--max-fetches", type=int, default=2,
+    ap.add_argument("--max-fetches", type=int, default=8,
                     help="fills to fetch this run; the rest keep their prior verdict "
                          "or wait for a later run, so coverage accumulates")
     a = ap.parse_args()
@@ -167,7 +195,7 @@ def main() -> int:
             rows.append(base)
             continue
         fetched += 1
-        pool, why = pool_from_url(f.get("url"))
+        pool, why, pool_meta = pool_from_url(f.get("mint"), f.get("url"))
         if pool is None:
             base["status"] = "not comparable"
             base["reason"] = why
@@ -179,6 +207,7 @@ def main() -> int:
             # it every run would hold the queue forever, which is exactly what
             # happened. It is recorded as a terminal finding so the next run moves
             # on to the fills behind it. Anything else is transient and retried.
+            base.update(pool_meta)
             if "HTTP 404" in why2:
                 base["status"] = "not indexed"
                 base["reason"] = "the venue does not index this pool: " + why2
@@ -189,6 +218,7 @@ def main() -> int:
             continue
         dev = abs(float(f["market_price_at_entry"]) - mark) / mark if mark else None
         ok = dev is not None and dev <= TOLERANCE
+        base.update(pool_meta)
         base.update({
             "status": "agree" if ok else "divergent",
             "independent_mark": mark,

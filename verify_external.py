@@ -105,7 +105,12 @@ def run(audit_db="audit.db", anchor_repo="anchor-repo", as_json=False,
             "detail": {k: v for k, v in (result.get("detail") or {}).items()
                        if isinstance(v, str)},
             "p7": {"verdict": p7["verdict"], "detail": p7["detail"],
-                   "note": p7["note"]},
+                   "note": p7["note"],
+                   # p7 counts decisions it can see in the store at this moment;
+                   # counter.json counts the tuple over its own stated range. The
+                   # word "decisions" is shared, so the population is named here
+                   # rather than left for a reader to reconcile.
+                   "decisions_population": "decisions visible in the store during this verification; not the counter tuple's decisions, which cover the range stated in counts_cover"},
         }
         with open(json_out, "w") as fh:
             json.dump(payload, fh, indent=2, sort_keys=True)

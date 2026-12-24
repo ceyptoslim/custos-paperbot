@@ -1,0 +1,8 @@
+{
+  "counted_since": "2026-12-16T14:45:32Z",
+  "pre_window_refusals": 5,
+  "basis": "operator record of the 2026-12-14 stall (HAMX, 2HEARTS, BASILISK, FRENS, Albert). These refusals were never recorded, which is what the stall was, so they exist only in a log that has since rotated past them. The number is testimony and is labelled as such.",
+  "recoverable_from_log": false,
+  "frozen_at_utc": "2026-12-24T06:45:00Z",
+  "why_frozen": "A recomputed log query decayed to zero as the log rotated, so the field that existed to expose an exclusion came to read as though the exclusion were empty. A value written once at the boundary survives rotation; a query does not."
+}

@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-24T03:45:33Z",
+  "generated_at_utc": "2026-12-24T06:31:33Z",
   "definition": {
-    "version": "v2",
-    "file": "metrics/counter-definition-v2.json",
-    "sha256": "fe924f6ff9d60202587fe00aec00248386045f2c49507e7ee75776d894f13773"
+    "version": "v3",
+    "file": "metrics/counter-definition-v3.json",
+    "sha256": "1976034ef3202de18ecb6863b604a939eac6de5cedcea6ba6addb2fc38338bc5"
   },
   "counts": {
     "decisions": 80,
@@ -29,7 +29,7 @@
     "gate_refusal_counter_since": "2026-12-16T14:45:32Z",
     "gate_refusal_last_rule": "paper_rugcheck_score",
     "gate_refusal_last_at": "2026-12-22T04:26:52Z",
-    "pre_window_refusals_in_log": 0,
+    "pre_window_refusals_in_log": null,
     "fills_in_log": 9,
     "fills_without_execute_record": 12,
     "selftest_records": 1,

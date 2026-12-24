@@ -51,6 +51,12 @@ jobs:
       # The six counts, computed from the store and the state rather than typed
       # into a README. The definition travels with its sha256 so a reader can
       # anchor the definition and not only today's numbers.
+      # A digest proves the definition did not change, not that it is true. This
+      # recomputes every figure from the method the definition states and fails
+      # the build on disagreement, which is the test a holder asked for.
+      - name: Check the counter against its own definition
+        run: python3 metrics/test_counter_definition.py
+
       - name: Compute the counter tuple
         run: python3 metrics/counter.py
 

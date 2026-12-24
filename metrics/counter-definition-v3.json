@@ -1,0 +1,42 @@
+{
+  "definition_version": "v3",
+  "published_utc": "2026-12-16T15:20:00Z",
+  "purpose": "Define, exactly and reproducibly, the six counts a reader needs to judge completeness of the paper bot record. A scalar would let a reader compute completeness against a denominator that omits the class where the bot actually refuses, so the tuple is published whole.",
+  "sources": {
+    "audit.db": "the hash-chained store, table audit_records, one row per record",
+    "state.json": "the bot's own state file, committed beside the store"
+  },
+  "counts": {
+    "decisions": "audit_records where action in ('allow','deny') and client_id != 'paperbot-selftest'",
+    "allows": "audit_records where action = 'allow' and client_id != 'paperbot-selftest'",
+    "gate_refusals": "state.json gate_refusals.count, which is the bot's own tally of every gate denial it made, PLUS any chain deny record that predates that tally. The chain half is a SUBSET of the tally and is never added to it.",
+    "state_refusals": "audit_records where action = 'refuse'",
+    "executions": "audit_records where action = 'execute'",
+    "fills": "len(state.json positions) + len(state.json closed), which is every fill the bot holds",
+    "fills_in_log": "state.json log entries where kind = 'enter'. Diagnostic only: the log rotates at 400 entries, so this is a lower bound and is NOT the fills figure."
+  },
+  "excluded": {
+    "selftest_records": "audit_records where client_id = 'paperbot-selftest'. Published separately rather than dropped, because the only gate refusal in the early series is a self-test and a reader must be able to subtract it.",
+    "rotated_log_entries": "state.json log keeps the newest 400 entries. Counts taken from the log are lower bounds for any period before the oldest retained entry; counts taken from audit_records are not affected."
+  },
+  "identities_that_must_hold": [
+    "decisions = allows + gate_refusals_on_chain. Both exclude client_id 'paperbot-selftest', which is reported separately.",
+    "gate_refusals = state tally + denials that predate the tally. The chain half is a subset of the tally and is NEVER added to it; doing so double counts, which is the defect v1 carried.",
+    "gate_refusals_unrecorded = tally - denials on chain within the window, floored at zero. It is the part of the tally with no chain evidence.",
+    "executions <= allows, because an allow that was not executed is either a state refusal or a decision with no visible outcome.",
+    "fills and executions are different populations and are not a ratio: fills comes from a rotating log, executions from the store."
+  ],
+  "known_gap": "gate_refusals rests on an operator-written tally, so the unrecorded component is testimony rather than evidence. It is included because excluding it hides the class of refusal that produced the 28-hour silent outage on 2026-12-14, and it is labelled so a reader can discount it. The price reconciliation publishes its own verdict and is not folded in here.",
+  "reproduce": "python3 metrics/counter.py --audit-db audit.db --state state.json",
+  "supersedes": "v2 (sha256 fe924f6ff9d60202587fe00aec00248386045f2c49507e7ee75776d894f13773), which epochs 34 to 36 anchor and which stays readable",
+  "why_v2": "Amit Thakur found that gate_refusals read four where the chain held two. The state tally counts every gate denial, recorded or not, and the chain half is a subset of it; v1 added the two and double counted. v2 also declares the window each figure covers and the era the outcome counts begin in, both of which v1 left a reader to infer.",
+  "window": {
+    "gate_refusals_begins_at": "state.json gate_refusals.since, currently 2026-12-16T14:45:32Z",
+    "excluded_before_window": "Refusals before that instant are counted in no figure. They are published as pre_window_refusals from metrics/window-boundary.json, a constant written once at the boundary, with its basis stated. An earlier version recomputed this from the log and decayed to zero as the log rotated, so the field that existed to expose the exclusion came to read as though it were empty."
+  },
+  "era": {
+    "instrumented_from": "the first record whose commitment is not 'none', reported as instrumented_from_id and instrumented_from_utc",
+    "consequence": "executions and state_refusals exist only from that record onward, because earlier records carry commitment none and have no execute or refuse records. decisions and allows cover the whole store. counts_cover states the range for every figure, so no reader has to infer it."
+  },
+  "why_v3": "Amit Thakur found that v2's counts section still carried v1's wording while v2's identities section carried the correction. A reader implementing the counts sentences got ten gate refusals where the artifact published five, and nine fills where it published forty one. A digest proves a file did not change, not that it is true, so v3 makes the counts sentences match the code and adds a CI test that recomputes every figure from this text and fails on disagreement."
+}
