@@ -27,6 +27,16 @@ def _load(name):
         return json.load(fh)
 
 
+def _definition_name():
+    """Follow the published tuple rather than a hardcoded filename.
+
+    The test used to name counter-definition-v3.json directly, so after a version
+    bump it would keep passing while guarding a file the artifact no longer used.
+    counter.json states which definition it was computed under; that is the file
+    these tests must read."""
+    return os.path.basename(_load("counter.json")["definition"]["file"])
+
+
 def _store():
     path = os.path.join(ROOT, "audit.db")
     if not os.path.isfile(path):
@@ -48,7 +58,7 @@ def _store():
 
 def test_counts_section_does_not_carry_the_v1_defect():
     """The exact wording that produced the disagreement must not come back."""
-    counts = _load("counter-definition-v3.json")["counts"]
+    counts = _load(_definition_name())["counts"]
     forbidden = {
         "gate_refusals": ["PLUS state.json gate_refusals.count"],
         "fills": ["log entries where kind"],
@@ -64,7 +74,7 @@ def test_counts_section_does_not_carry_the_v1_defect():
 
 
 def test_every_figure_is_defined_and_the_tuple_publishes_it():
-    counts = _load("counter-definition-v3.json")["counts"]
+    counts = _load(_definition_name())["counts"]
     published = _load("counter.json")["counts"]
     for figure in ("decisions", "allows", "gate_refusals", "state_refusals", "executions", "fills"):
         assert figure in counts, f"{figure} is published but not defined"
@@ -96,6 +106,30 @@ def test_independent_recomputation_matches_the_published_tuple():
         got = published[figure]
         assert got == want, f"{figure}: definition says {want}, artifact publishes {got}"
     assert pre_window >= 0, "the frozen pre-window count must be a stated number"
+
+
+def test_identities_list_does_not_describe_fills_as_a_log_query():
+    """Amit Thakur, 24 Dec 2026: the counts section was corrected but the identity
+    sentence still said fills came from the rotating log, so a reader implementing
+    the identities got 3 where the artifact published 41. The guard now covers the
+    identities list, not only the counts section."""
+    d = _load(_definition_name())
+    banned = ("rotating log", "log entries", "kind = 'enter'", "kind = \"enter\"")
+    for sentence in d["identities_that_must_hold"]:
+        for phrase in banned:
+            assert phrase not in sentence, (
+                f"identity sentence describes fills as a log query: {sentence!r}")
+
+
+def test_no_epoch_range_is_written_in_prose():
+    """A supersedes line naming an epoch range is a figure that drifts. v3 said
+    v2 was anchored by epochs 34 to 36 when the gate blocks show 23 to 45."""
+    import re
+    d = _load(_definition_name())
+    for field in ("supersedes", "why_v2", "why_v3", "why_v4", "known_gap"):
+        text = str(d.get(field) or "")
+        assert not re.search(r"epochs? \d+ (to|through) \d+", text), (
+            f"{field} carries a hardcoded epoch range: {text!r}")
 
 
 def test_identities_close():

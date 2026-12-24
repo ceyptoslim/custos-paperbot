@@ -28,7 +28,7 @@ import sqlite3
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFINITION = os.path.join(HERE, "counter-definition-v3.json")
+DEFINITION = os.path.join(HERE, "counter-definition-v4.json")
 BOUNDARY = os.path.join(HERE, "window-boundary.json")
 SELFTEST = "paperbot-selftest"
 

@@ -41,7 +41,7 @@ P4 turn to CONTRADICTION with "chain_length N outside store length N-1 (truncate
 or forged)". Editing a record in place turns P1 to CONTRADICTION instead. That
 difference is the only reason to keep an anchor at all.
 
-### One refusal is in the chain on purpose
+### A refusal the bot made on purpose, and why it is labelled
 
 A chain of approvals cannot show a fail-closed gate. A reader would see the gate
 agreeing and never see it refuse, which is the wrong half of the claim.

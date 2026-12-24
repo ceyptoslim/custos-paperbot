@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-24T07:12:27Z",
+  "generated_at_utc": "2026-12-24T10:00:25Z",
   "definition": {
-    "version": "v3",
-    "file": "metrics/counter-definition-v3.json",
-    "sha256": "1976034ef3202de18ecb6863b604a939eac6de5cedcea6ba6addb2fc38338bc5"
+    "version": "v4",
+    "file": "metrics/counter-definition-v4.json",
+    "sha256": "4d120872c5260ee0cc4a720f0842cbcf4497d285ffad1b4282c36645c83cacdd"
   },
   "counts": {
     "decisions": 80,
