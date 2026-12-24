@@ -164,7 +164,8 @@ never saw would be worse than no record.
 3. **Size** — 10% of equity per position, capped by available cash.
 4. **Gate** — the proposed trade must pass every rule below, or it is refused and
    the refusal is logged with its rule name.
-5. **Execute (simulated)** — enters at the live price plus a fixed 2% slippage.
+5. **Execute (simulated)** — enters at the price Jupiter quotes for that exact
+   size. Before 24 December 2026 this was a flat 2% assumption instead.
 6. **Manage** — marks open positions from live prices each cycle and exits on
    +30% take profit, -15% stop loss, or a 2-hour maximum hold.
 7. **Log** — every scan, refusal, entry and exit is written to `state.json`.
@@ -387,11 +388,42 @@ false 20% divergence before that rule was added.
 What it does not show: a matching mark establishes the price, not the fill. Nothing here witnesses that
 the swap occurred, and the receipt for that is still the actor's own testimony.
 
+## Fill pricing, and the era it changed in
+
+Every fill before 24 December 2026 was booked at a flat 2% slippage: the bot took
+the DexScreener mark and multiplied by 1.02. That was an assumption, and nothing
+in this repository had measured it.
+
+On 24 December 2026 it was measured. A probe quoted the 32 distinct mints in the
+record through Jupiter at a $10 buy and found executable impact from 0.00% to
+13.20%, median 3.47%, with 22 of 32 quoted mints above the assumed 2%. On this
+class of token the flat 2% understated cost on the median fill by 1.47 percentage
+points, and on the worst by 11.2.
+
+From that date `open_position` and `close_position` book the price Jupiter quotes
+for the exact size being traded, and record which source was used in
+`entry_price_source` and `exit_price_source`, beside `assumed_2pct_price` so the
+old model's number stays visible next to the measured one. The flat 2% survives
+only as a fallback when no quote is available, and a fill priced that way says so.
+
+Two limits. A quote is not a fill: it is the best route available at that moment,
+and the executed price can be worse, especially on thin tokens. And the probe
+measured current impact at a $10 size, not each historical fill's impact at its
+own entry time, because Jupiter quotes live only. What the measurement establishes
+is that the earlier assumption was systematically optimistic, not the exact error
+on any single historical fill.
+
+Fills recorded before this change are not rewritten and are not retroactively
+repriced. They carry no `entry_price_source` field, which is how a reader tells
+the two eras apart.
+
 ## What this does not show
 
-- Fills are simulated at the last traded price plus a fixed slippage assumption,
-  not against an order book. Real fills on thin tokens are worse, sometimes much
-  worse.
+- Fills are simulated, not against an order book. Since 24 December 2026 the entry
+  and exit price is what Jupiter quotes for that exact size, and a quote is not a
+  fill: it is the best route at that moment, and the executed price on a thin token
+  can be worse. Fills before that date were booked at a flat 2% assumption, which a
+  probe found understated real impact by a median of 1.47 percentage points.
 - Nothing here has been run against real capital, and no result from it should be
   read as evidence that a real strategy would work.
 - Anything the gate cannot see. Percentage sizing, position count and the daily loss
