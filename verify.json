@@ -8,6 +8,7 @@
   "newest_anchor_epoch_seen": 45,
   "overall": "ESTABLISHED",
   "p7": {
+    "decisions_population": "decisions visible in the store during this verification; not the counter tuple's decisions, which cover the range stated in counts_cover",
     "detail": {
       "ambiguous": 0,
       "decisions": 75,
