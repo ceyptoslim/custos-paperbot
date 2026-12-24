@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T10:01:27Z",
+  "generated_at_utc": "2026-12-24T10:59:26Z",
   "verdict": "DIVERGENT",
   "reconcile_version": 2,
   "tolerance_pct": 5.0,
@@ -10,7 +10,7 @@
   "not_indexed": 0,
   "deferred": 0,
   "not_comparable": 1,
-  "fetched_this_run": 1,
+  "fetched_this_run": 0,
   "fills_total": 41,
   "bot_price_source": "dexscreener (see bot.py)",
   "independent_price_source": "geckoterminal minute candle, on the pool the fill names",
