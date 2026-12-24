@@ -38,7 +38,7 @@ import urllib.request
 GECKO = "https://api.geckoterminal.com/api/v2"
 TOLERANCE = 0.05
 # Bump when the resolution logic changes. Cached verdicts from an older logic are
-invalid
+# invalid and must not be reused.
 RECONCILE_VERSION = 2
 TERMINAL = ("agree", "divergent", "not comparable", "not indexed")
 
