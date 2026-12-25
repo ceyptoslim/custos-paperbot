@@ -830,121 +830,6 @@
   "entries_today": 0,
   "log": [
     {
-      "ts": "2026-12-23T04:43:34Z",
-      "kind": "scan",
-      "detail": "drop ZECLANA: liquidity 4138"
-    },
-    {
-      "ts": "2026-12-23T04:43:34Z",
-      "kind": "scan",
-      "detail": "drop BORO: liquidity 8519"
-    },
-    {
-      "ts": "2026-12-23T04:43:34Z",
-      "kind": "scan",
-      "detail": "drop ZECVIRUS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-23T04:43:34Z",
-      "kind": "scan",
-      "detail": "drop POTATO: liquidity 0"
-    },
-    {
-      "ts": "2026-12-23T04:43:34Z",
-      "kind": "scan",
-      "detail": "25 tokens priced, 1 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-23T04:43:34Z",
-      "kind": "enter",
-      "detail": "zSDOGE $11.57 at 0.00026020 (market 0.00025510, slippage 2.0%) rec=4cd34fe82a40a22d"
-    },
-    {
-      "ts": "2026-12-23T04:43:34Z",
-      "kind": "cycle",
-      "detail": "equity 115.78 -> 115.78 | open 1 | entered 1 | candidates 1"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "exit",
-      "detail": "zSDOGE stop_loss pnl $-11.51"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 22 solana"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop PLAY: liquidity 0"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop ROKKO: liquidity 25819"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop BWORLD: liquidity 9817"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop WHOOPZEE: liquidity 10218"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop MERS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop SNOWCASH: liquidity 1809"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop Zetched: liquidity 8464"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop $DICKMAS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop zLaunch: liquidity 1923"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop PEPINA: liquidity 2404"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop qGLOW: liquidity 0"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop zChat: liquidity 1323"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop Nakima: liquidity 2073"
-    },
-    {
-      "ts": "2026-12-23T11:55:15Z",
-      "kind": "scan",
-      "detail": "drop Treeman: liquidity 0"
-    },
-    {
       "ts": "2026-12-23T11:55:15Z",
       "kind": "scan",
       "detail": "drop XORN: liquidity 0"
@@ -2828,6 +2713,121 @@
       "ts": "2026-12-25T09:36:19Z",
       "kind": "cycle",
       "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 6"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 21 solana"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop TAPP: liquidity 19837"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop 2027: liquidity 0"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop ZCASHCAT: liquidity 0"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop FUKU: liquidity 7388"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop SHARKITA: liquidity 18004"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop VALENTINE: liquidity 10051"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop ARRAKEEN: liquidity 3314"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop Pumpmas: liquidity 11493"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop WICK: liquidity 0"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop KEKIUS: liquidity 8856"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop Miracle: liquidity 9106"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop Fuku: liquidity 13667"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop JELLYHANDLE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop ZTRADE: liquidity 6351"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop Gift: liquidity 0"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop ZEC-MAS: liquidity 1327"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop JELLYPAY: liquidity 10579"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop REPL: liquidity 25676"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop Niche: liquidity 0"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "drop HIVE: liquidity 9664"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "scan",
+      "detail": "20 tokens priced, 0 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-25T16:54:12Z",
+      "kind": "cycle",
+      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 0"
     }
   ],
   "gate_refusals": {
