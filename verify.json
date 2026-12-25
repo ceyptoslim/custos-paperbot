@@ -1,11 +1,11 @@
 {
   "anchor_lag_note": "This verification runs before the anchor workflow writes its epoch, so the newest epoch in the anchor log may cover records this run has not seen. A reader comparing this file against the log will find it one anchor behind by construction, not by drift.",
-  "anchors": 54,
+  "anchors": 55,
   "detail": {
     "p4_note": "anchored prefix: 123/123 records; 0 records newer than the last anchor are covered by the next anchor"
   },
   "newest_anchor_chain_length_seen": 123,
-  "newest_anchor_epoch_seen": 53,
+  "newest_anchor_epoch_seen": 54,
   "overall": "ESTABLISHED",
   "p7": {
     "decisions_population": "decisions visible in the store during this verification; not the counter tuple's decisions, which cover the range stated in counts_cover",
