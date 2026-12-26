@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T01:52:46Z",
+  "generated_at_utc": "2026-12-26T07:53:03Z",
   "definition": {
     "version": "v4",
     "file": "metrics/counter-definition-v4.json",
@@ -32,7 +32,7 @@
     "pre_window_refusals": 5,
     "pre_window_basis": "operator record of the 2026-12-14 stall (HAMX, 2HEARTS, BASILISK, FRENS, Albert). These refusals were never recorded, which is what the stall was, so they exist only in a log that has since rotated past them. The number is testimony and is labelled as such.",
     "pre_window_recomputable_from_log": 0,
-    "fills_in_log": 1,
+    "fills_in_log": 0,
     "fills_without_execute_record": 12,
     "selftest_records": 1,
     "records_total": 123,
