@@ -1,7 +1,7 @@
 {
   "paper": true,
   "created_at": "2026-12-11T23:21:39Z",
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "day_start_equity": 95.03,
   "cash": 95.03,
   "positions": [],
@@ -829,146 +829,6 @@
   ],
   "entries_today": 0,
   "log": [
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 24 solana"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop Christmas: liquidity 0"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop HOLDMAS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop BEARS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop KEKIUS: liquidity 14009"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop SELFWARE: liquidity 9748"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop BILL: liquidity 8446"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop PUMPBOOK: liquidity 5092"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop ELF: liquidity 1971"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop RIZZMAS3: liquidity 0"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop SANTA: liquidity 1675"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop TODOZZY: liquidity 3700"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop HIGHER: liquidity 0"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop KEKIUS: liquidity 1146"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop COINMAS: liquidity 1345"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop BTCC: liquidity 1264"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop POPCAT: liquidity 4513"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop JESUS: liquidity 1367"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop BRUH: liquidity 0"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop TWITCHMAS: liquidity 1373"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop BAGS: liquidity 485"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "drop SOLGOS: liquidity 5436"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "scan",
-      "detail": "24 tokens priced, 2 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-24T07:07:20Z",
-      "kind": "cycle",
-      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 2"
-    },
-    {
-      "ts": "2026-12-24T07:11:05Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 24 solana"
-    },
-    {
-      "ts": "2026-12-24T07:11:05Z",
-      "kind": "scan",
-      "detail": "drop Christmas: liquidity 0"
-    },
-    {
-      "ts": "2026-12-24T07:11:05Z",
-      "kind": "scan",
-      "detail": "drop HOLDMAS: liquidity 0"
-    },
-    {
-      "ts": "2026-12-24T07:11:05Z",
-      "kind": "scan",
-      "detail": "drop BEARS: liquidity 0"
-    },
     {
       "ts": "2026-12-24T07:11:05Z",
       "kind": "scan",
@@ -2828,6 +2688,146 @@
       "ts": "2026-12-26T23:09:57Z",
       "kind": "cycle",
       "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 3"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "day_roll",
+      "detail": "new trading day; counters reset"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 27 solana"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop QPUMP: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop TIME: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop SLUT: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop NEBARI: liquidity 2484"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop CatCursor: liquidity 21939"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop 2027: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop DIH: liquidity 1560"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop $250: liquidity 1434"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop NFTIED: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop OPENNEON: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop NEXUM: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop EVEREST: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop CANDLE: liquidity 11033"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop BIBLE: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop JOBS: liquidity 8695"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop IF: liquidity 1692"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop GOAT: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop $250: liquidity 1191"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop Oswald: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop STG: liquidity 0"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop BMM: liquidity 2599"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop 2027: liquidity 2138"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop Plugin: liquidity 1595"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "drop 3DDAMIEN: liquidity 15352"
+    },
+    {
+      "ts": "2026-12-27T02:56:21Z",
+      "kind": "scan",
+      "detail": "25 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-27T02:56:22Z",
+      "kind": "cycle",
+      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 1"
     }
   ],
   "gate_refusals": {
