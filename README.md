@@ -190,9 +190,11 @@ The bot itself needs only the standard library; the gate needs `custos-core`.
 
 GitHub's scheduler is best-effort. It queues the run and may delay it, and under
 load it can drop one, so the interval below is what the workflow asks for rather
-than what you should expect. This repository asks for hourly. In its first two
-days it got three runs, which is roughly twice a day. A late run is harmless
-because positions are re-marked from live prices on every cycle.
+than what you should expect. This repository asks for hourly. The anchor log,
+which runs on the same scheduler, shows what that actually delivered: 62 epochs
+over 15.6 days, 3.97 runs a day, a median interval of 5.25 hours and a longest
+gap of 18.5 hours, measured on 27 December 2026. A late run is harmless because
+positions are re-marked from live prices on every cycle.
 
 ## Anchoring: why the chain alone is not enough
 
