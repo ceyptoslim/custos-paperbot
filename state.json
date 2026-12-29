@@ -830,91 +830,6 @@
   "entries_today": 0,
   "log": [
     {
-      "ts": "2026-12-25T09:36:18Z",
-      "kind": "scan",
-      "detail": "drop ANTUMP: liquidity 0"
-    },
-    {
-      "ts": "2026-12-25T09:36:18Z",
-      "kind": "scan",
-      "detail": "25 tokens priced, 6 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-25T09:36:19Z",
-      "kind": "cycle",
-      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 6"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 21 solana"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop TAPP: liquidity 19837"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop 2027: liquidity 0"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop ZCASHCAT: liquidity 0"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop FUKU: liquidity 7388"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop SHARKITA: liquidity 18004"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop VALENTINE: liquidity 10051"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop ARRAKEEN: liquidity 3314"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop Pumpmas: liquidity 11493"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop WICK: liquidity 0"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop KEKIUS: liquidity 8856"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop Miracle: liquidity 9106"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop Fuku: liquidity 13667"
-    },
-    {
-      "ts": "2026-12-25T16:54:12Z",
-      "kind": "scan",
-      "detail": "drop JELLYHANDLE: liquidity 0"
-    },
-    {
       "ts": "2026-12-25T16:54:12Z",
       "kind": "scan",
       "detail": "drop ZTRADE: liquidity 6351"
@@ -2828,6 +2743,91 @@
       "ts": "2026-12-29T10:07:18Z",
       "kind": "cycle",
       "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 2"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 20 solana"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop CORNCAT: liquidity 0"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop 20267: liquidity 21315"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop FUDEL: liquidity 1200"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop gln: liquidity 12878"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop 1B: liquidity 2122"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop SHOW: liquidity 20927"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop BLUE: liquidity 15248"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop 100m: liquidity 3194"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop Opium: liquidity 27146"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop DEATH: liquidity 6742"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop CALDER: liquidity 5284"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop P&M: liquidity 4334"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop BOPZOP: liquidity 0"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "drop RMM: liquidity 0"
+    },
+    {
+      "ts": "2026-12-29T18:20:34Z",
+      "kind": "scan",
+      "detail": "15 tokens priced, 1 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-29T18:20:35Z",
+      "kind": "cycle",
+      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 1"
     }
   ],
   "gate_refusals": {
