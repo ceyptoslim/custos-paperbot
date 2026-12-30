@@ -1,7 +1,7 @@
 {
   "paper": true,
   "created_at": "2026-12-11T23:21:39Z",
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "day_start_equity": 95.03,
   "cash": 95.03,
   "positions": [],
@@ -829,166 +829,6 @@
   ],
   "entries_today": 0,
   "log": [
-    {
-      "ts": "2026-12-25T21:43:04Z",
-      "kind": "scan",
-      "detail": "drop kek: liquidity 6863"
-    },
-    {
-      "ts": "2026-12-25T21:43:04Z",
-      "kind": "scan",
-      "detail": "drop STARKT: liquidity 9215"
-    },
-    {
-      "ts": "2026-12-25T21:43:04Z",
-      "kind": "scan",
-      "detail": "drop JELLYINU: liquidity 1263"
-    },
-    {
-      "ts": "2026-12-25T21:43:04Z",
-      "kind": "scan",
-      "detail": "drop JELLYROLL: liquidity 0"
-    },
-    {
-      "ts": "2026-12-25T21:43:04Z",
-      "kind": "scan",
-      "detail": "drop JELLYC: liquidity 1452"
-    },
-    {
-      "ts": "2026-12-25T21:43:04Z",
-      "kind": "scan",
-      "detail": "23 tokens priced, 2 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-25T21:43:05Z",
-      "kind": "cycle",
-      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 2"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "day_roll",
-      "detail": "new trading day; counters reset"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 25 solana"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop JELLYBRAIN: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop RACK: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop ATTENTION: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop ZC: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop CI: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop FROSTY: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop JELLYPAY: liquidity 1266"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop SPACE: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop JELLYSTOCKS: liquidity 1655"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop _h(\u2022_\u2022): liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop Gany: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop PRIME: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop Scanny: liquidity 24557"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop INFINITY: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop VIBES: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop TwitchAI: liquidity 1640"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop tAgenC: liquidity 2774"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop BEPE: liquidity 6"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop SLIDE: liquidity 3583"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop ratio: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop JELLYTAPP: liquidity 0"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "drop STUPIDINU: liquidity 1633"
-    },
-    {
-      "ts": "2026-12-26T01:52:46Z",
-      "kind": "scan",
-      "detail": "24 tokens priced, 2 passed liquidity/volume"
-    },
     {
       "ts": "2026-12-26T01:52:47Z",
       "kind": "cycle",
@@ -2828,6 +2668,166 @@
       "ts": "2026-12-29T23:57:50Z",
       "kind": "cycle",
       "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 1"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "day_roll",
+      "detail": "new trading day; counters reset"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 29 solana"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop BURN2027: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop PS3: liquidity 5405"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop BLOCK: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop OUTQUANT: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop RADISH: liquidity 1666"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop 0: liquidity 2205"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop 100M: liquidity 11547"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop NEBULA: liquidity 13914"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop Skunk: liquidity 1209"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop MAX: liquidity 26682"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop one: liquidity 1554"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop bottomcoin: liquidity 1909"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop GoBro: liquidity 7674"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop GLORP: liquidity 25618"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop KLEBER: liquidity 10505"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop dap: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop L A T \u039e N T: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop 1: liquidity 2712"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop JB: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop BOT: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop SLR: liquidity 7765"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop SLOPLESS: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop AGENTS: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop Bill: liquidity 1627"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop ToiletWR: liquidity 1266"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop Phoenix: liquidity 5438"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop METRIX: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "drop ZMASK: liquidity 0"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "scan",
+      "detail": "28 tokens priced, 0 passed liquidity/volume"
+    },
+    {
+      "ts": "2026-12-30T04:29:37Z",
+      "kind": "cycle",
+      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 0"
     }
   ],
   "gate_refusals": {
