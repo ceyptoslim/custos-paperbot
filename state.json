@@ -830,166 +830,6 @@
   "entries_today": 0,
   "log": [
     {
-      "ts": "2026-12-27T21:08:53Z",
-      "kind": "scan",
-      "detail": "drop CELL: liquidity 4437"
-    },
-    {
-      "ts": "2026-12-27T21:08:53Z",
-      "kind": "scan",
-      "detail": "drop LUMINA: liquidity 0"
-    },
-    {
-      "ts": "2026-12-27T21:08:53Z",
-      "kind": "scan",
-      "detail": "drop PERPI: liquidity 6609"
-    },
-    {
-      "ts": "2026-12-27T21:08:53Z",
-      "kind": "scan",
-      "detail": "26 tokens priced, 1 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-27T21:08:54Z",
-      "kind": "cycle",
-      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 1"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "day_roll",
-      "detail": "new trading day; counters reset"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 26 solana"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop POTTER: liquidity 29393"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop Quant: liquidity 12915"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop NOIR: liquidity 3574"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop Commitd: liquidity 0"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop Norbert: liquidity 1218"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop BONNIE: liquidity 15426"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop SOLRUSH: liquidity 0"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop XROUTER : liquidity 0"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop reCash: liquidity 23571"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop Pumba: liquidity 6415"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop GOLDRUSH: liquidity 8869"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop BABYHEDWIG: liquidity 1734"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop VOL: liquidity 1409"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop nobody: liquidity 0"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop POTTER: liquidity 1204"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop CLARK: liquidity 1199"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop DEWAR: liquidity 0"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop Flux: liquidity 0"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop tangent: liquidity 0"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "drop BBL: liquidity 0"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "scan",
-      "detail": "22 tokens priced, 2 passed liquidity/volume"
-    },
-    {
-      "ts": "2026-12-28T01:44:47Z",
-      "kind": "cycle",
-      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 2"
-    },
-    {
-      "ts": "2026-12-28T08:54:40Z",
-      "kind": "scan",
-      "detail": "profiles returned 30, 25 solana"
-    },
-    {
-      "ts": "2026-12-28T08:54:40Z",
-      "kind": "scan",
-      "detail": "drop BAMBI: liquidity 14385"
-    },
-    {
-      "ts": "2026-12-28T08:54:40Z",
-      "kind": "scan",
-      "detail": "drop CALY: liquidity 0"
-    },
-    {
       "ts": "2026-12-28T08:54:40Z",
       "kind": "scan",
       "detail": "drop BAMBI: liquidity 10844"
@@ -2826,6 +2666,166 @@
     },
     {
       "ts": "2027-01-01T02:15:36Z",
+      "kind": "cycle",
+      "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "profiles returned 30, 29 solana"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop 2027: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop LENNY: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop Pawson: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop 100x: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop BASKET: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop R.N.A.: liquidity 1912"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop \u9f50\u590f: liquidity 10273"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop NFT: liquidity 1522"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop BOB: liquidity 1764"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop Flywheel: liquidity 2474"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop ACC: liquidity 1714"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop EARTH2: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop Zoe: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop LEGS: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop ABIO: liquidity 5246"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop superdream: liquidity 3732"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop SYDNEY: liquidity 3747"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop plague: liquidity 1611"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop SRF: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop DEX: liquidity 23782"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop FOG: liquidity 2059"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop MANO: liquidity 1190"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop LOCKEDIN: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop snowball: liquidity 4839"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop Orsu: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop MARGARET: liquidity 22250"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop NYNM: liquidity 1563"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop FIRST2027: liquidity 3579"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "drop Q1: liquidity 0"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
+      "kind": "scan",
+      "detail": "29 tokens priced, 0 passed liquidity/volume"
+    },
+    {
+      "ts": "2027-01-01T10:21:42Z",
       "kind": "cycle",
       "detail": "equity 95.03 -> 95.03 | open 0 | entered 0 | candidates 0"
     }
