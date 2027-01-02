@@ -419,3 +419,13 @@ the swap occurred, and the receipt for that is still the actor's own testimony.
   them as not instrumented rather than reconstructing them.
 - Public endpoints change without notice. If a field is renamed, the scan step
   will drop candidates rather than fail loudly.
+- That the chain keeps growing. It does not have to, and for a stretch it did not.
+  Read from `verify.json` at 2027-01-02T06:59Z the store held 123 records and the
+  anchor log 81 epochs, and no record had been added since 25 December 2026, while
+  the anchor log advanced from 54 epochs to 81. That is the design working, not a
+  stall: the scan step filters on $30k liquidity and $50k of 24-hour volume before
+  anything reaches the gate, and a token that fails the filter produces no decision
+  and therefore no record. The chain holds every decision the bot made and none it
+  did not, so a flat record beside a moving anchor log means the market offered
+  nothing that passed the filter, not that the writer stopped. The heartbeats are
+  what let a reader tell those two apart.
